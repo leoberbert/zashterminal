@@ -16,7 +16,14 @@
 </p>
 
 <p align="center">
-  <img src="docs/gallery/01-main-terminal.png" alt="Zashterminal main window" width="920">
+  <img src="docs/gallery/01-main-terminal.png" alt="Zashterminal: sessions, files, monitoring, search and AI in one native window" width="960">
+</p>
+
+<p align="center">
+  <a href="docs/gallery/02-multipane.png"><img src="docs/gallery/02-multipane.png" alt="Split panes and saved layouts" width="470"></a>
+  <a href="docs/gallery/15-monitor-panel.png"><img src="docs/gallery/15-monitor-panel.png" alt="Live host monitor" width="470"></a>
+  <a href="docs/gallery/14-command-palette.png"><img src="docs/gallery/14-command-palette.png" alt="Command palette" width="470"></a>
+  <a href="docs/gallery/05-broadcast.png"><img src="docs/gallery/05-broadcast.png" alt="Broadcast to many panes" width="470"></a>
 </p>
 
 Zashterminal pairs a VTE terminal with session management, an integrated file manager, optional AI assistance and workflow tools. It is built on GTK4 and libadwaita for a native Linux desktop.
@@ -61,14 +68,14 @@ Arch users: `yay -S zashterminal`. Other platforms: see [Installation](#installa
 
 ## Tour
 
-Screenshots live in [`docs/gallery/`](docs/gallery/). Regenerate them with `PYTHONPATH=src python3 scripts/capture_gallery.py`.
+Every screenshot below is a real capture of the app with fictional demo hosts. Regenerate them with `PYTHONPATH=src python3 scripts/capture_gallery.py` (raw captures) followed by `python3 scripts/compose_gallery.py` (branded cards in [`docs/gallery/`](docs/gallery/)).
 
 ### Activity rail and sessions panel
 
 The rail on the left switches the side panel: **Sessions**, **Files**, **Commands**, **History**, **Monitor** and **AI**. Sessions are cards with `user@host` and a connection dot, grouped in folders (single-click the arrow to expand, drag several at once to move them). It auto-hides after you open a session (configurable in Preferences). Tabs are named after the session; extra copies become `name(1)`, `name(2)`…
 
 <p align="center">
-  <img src="docs/gallery/13-sessions-sidebar.png" alt="Sessions panel" width="880">
+  <img src="docs/gallery/13-sessions-sidebar.png" alt="Sessions panel" width="900">
 </p>
 
 ### Status bar and Monitor
@@ -76,13 +83,13 @@ The rail on the left switches the side panel: **Sessions**, **Files**, **Command
 The status bar shows the connection, OS, CPU, memory, disk (of the shell's current directory) and latency of the active tab; click a metric to open the Monitor. Local hosts are read from `/proc`; SSH hosts through the tab's existing connection (no new login, no prompts). Data is kept per tab, so switching tabs is instant.
 
 <p align="center">
-  <img src="docs/gallery/15-monitor-panel.png" alt="Monitor side panel" width="880">
+  <img src="docs/gallery/15-monitor-panel.png" alt="Monitor side panel" width="900">
 </p>
 
 Expand the Monitor into its own window for load, swap, per-core CPU, all disks and the top processes by CPU and memory (as `top` shows them). GPU and temperature appear when the host has them.
 
 <p align="center">
-  <img src="docs/gallery/16-monitor-window.png" alt="Expanded monitor window" width="760">
+  <img src="docs/gallery/16-monitor-window.png" alt="Expanded monitor window" width="900">
 </p>
 
 ### Connection history
@@ -90,7 +97,7 @@ Expand the Monitor into its own window for load, swap, per-core CPU, all disks a
 Recently used sessions with search, newest first; click to reconnect.
 
 <p align="center">
-  <img src="docs/gallery/17-history.png" alt="Connection history panel" width="880">
+  <img src="docs/gallery/17-history.png" alt="Connection history panel" width="900">
 </p>
 
 ### Command palette
@@ -98,7 +105,7 @@ Recently used sessions with search, newest first; click to reconnect.
 `Ctrl+Shift+P`: one search box for sessions, SFTP, layouts, commands, actions and preferences. Type `@` for sessions and layouts only, `>` for actions only. `Esc` closes it (and every other dialog).
 
 <p align="center">
-  <img src="docs/gallery/14-command-palette.png" alt="Command palette" width="880">
+  <img src="docs/gallery/14-command-palette.png" alt="Command palette" width="900">
 </p>
 
 ### Multi-pane layouts
@@ -106,7 +113,7 @@ Recently used sessions with search, newest first; click to reconnect.
 Split horizontally and vertically to watch logs, metrics and a shell in one tab. Each pane has a "⋯" menu to move, split or close it.
 
 <p align="center">
-  <img src="docs/gallery/02-multipane.png" alt="Multi-pane terminal layout" width="880">
+  <img src="docs/gallery/02-multipane.png" alt="Multi-pane terminal layout" width="900">
 </p>
 
 ### Integrated file manager
@@ -114,7 +121,7 @@ Split horizontally and vertically to watch logs, metrics and a shell in one tab.
 Browse local and remote (SFTP) directories under the terminal: size, permissions, owner, recursive filter.
 
 <p align="center">
-  <img src="docs/gallery/03-file-manager.png" alt="Terminal with integrated file manager" width="880">
+  <img src="docs/gallery/03-file-manager.png" alt="Terminal with integrated file manager" width="900">
 </p>
 
 ### Search across all tabs
@@ -122,7 +129,7 @@ Browse local and remote (SFTP) directories under the terminal: size, permissions
 Find bar with **Case sensitive**, **Regex** and **All tabs**. Next/Previous jumps between matching panes.
 
 <p align="center">
-  <img src="docs/gallery/04-search-all-tabs.png" alt="Global search across all tabs" width="880">
+  <img src="docs/gallery/04-search-all-tabs.png" alt="Global search across all tabs" width="900">
 </p>
 
 ### Broadcast a command
@@ -130,7 +137,7 @@ Find bar with **Case sensitive**, **Regex** and **All tabs**. Next/Previous jump
 Type once and send to selected tabs or panes. Target panes get an orange outline and the bar lists who will receive the command.
 
 <p align="center">
-  <img src="docs/gallery/05-broadcast.png" alt="Broadcast command bar" width="880">
+  <img src="docs/gallery/05-broadcast.png" alt="Broadcast command bar" width="900">
 </p>
 
 ### Preferences
@@ -138,7 +145,7 @@ Type once and send to selected tabs or panes. Target panes get an orange outline
 Appearance, terminal behavior, profiles/backups and advanced VTE options, with search. See [Background blur](#background-blur).
 
 <p align="center">
-  <img src="docs/gallery/07-preferences.png" alt="Preferences appearance page" width="760">
+  <img src="docs/gallery/07-preferences.png" alt="Preferences appearance page" width="900">
 </p>
 
 ### Color schemes
@@ -146,7 +153,7 @@ Appearance, terminal behavior, profiles/backups and advanced VTE options, with s
 Thirty built-in schemes plus Pywal wallpaper detection, with preview before applying.
 
 <p align="center">
-  <img src="docs/gallery/06-color-schemes.png" alt="Color scheme picker" width="620">
+  <img src="docs/gallery/06-color-schemes.png" alt="Color scheme picker" width="900">
 </p>
 
 ### Output highlighting
@@ -154,7 +161,7 @@ Thirty built-in schemes plus Pywal wallpaper detection, with preview before appl
 Terminal colors, output rules and command-specific highlighting.
 
 <p align="center">
-  <img src="docs/gallery/09-highlight.png" alt="Highlight and terminal colors dialog" width="760">
+  <img src="docs/gallery/09-highlight.png" alt="Output highlighting rules" width="900">
 </p>
 
 ### Session editor
@@ -162,7 +169,7 @@ Terminal colors, output rules and command-specific highlighting.
 SSH/local sessions with folders, auth, post-login commands, forwards, favorite flag and per-session highlight overrides.
 
 <p align="center">
-  <img src="docs/gallery/10-session-edit.png" alt="Add or edit SSH session" width="620">
+  <img src="docs/gallery/10-session-edit.png" alt="Add or edit SSH session" width="900">
 </p>
 
 ### AI assistant
@@ -170,7 +177,7 @@ SSH/local sessions with folders, auth, post-login commands, forwards, favorite f
 Optional AI chat with **OpenAI, Anthropic (Claude), Google Gemini, xAI (Grok), Mistral, DeepSeek, Groq, Perplexity, Together AI, OpenRouter, local Ollama / LM Studio**, or **Other (custom)**: any OpenAI- or Anthropic-compatible endpoint with your base URL, API key and model. Each provider keeps its own key in the system keyring; "Browse models" lists what the provider offers. Only text you explicitly send is shared.
 
 <p align="center">
-  <img src="docs/gallery/08-ai-config.png" alt="AI assistant configuration" width="620">
+  <img src="docs/gallery/08-ai-config.png" alt="AI assistant configuration" width="900">
 </p>
 
 ### Command manager
@@ -178,7 +185,7 @@ Optional AI chat with **OpenAI, Anthropic (Claude), Google Gemini, xAI (Grok), M
 Reusable command snippets with icons and forms: insert, run, or open as a dialog.
 
 <p align="center">
-  <img src="docs/gallery/12-command-manager.png" alt="Command manager" width="880">
+  <img src="docs/gallery/12-command-manager.png" alt="Command manager" width="900">
 </p>
 
 ### Keyboard shortcuts
@@ -186,7 +193,7 @@ Reusable command snippets with icons and forms: insert, run, or open as a dialog
 Browse, search and customize accelerators; conflicts are flagged.
 
 <p align="center">
-  <img src="docs/gallery/11-shortcuts.png" alt="Keyboard shortcuts dialog" width="620">
+  <img src="docs/gallery/11-shortcuts.png" alt="Keyboard shortcuts dialog" width="900">
 </p>
 
 ---
