@@ -9823,3 +9823,311 @@ msgstr "{program} לא נמצא ב-{host}."
 msgid "no shared SSH connection"
 msgstr "אין חיבור SSH משותף"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(ללא הערה)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(אין)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "כבר קיים מפתח בשם זה; בחרו קובץ אחר."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "הוסף מפתח"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "הוסף מפתח…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "הוסף מפתח"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "סוכן"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "אשר בשרת"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "הגיבוי נשמר בשם {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "אישור"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "בחרו קובץ מפתח פרטי."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "בחר…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "הערה"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "המר בטרמינל"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "המר מפתח"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "המר מפתח פרטי"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "מעתיק פקודת ssh-copy-id; הריצו אותה בכל טרמינל."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "העתק טביעת אצבע"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "העתק מפתח ציבורי"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "העתק פקודת ssh-copy-id"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "לא ניתן לקרוא את קובץ ה-PKCS#12 (חבילות מוגנות בסיסמה אינן נתמכות)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "לא ניתן היה לתקשר עם סוכן ה-SSH."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "פרטים"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 הוא הבחירה המומלצת"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "הזינו את השרת בפורמט user@host."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "כל המפתחות יוסרו מסוכן ה-SSH. קובצי המפתחות לא יימחקו."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "מחלץ את המפתח הציבורי של OpenSSH מאישור PEM או DER, או מקובץ PKCS#12 ללא סיסמה."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "טביעת אצבע"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "טביעת אצבע (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "תקן (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "צור בטרמינל"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "צור מפתח"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "בדוק"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "עוזר מפתחות"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "קובץ מפתח"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "מפתחות הטעונים בסוכן ה-SSH"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "מפתחות שהסוכן מציע לשרתים ללא בקשת אישור נוספת."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "זוג מפתחות חדש"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "אין סוכן SSH פועל (SSH_AUTH_SOCK אינו מוגדר)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "לא נבחר קובץ"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "ההרשאות פתוחות מדי"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "ההרשאות הוגדרו ל-600."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "בחרו מפתח פרטי או ציבורי כדי לראות את טביעת האצבע והמפתח הציבורי שלו. ביטוי הסיסמה לעולם אינו נשאל."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "מפתח פרטי"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "מפתח פרטי, ללא ביטוי סיסמה"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "מפתח פרטי, מוגן בביטוי סיסמה"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "מפתחות PuTTY מסוג .ppk אינם נתמכים: המירו אותו תחילה באמצעות puttygen."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "מפתח ציבורי"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "מפתח ציבורי מתוך אישור"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "שומר מחדש מפתח PEM ישן בפורמט OpenSSH. תחילה נוצר עותק גיבוי."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "הסר הכול"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "להסיר את כל המפתחות?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "הסר מהסוכן"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "תוצאה"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "מריץ את ssh-keygen בלשונית טרמינל, שבה מקלידים את ביטוי הסיסמה (השאירו ריק לללא ביטוי)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "כלי מפתחות SSH"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "כלי מפתחות SSH…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "שמור מפתח ציבורי"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "שמור כ-.pub…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "{path} נשמר"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "לסוכן אין מפתחות."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "הקובץ אינו קיים."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "התיקייה אינה קיימת."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "המפתח הציבורי מוסתר על ידי ביטוי הסיסמה. השתמשו בקובץ .pub התואם."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "זה לא נראה כמו אישור."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "זה לא נראה כמו קובץ מפתח SSH."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "סוג"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "סוג מפתח לא ידוע."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "סוג מפתח ציבורי שאינו נתמך באישור זה."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "השתמשו בנתיב קובץ מוחלט."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh מסרב לקבל מפתחות פרטיים הניתנים לקריאה על ידי משתמשים אחרים."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add לא הצליח להסיר את המפתח."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add לא הצליח להסיר את המפתחות."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen לא הצליח לקרוא מפתח זה."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} אינו מותקן."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "הזמן הקצוב של {tool} פג."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "הועתק: {what}"

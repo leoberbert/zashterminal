@@ -9865,3 +9865,311 @@ msgstr "A(z) {program} nem található itt: {host}."
 msgid "no shared SSH connection"
 msgstr "nincs megosztott SSH-kapcsolat"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(nincs megjegyzés)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(nincs)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "Már létezik ilyen nevű kulcs; válasszon másik fájlt."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "Kulcs hozzáadása"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "Kulcs hozzáadása…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "Kulcs hozzáadása"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "Ügynök"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "Engedélyezés kiszolgálón"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "A biztonsági mentés mentve: {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "Tanúsítvány"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "Válasszon egy privát kulcsfájlt."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "Kiválasztás…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "Megjegyzés"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "Átalakítás terminálban"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "Kulcs átalakítása"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "Privát kulcs átalakítása"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "Egy ssh-copy-id parancsot másol; futtassa tetszőleges terminálban."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "Ujjlenyomat másolása"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "Nyilvános kulcs másolása"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "ssh-copy-id parancs másolása"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "A PKCS#12 fájl nem olvasható (a jelszóval védett csomagok nem támogatottak)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "Nem sikerült kommunikálni az SSH-ügynökkel."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "Részletek"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Az Ed25519 az ajánlott választás"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "Adja meg a kiszolgálót felhasználó@gép alakban."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "Minden kulcs eltávolításra kerül az SSH-ügynökből. A kulcsfájlok nem törlődnek."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "Kinyeri az OpenSSH nyilvános kulcsot egy PEM vagy DER tanúsítványból, illetve egy jelszó nélküli PKCS#12 fájlból."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "Ujjlenyomat"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "Ujjlenyomat (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "Javítás (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "Létrehozás terminálban"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "Kulcs létrehozása"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "Vizsgálat"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "Kulcssegéd"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "Kulcsfájl"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "Az SSH-ügynökbe betöltött kulcsok"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "Kulcsok, amelyeket az ügynök újbóli kérdezés nélkül felkínál a kiszolgálóknak."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "Új kulcspár"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "Nem fut SSH-ügynök (az SSH_AUTH_SOCK nincs beállítva)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "Nincs kiválasztott fájl"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "A jogosultságok túl megengedőek"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "A jogosultság beállítva: 600."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "Válasszon privát vagy nyilvános kulcsot az ujjlenyomat és a nyilvános kulcs megtekintéséhez. A jelmondatot soha nem kéri."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "Privát kulcs"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "Privát kulcs, jelmondat nélkül"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "Privát kulcs, jelmondattal védve"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "A PuTTY .ppk kulcsok nem támogatottak: előbb alakítsa át puttygennel."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "Nyilvános kulcs"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "Nyilvános kulcs tanúsítványból"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "Újramenti a régi PEM kulcsot OpenSSH formátumban. Előtte biztonsági másolat készül."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "Összes eltávolítása"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "Eltávolítja az összes kulcsot?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "Eltávolítás az ügynökből"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "Eredmény"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "Az ssh-keygent egy terminálfülön futtatja, ahol beírhatja a jelmondatot (hagyja üresen, ha nincs)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "SSH-kulcseszközök"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "SSH-kulcseszközök…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "Nyilvános kulcs mentése"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "Mentés .pub fájlként…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "Mentve: {path}"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "Az ügynöknek nincsenek kulcsai."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "A fájl nem létezik."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "A mappa nem létezik."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "A nyilvános kulcsot elrejti a jelmondat. Használja a megfelelő .pub fájlt."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "Ez nem tűnik tanúsítványnak."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "Ez nem tűnik SSH-kulcsfájlnak."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "Típus"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "Ismeretlen kulcstípus."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "Nem támogatott nyilvánoskulcs-típus ebben a tanúsítványban."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "Használjon abszolút fájlútvonalat."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "Az ssh visszautasítja a más felhasználók által olvasható privát kulcsokat."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "Az ssh-add nem tudta eltávolítani a kulcsot."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "Az ssh-add nem tudta eltávolítani a kulcsokat."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "Az ssh-keygen nem tudta beolvasni ezt a kulcsot."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "A(z) {tool} nincs telepítve."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "A(z) {tool} időtúllépés miatt megszakadt."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "Másolva: {what}"

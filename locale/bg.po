@@ -9856,3 +9856,311 @@ msgstr "{program} не беше намерен на {host}."
 msgid "no shared SSH connection"
 msgstr "няма споделена SSH връзка"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(без коментар)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(няма)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "Ключ с това име вече съществува; изберете друг файл."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "Добавяне на ключ"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "Добавяне на ключ…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "Добавяне на ключ"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "Агент"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "Оторизиране на сървър"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "Резервното копие е запазено като {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "Сертификат"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "Изберете файл с частен ключ."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "Избор…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "Коментар"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "Преобразуване в терминал"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "Преобразуване на ключ"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "Преобразуване на частен ключ"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "Копира команда ssh-copy-id; изпълнете я във всеки терминал."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "Копиране на отпечатъка"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "Копиране на публичния ключ"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "Копиране на командата ssh-copy-id"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "Файлът PKCS#12 не може да бъде прочетен (пакети, защитени с парола, не се поддържат)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "Няма връзка с SSH агента."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "Подробности"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 е препоръчителният избор"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "Въведете сървъра във вида потребител@хост."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "Всички ключове ще бъдат изведени от SSH агента. Файловете с ключовете не се изтриват."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "Извлича публичния ключ във формат OpenSSH от сертификат PEM или DER или от файл PKCS#12 без парола."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "Отпечатък"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "Отпечатък (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "Поправяне (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "Генериране в терминал"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "Генериране на ключ"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "Преглед"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "Помощник за ключове"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "Файл с ключ"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "Ключове, заредени в SSH агента"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "Ключове, които агентът предлага на сървърите без повторно питане."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "Нова двойка ключове"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "Не работи SSH агент (SSH_AUTH_SOCK не е зададена)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "Не е избран файл"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "Правата за достъп са твърде широки"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "Правата са зададени на 600."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "Изберете частен или публичен ключ, за да видите отпечатъка и публичния му ключ. Паролата никога не се изисква."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "Частен ключ"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "Частен ключ, без парола"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "Частен ключ, защитен с парола"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "Ключовете PuTTY .ppk не се поддържат: първо ги преобразувайте с puttygen."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "Публичен ключ"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "Публичен ключ от сертификат"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "Записва отново стар PEM ключ във формат OpenSSH. Първо се прави резервно копие."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "Премахване на всички"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "Да се премахнат ли всички ключове?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "Премахване от агента"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "Резултат"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "Изпълнява ssh-keygen в терминален раздел, където въвеждате паролата (оставете празно за без парола)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "SSH инструменти за ключове"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "SSH инструменти за ключове…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "Запазване на публичния ключ"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "Запазване като .pub…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "Запазено: {path}"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "Агентът няма ключове."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "Файлът не съществува."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "Папката не съществува."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "Публичният ключ е скрит от паролата. Използвайте съответния .pub файл."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "Това не изглежда като сертификат."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "Това не изглежда като файл със SSH ключ."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "Тип"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "Неизвестен тип ключ."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "Неподдържан тип публичен ключ в този сертификат."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "Използвайте абсолютен път до файла."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh отказва частни ключове, достъпни за четене от други потребители."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add не успя да премахне ключа."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add не успя да премахне ключовете."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen не успя да прочете този ключ."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} не е инсталиран."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "{tool} не отговори навреме."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "Копирано: {what}"

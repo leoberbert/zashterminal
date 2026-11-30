@@ -9866,3 +9866,311 @@ msgstr "{program} nu a fost găsit pe {host}."
 msgid "no shared SSH connection"
 msgstr "nicio conexiune SSH partajată"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(fără comentariu)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(niciuna)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "Există deja o cheie cu acest nume; alege alt fișier."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "Adaugă cheia"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "Adaugă cheia…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "Adaugă cheia"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "Agent"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "Autorizează pe un server"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "Copia de siguranță a fost salvată ca {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "Certificat"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "Alege un fișier de cheie privată."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "Alege…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "Comentariu"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "Convertește în terminal"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "Convertește cheia"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "Convertește cheia privată"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "Copiază o comandă ssh-copy-id; rulează-o în orice terminal."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "Copiază amprenta"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "Copiază cheia publică"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "Copiază comanda ssh-copy-id"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "Fișierul PKCS#12 nu a putut fi citit (pachetele protejate cu parolă nu sunt acceptate)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "Nu s-a putut comunica cu agentul SSH."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "Detalii"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 este alegerea recomandată"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "Introdu serverul ca utilizator@gazdă."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "Toate cheile vor fi descărcate din agentul SSH. Fișierele cheilor nu sunt șterse."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "Extrage cheia publică OpenSSH dintr-un certificat PEM sau DER sau dintr-un fișier PKCS#12 fără parolă."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "Amprentă"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "Amprentă (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "Repară (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "Generează în terminal"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "Generează cheia"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "Inspectează"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "Asistent de chei"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "Fișier cheie"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "Chei încărcate în agentul SSH"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "Chei pe care agentul le oferă serverelor fără a mai întreba."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "Pereche de chei nouă"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "Niciun agent SSH nu rulează (SSH_AUTH_SOCK nu este setat)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "Niciun fișier selectat"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "Permisiunile sunt prea deschise"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "Permisiuni setate la 600."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "Alege o cheie privată sau publică pentru a vedea amprenta și cheia publică. Fraza de acces nu este niciodată cerută."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "Cheie privată"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "Cheie privată, fără frază de acces"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "Cheie privată, protejată cu frază de acces"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "Cheile PuTTY .ppk nu sunt acceptate: convertește-o mai întâi cu puttygen."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "Cheie publică"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "Cheie publică dintr-un certificat"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "Resalvează o cheie PEM veche în formatul OpenSSH. Mai întâi se face o copie de siguranță."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "Elimină tot"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "Elimini toate cheile?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "Elimină din agent"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "Rezultat"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "Rulează ssh-keygen într-o filă de terminal, unde tastezi fraza de acces (lasă gol pentru niciuna)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "Instrumente pentru chei SSH"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "Instrumente pentru chei SSH…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "Salvează cheia publică"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "Salvează ca .pub…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "{path} a fost salvat"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "Agentul nu are chei."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "Fișierul nu există."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "Dosarul nu există."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "Cheia publică este ascunsă de fraza de acces. Folosește fișierul .pub corespunzător."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "Acesta nu pare a fi un certificat."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "Acesta nu pare a fi un fișier de cheie SSH."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "Tip"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "Tip de cheie necunoscut."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "Tip de cheie publică neacceptat în acest certificat."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "Folosește o cale de fișier absolută."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh refuză cheile private care pot fi citite de alți utilizatori."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add nu a putut elimina cheia."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add nu a putut elimina cheile."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen nu a putut citi această cheie."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} nu este instalat."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "{tool} a expirat."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "Copiat: {what}"

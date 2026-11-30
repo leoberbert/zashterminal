@@ -9854,3 +9854,311 @@ msgstr "Ohjelmaa {program} ei löytynyt palvelimelta {host}."
 msgid "no shared SSH connection"
 msgstr "ei jaettua SSH-yhteyttä"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(ei kommenttia)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(ei mitään)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "Tämänniminen avain on jo olemassa; valitse toinen tiedosto."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "Lisää avain"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "Lisää avain…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "Lisää avain"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "Agentti"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "Valtuuta palvelimella"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "Varmuuskopio tallennettu: {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "Varmenne"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "Valitse yksityisen avaimen tiedosto."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "Valitse…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "Kommentti"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "Muunna päätteessä"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "Muunna avain"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "Muunna yksityinen avain"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "Kopioi ssh-copy-id-komennon; suorita se missä tahansa päätteessä."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "Kopioi sormenjälki"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "Kopioi julkinen avain"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "Kopioi ssh-copy-id-komento"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "PKCS#12-tiedostoa ei voitu lukea (salasanasuojattuja paketteja ei tueta)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "Yhteys SSH-agenttiin epäonnistui."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "Tiedot"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 on suositeltu valinta"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "Anna palvelin muodossa käyttäjä@isäntä."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "Kaikki avaimet poistetaan SSH-agentista. Avaintiedostoja ei poisteta."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "Poimii OpenSSH-julkisen avaimen PEM- tai DER-varmenteesta tai salasanattomasta PKCS#12-tiedostosta."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "Sormenjälki"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "Sormenjälki (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "Korjaa (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "Luo päätteessä"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "Luo avain"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "Tarkasta"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "Avainavustaja"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "Avaintiedosto"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "SSH-agenttiin ladatut avaimet"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "Avaimet, joita agentti tarjoaa palvelimille kysymättä uudelleen."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "Uusi avainpari"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "SSH-agenttia ei ole käynnissä (SSH_AUTH_SOCK ei ole asetettu)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "Ei valittua tiedostoa"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "Käyttöoikeudet ovat liian väljät"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "Käyttöoikeudeksi asetettu 600."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "Valitse yksityinen tai julkinen avain nähdäksesi sen sormenjäljen ja julkisen avaimen. Tunnuslausetta ei koskaan kysytä."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "Yksityinen avain"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "Yksityinen avain, ei tunnuslausetta"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "Yksityinen avain, suojattu tunnuslauseella"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "PuTTY .ppk -avaimia ei tueta: muunna se ensin puttygenillä."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "Julkinen avain"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "Julkinen avain varmenteesta"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "Tallentaa vanhan PEM-avaimen uudelleen OpenSSH-muodossa. Siitä tehdään ensin varmuuskopio."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "Poista kaikki"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "Poistetaanko kaikki avaimet?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "Poista agentista"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "Tulos"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "Suorittaa ssh-keygenin päätevälilehdellä, jossa kirjoitat tunnuslauseen (jätä tyhjäksi, jos et halua sitä)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "SSH-avaintyökalut"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "SSH-avaintyökalut…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "Tallenna julkinen avain"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "Tallenna nimellä .pub…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "Tallennettu: {path}"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "Agentilla ei ole avaimia."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "Tiedostoa ei ole."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "Kansiota ei ole."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "Tunnuslause piilottaa julkisen avaimen. Käytä vastaavaa .pub-tiedostoa."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "Tämä ei näytä varmenteelta."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "Tämä ei näytä SSH-avaintiedostolta."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "Tyyppi"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "Tuntematon avaintyyppi."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "Tätä julkisen avaimen tyyppiä ei tueta tässä varmenteessa."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "Käytä absoluuttista tiedostopolkua."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh ei hyväksy yksityisiä avaimia, jotka muut käyttäjät voivat lukea."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add ei voinut poistaa avainta."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add ei voinut poistaa avaimia."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen ei voinut lukea tätä avainta."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} ei ole asennettu."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "{tool} aikakatkaistiin."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "Kopioitu: {what}"

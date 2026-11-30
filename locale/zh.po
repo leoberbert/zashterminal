@@ -9802,3 +9802,311 @@ msgstr "在 {host} 上未找到 {program}。"
 msgid "no shared SSH connection"
 msgstr "没有共享的 SSH 连接"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(无注释)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(无)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "已存在同名密钥;请选择其他文件。"
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "添加密钥"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "添加密钥…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "添加密钥"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "代理"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "在服务器上授权"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "备份已保存为 {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "证书"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "请选择私钥文件。"
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "选择…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "注释"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "在终端中转换"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "转换密钥"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "转换私钥"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "复制 ssh-copy-id 命令;可在任意终端中运行。"
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "复制指纹"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "复制公钥"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "复制 ssh-copy-id 命令"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "无法读取 PKCS#12 文件(不支持受密码保护的包)。"
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "无法与 SSH 代理通信。"
+
+#: src/zashterminal
+msgid "Details"
+msgstr "详细信息"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "推荐使用 Ed25519"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "请以 user@host 的形式输入服务器。"
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "所有密钥都将从 SSH 代理中卸载。密钥文件不会被删除。"
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "从 PEM 或 DER 证书,或无密码的 PKCS#12 文件中提取 OpenSSH 公钥。"
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "指纹"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "指纹 (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "修复 (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "在终端中生成"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "生成密钥"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "检查"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "密钥助手"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "密钥文件"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "已加载到 SSH 代理的密钥"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "代理无需再次询问即可向服务器提供的密钥。"
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "新建密钥对"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "没有运行 SSH 代理(未设置 SSH_AUTH_SOCK)。"
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "未选择文件"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "权限过于开放"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "权限已设置为 600。"
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "选择私钥或公钥以查看其指纹和公钥。不会询问密码短语。"
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "私钥"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "私钥,无密码短语"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "私钥,受密码短语保护"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "不支持 PuTTY .ppk 密钥:请先用 puttygen 转换。"
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "公钥"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "来自证书的公钥"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "将旧的 PEM 密钥重新保存为 OpenSSH 格式。会先创建备份副本。"
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "全部移除"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "移除所有密钥?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "从代理中移除"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "结果"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "在终端标签页中运行 ssh-keygen,由您在其中输入密码短语(留空则不设置)。"
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "SSH 密钥工具"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "SSH 密钥工具…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "保存公钥"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "另存为 .pub…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "已保存 {path}"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "代理中没有密钥。"
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "文件不存在。"
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "文件夹不存在。"
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "公钥被密码短语隐藏。请使用对应的 .pub 文件。"
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "这看起来不像证书。"
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "这看起来不像 SSH 密钥文件。"
+
+#: src/zashterminal
+msgid "Type"
+msgstr "类型"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "未知的密钥类型。"
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "此证书中的公钥类型不受支持。"
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "请使用绝对文件路径。"
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh 拒绝其他用户可读的私钥。"
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add 无法移除该密钥。"
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add 无法移除这些密钥。"
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen 无法读取此密钥。"
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "未安装 {tool}。"
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "{tool} 超时。"
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "已复制:{what}"

@@ -216,6 +216,7 @@ Browse, search and customize accelerators; conflicts are flagged.
 | **Highlighting** | Output rules for 50+ commands; optional Pygments for `cat` / input |
 | **AI (optional)** | 12 providers + custom OpenAI/Anthropic-compatible endpoint, per-provider keys, quick prompts, click-to-run snippets |
 | **Broadcast** | Type once; run across selected tabs/panes |
+| **SSH keys** | `Tools → SSH Key Tools…`: inspect keys, generate/convert, manage the SSH agent, public key from a certificate |
 | **Scripts** | `Tools → Run Script…`: `send`, `sendln`, `waitfor`, `sleep` in the current terminal |
 | **Appearance** | 30 built-in schemes (default: GitHub Dark), transparency, blur, shortcuts |
 
@@ -251,6 +252,19 @@ bash native/kwin-blur/build.sh --install-system
 Installation copies only the plugin; it does not restart KWin or change its global settings. Restart the terminal application to discover and load the effect. KWin's native API is private: rebuild and revalidate the effect after KWin/Qt upgrades; the helper rejects mismatched versions.
 
 Without the extension, standard Wayland background effects, older KDE Wayland blur, and the X11 KDE blur hint remain available when advertised by the compositor. Their strength belongs to the desktop, so the independent-strength slider is disabled with installation guidance. On unsupported compositors the blur switch is disabled too. Existing nonzero screenshot-blur amounts migrate to enabled; transparency is preserved.
+
+---
+
+## SSH key tools
+
+**Main menu → Tools → SSH Key Tools…** (also in the command palette) groups four helpers. They call `ssh-keygen`, `ssh-add` and `openssl`, so those must be installed.
+
+- **Inspect**: pick a private or public key to see its type, size, SHA256 fingerprint, comment and public key, with copy buttons. A passphrase is never asked: for a protected key you get the fingerprint and, if a matching `.pub` exists, the public key. It warns when a private key is readable by others (one click runs `chmod 600`) and can copy a ready `ssh-copy-id -i <key>.pub user@host` command.
+- **Create**: *Generate in Terminal* runs `ssh-keygen` (Ed25519, RSA 4096 or ECDSA 384) in a terminal tab, where you type the passphrase; it never overwrites an existing key. *Convert in Terminal* re-saves an old PEM private key in the OpenSSH format, after copying the original to `<key>.zash-backup-<date>` (0600).
+- **Agent**: lists the keys loaded in `ssh-agent` (type, size, fingerprint). Remove one (the key file is found by fingerprint in `~/.ssh`), remove all (asks first) or *Add Key…* (`ssh-add` in a terminal tab for the passphrase).
+- **Certificate**: extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password (RSA, ECDSA and Ed25519); copy it or save it as a `.pub` file.
+
+Limits: PuTTY `.ppk` keys are not read (convert them with `puttygen` first) and password-protected PKCS#12 bundles are not supported.
 
 ---
 

@@ -78,6 +78,7 @@ class WindowActions:
             "change-passphrase": self.change_passphrase,
             "show-command-manager": self.show_command_manager,
             "run-script": self.run_script,
+            "ssh-key-tools": self.ssh_key_tools,
             "stop-script": self.stop_script,
             "import-securecrt-sessions": self.import_securecrt_sessions,
             "import-putty-sessions": self.import_putty_sessions,
@@ -449,6 +450,13 @@ class WindowActions:
         from .dialogs.command_palette_dialog import CommandPalette
 
         CommandPalette(self.window).present(self.window)
+
+    def ssh_key_tools(self, *_args):
+        """Open the SSH key tools (inspect, create, agent, certificate)."""
+        self._hide_tooltip()
+        from .dialogs.ssh_key_tools_dialog import SshKeyToolsDialog
+
+        SshKeyToolsDialog(self.window).present()
 
     def run_script(self, *_args):
         """Pick a script file and run it in the current terminal."""

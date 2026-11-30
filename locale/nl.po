@@ -9858,3 +9858,311 @@ msgstr "{program} is niet gevonden op {host}."
 msgid "no shared SSH connection"
 msgstr "geen gedeelde SSH-verbinding"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(geen opmerking)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(geen)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "Er bestaat al een sleutel met deze naam; kies een ander bestand."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "Sleutel toevoegen"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "Sleutel toevoegen…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "Sleutel toevoegen"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "Agent"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "Autoriseren op een server"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "Back-up opgeslagen als {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "Certificaat"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "Kies een bestand met een privésleutel."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "Kiezen…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "Opmerking"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "Converteren in terminal"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "Sleutel converteren"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "Privésleutel converteren"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "Kopieert een ssh-copy-id-opdracht; voer die uit in een willekeurige terminal."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "Vingerafdruk kopiëren"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "Openbare sleutel kopiëren"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "ssh-copy-id-opdracht kopiëren"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "Kan het PKCS#12-bestand niet lezen (met wachtwoord beveiligde bundels worden niet ondersteund)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "Kan niet communiceren met de SSH-agent."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "Details"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 is de aanbevolen keuze"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "Voer de server in als gebruiker@host."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "Alle sleutels worden uit de SSH-agent verwijderd. De sleutelbestanden worden niet verwijderd."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "Haalt de OpenSSH-openbare sleutel uit een PEM- of DER-certificaat, of een PKCS#12-bestand zonder wachtwoord."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "Vingerafdruk"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "Vingerafdruk (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "Herstellen (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "Genereren in terminal"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "Sleutel genereren"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "Inspecteren"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "Sleutelassistent"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "Sleutelbestand"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "Sleutels geladen in de SSH-agent"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "Sleutels die de agent zonder opnieuw te vragen aan servers aanbiedt."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "Nieuw sleutelpaar"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "Er draait geen SSH-agent (SSH_AUTH_SOCK is niet ingesteld)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "Geen bestand geselecteerd"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "Rechten zijn te ruim"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "Rechten ingesteld op 600."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "Kies een privé- of openbare sleutel om de vingerafdruk en openbare sleutel te zien. Er wordt nooit om de wachtwoordzin gevraagd."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "Privésleutel"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "Privésleutel, geen wachtwoordzin"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "Privésleutel, beveiligd met een wachtwoordzin"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "PuTTY .ppk-sleutels worden niet ondersteund: converteer de sleutel eerst met puttygen."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "Openbare sleutel"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "Openbare sleutel uit een certificaat"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "Slaat een oude PEM-sleutel opnieuw op in het OpenSSH-formaat. Eerst wordt een back-up gemaakt."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "Alles verwijderen"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "Alle sleutels verwijderen?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "Verwijderen uit agent"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "Resultaat"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "Voert ssh-keygen uit in een terminaltabblad, waar u de wachtwoordzin typt (laat leeg voor geen)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "SSH-sleuteltools"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "SSH-sleuteltools…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "Openbare sleutel opslaan"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "Opslaan als .pub…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "{path} opgeslagen"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "De agent heeft geen sleutels."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "Het bestand bestaat niet."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "De map bestaat niet."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "De openbare sleutel is verborgen door de wachtwoordzin. Gebruik het bijbehorende .pub-bestand."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "Dit lijkt geen certificaat te zijn."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "Dit lijkt geen SSH-sleutelbestand te zijn."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "Type"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "Onbekend sleuteltype."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "Niet-ondersteund type openbare sleutel in dit certificaat."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "Gebruik een absoluut bestandspad."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh weigert privésleutels die door andere gebruikers leesbaar zijn."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add kon de sleutel niet verwijderen."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add kon de sleutels niet verwijderen."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen kon deze sleutel niet lezen."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} is niet geïnstalleerd."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "{tool} is verlopen (time-out)."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "Gekopieerd: {what}"

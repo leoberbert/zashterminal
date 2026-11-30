@@ -9807,3 +9807,311 @@ msgstr "{host} に {program} が見つかりませんでした。"
 msgid "no shared SSH connection"
 msgstr "共有 SSH 接続がありません"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(コメントなし)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(なし)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "この名前のキーはすでに存在します。別のファイルを選んでください。"
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "キーを追加"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "キーを追加…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "キーを追加"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "エージェント"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "サーバーで認証を許可"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "バックアップを {path} に保存しました"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "証明書"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "秘密鍵ファイルを選択してください。"
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "選択…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "コメント"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "ターミナルで変換"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "キーを変換"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "秘密鍵を変換"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "ssh-copy-id コマンドをコピーします。任意のターミナルで実行してください。"
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "フィンガープリントをコピー"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "公開鍵をコピー"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "ssh-copy-id コマンドをコピー"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "PKCS#12 ファイルを読み取れませんでした(パスワード保護されたバンドルには対応していません)。"
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "SSH エージェントと通信できませんでした。"
+
+#: src/zashterminal
+msgid "Details"
+msgstr "詳細"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 を推奨します"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "サーバーを user@host の形式で入力してください。"
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "すべてのキーが SSH エージェントからアンロードされます。キーファイルは削除されません。"
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "PEM または DER 形式の証明書、あるいはパスワードなしの PKCS#12 ファイルから OpenSSH 公開鍵を抽出します。"
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "フィンガープリント"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "フィンガープリント (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "修正 (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "ターミナルで生成"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "キーを生成"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "検査"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "キーアシスタント"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "キーファイル"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "SSH エージェントに読み込まれているキー"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "エージェントが再確認なしでサーバーに提示するキー。"
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "新しいキーペア"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "SSH エージェントが実行されていません (SSH_AUTH_SOCK が未設定です)。"
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "ファイルが選択されていません"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "パーミッションが緩すぎます"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "パーミッションを 600 に設定しました。"
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "秘密鍵または公開鍵を選ぶと、そのフィンガープリントと公開鍵を表示します。パスフレーズは求められません。"
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "秘密鍵"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "秘密鍵 (パスフレーズなし)"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "秘密鍵 (パスフレーズで保護)"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "PuTTY の .ppk キーには対応していません。先に puttygen で変換してください。"
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "公開鍵"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "証明書からの公開鍵"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "古い PEM キーを OpenSSH 形式で保存し直します。事前にバックアップコピーが作成されます。"
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "すべて削除"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "すべてのキーを削除しますか?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "エージェントから削除"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "結果"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "ターミナルのタブで ssh-keygen を実行します。パスフレーズはそこで入力します(空のままにするとなしになります)。"
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "SSH キーツール"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "SSH キーツール…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "公開鍵を保存"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr ".pub として保存…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "{path} を保存しました"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "エージェントにキーがありません。"
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "ファイルが存在しません。"
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "フォルダーが存在しません。"
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "公開鍵はパスフレーズで隠されています。対応する .pub ファイルを使用してください。"
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "証明書ではないようです。"
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "SSH キーファイルではないようです。"
+
+#: src/zashterminal
+msgid "Type"
+msgstr "種類"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "不明なキーの種類です。"
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "この証明書の公開鍵の種類には対応していません。"
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "絶対パスを指定してください。"
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh は、他のユーザーが読み取れる秘密鍵を拒否します。"
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add でキーを削除できませんでした。"
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add ですべてのキーを削除できませんでした。"
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen でこのキーを読み取れませんでした。"
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} がインストールされていません。"
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "{tool} がタイムアウトしました。"
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "コピーしました: {what}"

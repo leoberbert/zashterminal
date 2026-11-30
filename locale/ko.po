@@ -9804,3 +9804,311 @@ msgstr "{host}에서 {program}을(를) 찾을 수 없습니다."
 msgid "no shared SSH connection"
 msgstr "공유된 SSH 연결 없음"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(주석 없음)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(없음)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "이 이름의 키가 이미 있습니다. 다른 파일을 선택하세요."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "키 추가"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "키 추가…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "키 추가"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "에이전트"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "서버에서 인증"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "백업을 {path}(으)로 저장했습니다"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "인증서"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "개인 키 파일을 선택하세요."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "선택…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "주석"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "터미널에서 변환"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "키 변환"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "개인 키 변환"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "ssh-copy-id 명령을 복사합니다. 아무 터미널에서나 실행하세요."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "지문 복사"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "공개 키 복사"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "ssh-copy-id 명령 복사"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "PKCS#12 파일을 읽을 수 없습니다(비밀번호로 보호된 번들은 지원되지 않습니다)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "SSH 에이전트와 통신할 수 없습니다."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "세부 정보"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 사용을 권장합니다"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "서버를 user@host 형식으로 입력하세요."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "모든 키가 SSH 에이전트에서 해제됩니다. 키 파일은 삭제되지 않습니다."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "PEM 또는 DER 인증서, 또는 비밀번호 없는 PKCS#12 파일에서 OpenSSH 공개 키를 추출합니다."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "지문"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "지문 (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "수정 (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "터미널에서 생성"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "키 생성"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "검사"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "키 도우미"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "키 파일"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "SSH 에이전트에 로드된 키"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "에이전트가 다시 묻지 않고 서버에 제공하는 키입니다."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "새 키 쌍"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "실행 중인 SSH 에이전트가 없습니다(SSH_AUTH_SOCK이 설정되지 않음)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "선택된 파일 없음"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "권한이 너무 개방적입니다"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "권한을 600으로 설정했습니다."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "개인 키 또는 공개 키를 선택하면 지문과 공개 키를 볼 수 있습니다. 암호는 묻지 않습니다."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "개인 키"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "개인 키, 암호 없음"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "개인 키, 암호로 보호됨"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "PuTTY .ppk 키는 지원되지 않습니다. 먼저 puttygen으로 변환하세요."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "공개 키"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "인증서의 공개 키"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "오래된 PEM 키를 OpenSSH 형식으로 다시 저장합니다. 먼저 백업 사본을 만듭니다."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "모두 제거"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "모든 키를 제거할까요?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "에이전트에서 제거"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "결과"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "터미널 탭에서 ssh-keygen을 실행하며, 거기서 암호를 입력합니다(비워 두면 암호 없음)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "SSH 키 도구"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "SSH 키 도구…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "공개 키 저장"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr ".pub으로 저장…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "{path}을(를) 저장했습니다"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "에이전트에 키가 없습니다."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "파일이 존재하지 않습니다."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "폴더가 존재하지 않습니다."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "공개 키가 암호에 가려져 있습니다. 대응하는 .pub 파일을 사용하세요."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "인증서가 아닌 것 같습니다."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "SSH 키 파일이 아닌 것 같습니다."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "유형"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "알 수 없는 키 유형입니다."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "이 인증서의 공개 키 유형은 지원되지 않습니다."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "절대 파일 경로를 사용하세요."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh는 다른 사용자가 읽을 수 있는 개인 키를 거부합니다."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add가 키를 제거하지 못했습니다."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add가 키를 모두 제거하지 못했습니다."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen이 이 키를 읽을 수 없습니다."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool}이(가) 설치되어 있지 않습니다."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "{tool} 시간이 초과되었습니다."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "복사됨: {what}"
