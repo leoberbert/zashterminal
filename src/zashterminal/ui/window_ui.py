@@ -340,6 +340,15 @@ class WindowUIBuilder:
         self.window.header_bar = header_bar
 
         # Create buttons (tooltips are added via tooltip_helper below)
+        # One header toggle hides and restores the activity rail
+        self.rail_toggle_button = Gtk.ToggleButton()
+        self.rail_toggle_button.set_child(icon_image("sidebar-rail-symbolic"))
+        self.rail_toggle_button.set_focus_on_click(False)
+        self.rail_toggle_button.connect(
+            "toggled", lambda b: self._set_rail_visible(b.get_active())
+        )
+        header_bar.pack_start(self.rail_toggle_button)
+
         self.toggle_sidebar_button = Gtk.ToggleButton()
         self.toggle_sidebar_button.set_child(icon_image("computer-symbolic"))
         self.toggle_sidebar_button.add_css_class("sidebar-toggle-button")
@@ -756,44 +765,19 @@ class WindowUIBuilder:
         self.file_manager_button.connect("toggled", lambda *_a: self._sync_rail())
         self._sync_rail()
 
-        # Minimal "<" on the rail's inner edge collapses it; an edge handle restores it
-        self.rail_hide_button = Gtk.Button(
-            halign=Gtk.Align.END,
-            valign=Gtk.Align.CENTER,
-            css_classes=["flat", "zash-rail-collapse"],
-        )
-        self.rail_hide_button.set_child(icon_image("pan-start-symbolic", size=12))
-        self.rail_hide_button.set_focus_on_click(False)
-        self.rail_hide_button.connect(
-            "clicked", lambda _b: self._set_rail_visible(False)
-        )
-        self.tooltip_helper.add_tooltip(self.rail_hide_button, _("Hide Side Bar"))
-        rail_overlay = Gtk.Overlay(child=rail)
-        rail_overlay.add_overlay(self.rail_hide_button)
-
-        self.rail_handle_button = Gtk.Button(
-            valign=Gtk.Align.CENTER,
-            css_classes=["flat", "zash-rail-collapse", "zash-rail-handle"],
-        )
-        self.rail_handle_button.set_child(icon_image("pan-end-symbolic", size=12))
-        self.rail_handle_button.set_focus_on_click(False)
-        self.rail_handle_button.connect(
-            "clicked", lambda _b: self._set_rail_visible(True)
-        )
-        self.tooltip_helper.add_tooltip(self.rail_handle_button, _("Show Side Bar"))
-        holder = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        holder.append(rail_overlay)
-        holder.append(self.rail_handle_button)
         self._set_rail_visible(
             bool(self.settings_manager.get("activity_rail_visible", True)),
             save=False,
         )
-        return holder
+        return rail
 
     def _set_rail_visible(self, visible: bool, save: bool = True) -> None:
         self.activity_rail.set_visible(visible)
-        self.rail_hide_button.set_visible(visible)
-        self.rail_handle_button.set_visible(not visible)
+        self.rail_toggle_button.set_active(visible)
+        self.tooltip_helper.add_tooltip(
+            self.rail_toggle_button,
+            _("Hide Side Bar") if visible else _("Show Side Bar"),
+        )
         if save:
             self.settings_manager.set("activity_rail_visible", visible)
 
