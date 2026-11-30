@@ -468,7 +468,9 @@ class SessionTreeView:
             else:
                 widget.remove_css_class(css)
         icon.set_pixel_size(14)
-        label.set_lines(2 if is_session else 1)
+        # lines=N makes GTK use the full text width as minimum, overflowing the
+        # sidebar; the markup already limits session cards to two lines.
+        label.set_lines(-1)
         label.set_yalign(0.5)
         dot.set_visible(is_session)
         dot.remove_css_class("connected")

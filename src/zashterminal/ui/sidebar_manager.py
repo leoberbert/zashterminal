@@ -305,14 +305,12 @@ class SidebarManager:
         self._set_split_width(self._preferred_sidebar_width())
 
     def _preferred_sidebar_width(self) -> int:
-        # 260 is about half of the previous 560px clamp, just past the toolbar.
-        saved = int(self.settings_manager.get("sidebar_width", 300) or 300)
-        if saved == 300:
-            saved = 260
-        return max(220, min(saved, 280))
+        # Same width as the overlay mode (the split view's max_sidebar_width), so
+        # pinning the panel does not shrink it.
+        return 340
 
     def _set_split_width(self, width: int) -> None:
-        width = max(220, min(int(width), 280))
+        width = max(220, min(int(width), 340))
         total = self.split.get_width()
         if total <= width:
             return
@@ -345,7 +343,7 @@ class SidebarManager:
         if total <= 0:
             return GLib.SOURCE_REMOVE
         width = int(round(self.split.get_sidebar_width_fraction() * total))
-        width = max(220, min(width, 280))
+        width = max(220, min(width, 340))
         current = int(self.settings_manager.get("sidebar_width", 300) or 300)
         if current != width:
             self.settings_manager.set("sidebar_width", width)
