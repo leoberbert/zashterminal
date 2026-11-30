@@ -216,6 +216,8 @@ class DefaultSettings:
             "scroll_on_insert": True,  # Scroll to bottom on paste
             # Copy selected terminal text to the clipboard automatically
             "copy_on_select": True,
+            # Ask before pasting text with more than one line
+            "paste_confirm_multiline": True,
             "mouse_autohide": True,
             "cursor_blink": 0,
             "new_instance_behavior": "new_tab",

@@ -9457,3 +9457,35 @@ msgstr "사이드바 숨기기"
 #: src/zashterminal/ui/window_ui.py
 msgid "Show Side Bar"
 msgstr "사이드바 표시"
+
+#: src/zashterminal/terminal/manager.py
+msgid "Paste Multiple Lines?"
+msgstr "여러 줄을 붙여넣을까요?"
+
+#: src/zashterminal/terminal/manager.py
+msgid "{count} lines will be sent to the terminal:"
+msgstr "{count}줄을 터미널로 보냅니다:"
+
+#: src/zashterminal/terminal/manager.py
+msgid "… {count} more lines"
+msgstr "… {count}줄 더"
+
+#: src/zashterminal/terminal/manager.py
+msgid "Do not ask again"
+msgstr "다시 묻지 않기"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Confirm Multi-line Paste"
+msgstr "여러 줄 붙여넣기 확인"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Show the text and ask before pasting more than one line"
+msgstr "한 줄보다 많이 붙여넣기 전에 내용을 보여주고 확인합니다"
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "Interpret Escape Sequences"
+msgstr "이스케이프 시퀀스 해석"
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
+msgstr "\\r \\n \\t \\e \\b \\\\ 은(는) 제어 문자로 전송되며 \\p 은(는) 1초간 대기합니다"

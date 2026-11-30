@@ -116,6 +116,8 @@ class CommandButton:
     category: str = ""
     # Sort order within category
     sort_order: int = 0
+    # Interpret escapes (\r \n \t \e \b \\ and \p = 1 s pause) when sending
+    send_string_escapes: bool = False
 
     def to_dict(self) -> dict:
         """Convert to dictionary for JSON serialization."""
@@ -132,6 +134,7 @@ class CommandButton:
             "is_builtin": self.is_builtin,
             "category": self.category,
             "sort_order": self.sort_order,
+            "send_string_escapes": self.send_string_escapes,
         }
 
     @classmethod

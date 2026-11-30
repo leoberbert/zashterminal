@@ -9529,3 +9529,35 @@ msgstr "Masquer la barre latérale"
 #: src/zashterminal/ui/window_ui.py
 msgid "Show Side Bar"
 msgstr "Afficher la barre latérale"
+
+#: src/zashterminal/terminal/manager.py
+msgid "Paste Multiple Lines?"
+msgstr "Coller plusieurs lignes ?"
+
+#: src/zashterminal/terminal/manager.py
+msgid "{count} lines will be sent to the terminal:"
+msgstr "{count} lignes seront envoyées au terminal :"
+
+#: src/zashterminal/terminal/manager.py
+msgid "… {count} more lines"
+msgstr "… {count} lignes de plus"
+
+#: src/zashterminal/terminal/manager.py
+msgid "Do not ask again"
+msgstr "Ne plus demander"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Confirm Multi-line Paste"
+msgstr "Confirmer le collage de plusieurs lignes"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Show the text and ask before pasting more than one line"
+msgstr "Affiche le texte et demande confirmation avant de coller plus d'une ligne"
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "Interpret Escape Sequences"
+msgstr "Interpréter les séquences d'échappement"
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
+msgstr "\\r \\n \\t \\e \\b \\\\ sont envoyés comme caractères de contrôle et \\p attend une seconde"

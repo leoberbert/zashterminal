@@ -9518,3 +9518,35 @@ msgstr "Oldalsáv elrejtése"
 #: src/zashterminal/ui/window_ui.py
 msgid "Show Side Bar"
 msgstr "Oldalsáv megjelenítése"
+
+#: src/zashterminal/terminal/manager.py
+msgid "Paste Multiple Lines?"
+msgstr "Több sort illeszt be?"
+
+#: src/zashterminal/terminal/manager.py
+msgid "{count} lines will be sent to the terminal:"
+msgstr "{count} sor lesz elküldve a terminálnak:"
+
+#: src/zashterminal/terminal/manager.py
+msgid "… {count} more lines"
+msgstr "… további {count} sor"
+
+#: src/zashterminal/terminal/manager.py
+msgid "Do not ask again"
+msgstr "Ne kérdezzen többet"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Confirm Multi-line Paste"
+msgstr "Többsoros beillesztés megerősítése"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Show the text and ask before pasting more than one line"
+msgstr "Megjeleníti a szöveget, és rákérdez, mielőtt egynél több sort illesztene be"
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "Interpret Escape Sequences"
+msgstr "Escape-szekvenciák értelmezése"
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
+msgstr "\\r \\n \\t \\e \\b \\\\ vezérlőkarakterként kerül elküldésre, a \\p egy másodpercet vár"

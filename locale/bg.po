@@ -9509,3 +9509,35 @@ msgstr "Скриване на страничната лента"
 #: src/zashterminal/ui/window_ui.py
 msgid "Show Side Bar"
 msgstr "Показване на страничната лента"
+
+#: src/zashterminal/terminal/manager.py
+msgid "Paste Multiple Lines?"
+msgstr "Поставяне на няколко реда?"
+
+#: src/zashterminal/terminal/manager.py
+msgid "{count} lines will be sent to the terminal:"
+msgstr "{count} реда ще бъдат изпратени към терминала:"
+
+#: src/zashterminal/terminal/manager.py
+msgid "… {count} more lines"
+msgstr "… още {count} реда"
+
+#: src/zashterminal/terminal/manager.py
+msgid "Do not ask again"
+msgstr "Не питай отново"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Confirm Multi-line Paste"
+msgstr "Потвърждение при поставяне на много редове"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Show the text and ask before pasting more than one line"
+msgstr "Показва текста и пита, преди да постави повече от един ред"
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "Interpret Escape Sequences"
+msgstr "Тълкуване на escape последователности"
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
+msgstr "\\r \\n \\t \\e \\b \\\\ се изпращат като управляващи знаци, а \\p изчаква една секунда"

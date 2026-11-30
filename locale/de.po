@@ -9540,3 +9540,35 @@ msgstr "Seitenleiste ausblenden"
 #: src/zashterminal/ui/window_ui.py
 msgid "Show Side Bar"
 msgstr "Seitenleiste einblenden"
+
+#: src/zashterminal/terminal/manager.py
+msgid "Paste Multiple Lines?"
+msgstr "Mehrere Zeilen einfügen?"
+
+#: src/zashterminal/terminal/manager.py
+msgid "{count} lines will be sent to the terminal:"
+msgstr "{count} Zeilen werden an das Terminal gesendet:"
+
+#: src/zashterminal/terminal/manager.py
+msgid "… {count} more lines"
+msgstr "… {count} weitere Zeilen"
+
+#: src/zashterminal/terminal/manager.py
+msgid "Do not ask again"
+msgstr "Nicht mehr fragen"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Confirm Multi-line Paste"
+msgstr "Einfügen mehrerer Zeilen bestätigen"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Show the text and ask before pasting more than one line"
+msgstr "Zeigt den Text und fragt nach, bevor mehr als eine Zeile eingefügt wird"
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "Interpret Escape Sequences"
+msgstr "Escape-Sequenzen interpretieren"
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
+msgstr "\\r \\n \\t \\e \\b \\\\ werden als Steuerzeichen gesendet, und \\p wartet eine Sekunde"
