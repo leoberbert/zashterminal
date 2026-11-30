@@ -1026,6 +1026,15 @@ class PreferencesDialog(Adw.Window):
                 default_value=True,
             ),
         )
+        self._register_row(
+            behavior_group,
+            self._create_switch_row(
+                _("Confirm Multi-line Paste"),
+                _("Show the text and ask before pasting more than one line"),
+                "paste_confirm_multiline",
+                default_value=True,
+            ),
+        )
 
         cursor_group = self._make_group(page, _("Cursor"))
 

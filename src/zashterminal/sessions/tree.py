@@ -10,7 +10,7 @@ gi.require_version("Gdk", "4.0")
 from gi.repository import Gdk, Gio, GLib, GObject, Graphene, Gtk, Pango
 
 from ..core.signals import AppSignals
-from ..helpers import create_themed_popover_menu
+from ..helpers import create_themed_popover_menu, natural_sort_key
 # Lazy imports for menus - only loaded when context menus are actually needed
 # from ..ui.menus import create_folder_menu, create_root_menu, create_session_menu
 from ..utils.logger import get_logger
@@ -756,13 +756,13 @@ class SessionTreeView:
             key=lambda item: (
                 isinstance(item, SessionItem),
                 isinstance(item, LayoutItem),
-                item.name,
+                natural_sort_key(item.name),
             ),
         )
 
         # Top sections: open connections, then favorites (each session once).
         self._connected_names = self._open_session_names()
-        sessions = sorted(self.session_store, key=lambda s: s.name.lower())
+        sessions = sorted(self.session_store, key=lambda s: natural_sort_key(s.name))
         connected = [s for s in sessions if s.name in self._connected_names]
         favorites = [
             s for s in sessions if s.favorite and s.name not in self._connected_names
@@ -840,7 +840,7 @@ class SessionTreeView:
             key=lambda item: (
                 isinstance(item, SessionItem),
                 isinstance(item, LayoutItem),
-                item.name,
+                natural_sort_key(item.name),
             ),
         )
         for child in sorted_children:

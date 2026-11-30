@@ -9502,3 +9502,35 @@ msgstr "Dölj sidofält"
 #: src/zashterminal/ui/window_ui.py
 msgid "Show Side Bar"
 msgstr "Visa sidofält"
+
+#: src/zashterminal/terminal/manager.py
+msgid "Paste Multiple Lines?"
+msgstr ""
+
+#: src/zashterminal/terminal/manager.py
+msgid "{count} lines will be sent to the terminal:"
+msgstr ""
+
+#: src/zashterminal/terminal/manager.py
+msgid "… {count} more lines"
+msgstr ""
+
+#: src/zashterminal/terminal/manager.py
+msgid "Do not ask again"
+msgstr ""
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Confirm Multi-line Paste"
+msgstr ""
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Show the text and ask before pasting more than one line"
+msgstr ""
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "Interpret Escape Sequences"
+msgstr ""
+
+#: src/zashterminal/ui/dialogs/command_manager_dialog.py
+msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
+msgstr ""

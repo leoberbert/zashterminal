@@ -1093,6 +1093,14 @@ class CommandEditorDialog(Adw.Window):
         self.simple_execution_mode_row.set_selected(0)  # Default: Insert Only
         basic_group.add(self.simple_execution_mode_row)
 
+        self.simple_escapes_row = Adw.SwitchRow(
+            title=_("Interpret Escape Sequences"),
+            subtitle=_(
+                "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
+            ),
+        )
+        basic_group.add(self.simple_escapes_row)
+
         simple_step.append(basic_group)
 
         # Command
@@ -2282,6 +2290,7 @@ class CommandEditorDialog(Adw.Window):
             # Execution mode (0 = Insert Only, 1 = Insert and Execute)
             exec_mode_idx = 1 if self.command.execution_mode == ExecutionMode.INSERT_AND_EXECUTE else 0
             self.simple_execution_mode_row.set_selected(exec_mode_idx)
+            self.simple_escapes_row.set_active(self.command.send_string_escapes)
 
             self.wizard_stack.set_visible_child_name("simple")
 
@@ -2322,7 +2331,9 @@ class CommandEditorDialog(Adw.Window):
             exec_mode_idx = self.simple_execution_mode_row.get_selected()
             exec_mode = ExecutionMode.INSERT_ONLY if exec_mode_idx == 0 else ExecutionMode.INSERT_AND_EXECUTE
             form_fields = []
+            send_escapes = self.simple_escapes_row.get_active()
         else:
+            send_escapes = False
             name = self.form_name_row.get_text().strip()
             description = self.form_description_row.get_text().strip()
             icon_name = self.form_icon_entry.get_text().strip() or "utilities-terminal-symbolic"
@@ -2423,6 +2434,7 @@ class CommandEditorDialog(Adw.Window):
             category=_("Custom"),
             is_builtin=is_builtin,
             form_fields=form_fields,
+            send_string_escapes=send_escapes,
         )
 
         self.emit("save-requested", new_command)
@@ -2727,7 +2739,11 @@ class CommandManagerDialog(Adw.Dialog):
             # Send command directly to the current terminal
             cmd_text = command.command_template
             execute = command.execution_mode == ExecutionMode.INSERT_AND_EXECUTE
-            self.emit("command-selected", cmd_text, execute)
+            terminal = self.parent_window.tab_manager.get_selected_terminal()
+            if command.send_string_escapes and terminal:
+                self.parent_window.send_string_to_terminal(terminal, cmd_text, execute)
+            else:
+                self.emit("command-selected", cmd_text, execute)
             self.close()
 
     def _on_command_activated_all(self, widget, command: CommandButton):
@@ -3169,6 +3185,7 @@ class CommandManagerDialog(Adw.Dialog):
             is_builtin=False,  # Duplicates are always custom
             category=command.category,
             sort_order=command.sort_order,
+            send_string_escapes=command.send_string_escapes,
         )
 
         # Open editor with the copy

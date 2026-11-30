@@ -1798,6 +1798,26 @@ class ZashTerminalWindow(WindowSearchBroadcastMixin, Adw.ApplicationWindow):
         else:
             self.command_manager_dialog.present()
 
+    def send_string_to_terminal(self, terminal, text: str, execute: bool) -> None:
+        """Send ``text`` with escape sequences and ``\\p`` pauses interpreted."""
+        from .terminal.send_string import parse_send_string
+
+        steps = parse_send_string(text)
+        if execute:
+            steps.append(b"\n")
+
+        def run(index: int) -> None:
+            while index < len(steps):
+                step = steps[index]
+                index += 1
+                if isinstance(step, float):
+                    GLib.timeout_add(int(step * 1000), lambda i=index: run(i) or False)
+                    return
+                terminal.feed_child(step)
+
+        run(0)
+        terminal.grab_focus()
+
     def _on_command_selected_from_manager(
         self, dialog, command_text: str, execute: bool
     ):
@@ -1858,7 +1878,9 @@ class ZashTerminalWindow(WindowSearchBroadcastMixin, Adw.ApplicationWindow):
             cmd_text = command.command_template
             execute = command.execution_mode == ExecutionMode.INSERT_AND_EXECUTE
 
-            if terminal:
+            if terminal and command.send_string_escapes:
+                self.send_string_to_terminal(terminal, cmd_text, execute)
+            elif terminal:
                 if execute:
                     command_bytes = cmd_text.encode("utf-8") + b"\n"
                     terminal.feed_child(command_bytes)

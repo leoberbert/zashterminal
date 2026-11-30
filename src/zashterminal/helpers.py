@@ -1,6 +1,7 @@
 # zashterminal/helpers.py
 
-from typing import Set
+import re
+from typing import List, Set, Union
 from urllib.parse import urlparse
 
 from gi.repository import GLib, Gtk
@@ -188,3 +189,14 @@ def safe_popover_popdown(popover: Gtk.Popover) -> None:
         return False
 
     GLib.idle_add(_do_popdown)
+
+
+_DIGITS = re.compile(r"(\d+)")
+
+
+def natural_sort_key(name: str) -> List[Union[int, str]]:
+    """Case-insensitive key that orders digit runs by value (host2 < host10)."""
+    return [
+        int(part) if part.isdigit() else part
+        for part in _DIGITS.split(name.casefold())
+    ]

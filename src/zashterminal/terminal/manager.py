@@ -40,6 +40,7 @@ from .manager_balabit import TerminalBalabitMixin
 from .manager_execute import TerminalExecuteMixin
 from .manager_ssh import TerminalSSHLifecycleMixin
 from .manager_urls import TerminalUrlMixin
+from .paste_guard import needs_paste_confirmation
 from .registry import (
     ManualSSHTracker,
     TerminalLifecycleManager,
@@ -1590,7 +1591,62 @@ class TerminalManager(
         return True
 
     def paste_clipboard(self, terminal: Vte.Terminal):
-        terminal.paste_clipboard()
+        if not self.settings_manager.get("paste_confirm_multiline", True):
+            terminal.paste_clipboard()
+            return
+        clipboard = terminal.get_clipboard()
+
+        def on_text(source, result):
+            try:
+                text = source.read_text_finish(result)
+            except Exception:
+                text = None
+            if text and needs_paste_confirmation(text):
+                self._confirm_multiline_paste(terminal, text)
+            else:
+                terminal.paste_clipboard()
+
+        clipboard.read_text_async(None, on_text)
+
+    def _confirm_multiline_paste(self, terminal: Vte.Terminal, text: str):
+        """Show the text about to be pasted and ask before sending it."""
+        lines = text.splitlines()
+        preview = "\n".join(lines[:15])
+        if len(lines) > 15:
+            preview += "\n" + _("… {count} more lines").format(count=len(lines) - 15)
+
+        dialog = Adw.MessageDialog(
+            transient_for=self.parent_window,
+            heading=_("Paste Multiple Lines?"),
+            body=_("{count} lines will be sent to the terminal:").format(
+                count=len(lines)
+            ),
+            close_response="cancel",
+        )
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        label = Gtk.Label(label=preview, xalign=0, selectable=True)
+        label.add_css_class("monospace")
+        scrolled = Gtk.ScrolledWindow(min_content_height=80, max_content_height=240)
+        scrolled.set_propagate_natural_height(True)
+        scrolled.set_child(label)
+        box.append(scrolled)
+        check = Gtk.CheckButton(label=_("Do not ask again"))
+        box.append(check)
+        dialog.set_extra_child(box)
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("paste", _("Paste"))
+        dialog.set_default_response("cancel")
+        dialog.set_response_appearance("paste", Adw.ResponseAppearance.DESTRUCTIVE)
+
+        def on_response(dlg, response_id):
+            if response_id == "paste":
+                if check.get_active():
+                    self.settings_manager.set("paste_confirm_multiline", False)
+                terminal.paste_text(text)
+                terminal.grab_focus()
+
+        dialog.connect("response", on_response)
+        dialog.present()
 
     def select_all(self, terminal: Vte.Terminal):
         terminal.select_all()
