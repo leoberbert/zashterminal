@@ -9677,3 +9677,95 @@ msgstr "Kontrollerer vertsnøkkel…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Kunne ikke lagre vertsnøkkelen: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Skriv inn passfrase for konfigurasjon"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Passfrasen er ikke riktig."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Lagrede øktpassord er beskyttet av en passfrase."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Passfrase"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Fortsett uten lagrede passord"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Lås opp"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Kobler til {count} økt(er) på nytt…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Ingen frakoblede økter å koble til på nytt."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Passfrase for konfigurasjon…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Koble til alle økter på nytt"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Lagrede passord"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Passfrase for konfigurasjon"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Beskytt lagrede øktpassord med en passfrase som kreves ved oppstart"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Passfrasen beskytter passordene som er lagret i øktene dine. Den kreves når programmet starter og lagres aldri. Hvis du glemmer den, går de lagrede passordene tapt. La den nye passfrasen stå tom for å fjerne den."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Gjeldende passfrase"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Ny passfrase"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Bekreft ny passfrase"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Den gjeldende passfrasen er ikke riktig."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "De nye passfrasene stemmer ikke overens."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Skriv inn en ny passfrase."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Passfrase oppdatert ({count} passord kryptert på nytt)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Passfrase fjernet ({count} passord kryptert på nytt)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} kunne ikke dekrypteres."

@@ -9664,3 +9664,95 @@ msgstr "Проверка ключа хоста…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Не удалось сохранить ключ хоста: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Введите парольную фразу конфигурации"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Неверная парольная фраза."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Сохранённые пароли сеансов защищены парольной фразой."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Парольная фраза"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Продолжить без сохранённых паролей"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Разблокировать"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Переподключение сеансов: {count}…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Нет отключённых сеансов для переподключения."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Парольная фраза конфигурации…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Переподключить все сеансы"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Сохранённые пароли"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Парольная фраза конфигурации"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Защитить сохранённые пароли сеансов парольной фразой, запрашиваемой при запуске"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Парольная фраза защищает пароли, сохранённые в ваших сеансах. Она запрашивается при запуске приложения и нигде не хранится. Если вы её забудете, сохранённые пароли будут потеряны. Оставьте новую парольную фразу пустой, чтобы удалить её."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Текущая парольная фраза"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Новая парольная фраза"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Подтвердите новую парольную фразу"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Текущая парольная фраза неверна."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Новые парольные фразы не совпадают."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Введите новую парольную фразу."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Парольная фраза обновлена (паролей перешифровано: {count})."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Парольная фраза удалена (паролей перешифровано: {count})."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "Не удалось расшифровать: {count}."

@@ -29,6 +29,31 @@ AI_ASSISTANT_API_KEY_NAME = "ai_assistant_api_key"
 
 _secret_service_available: Optional[bool] = None
 
+# Optional passphrase protecting saved session passwords (kept in memory only).
+_active_passphrase = ""
+PASSPHRASE_CHECK_MARKER = "zashterminal-passphrase-check"
+
+
+def set_active_passphrase(passphrase: str) -> None:
+    global _active_passphrase
+    _active_passphrase = passphrase or ""
+
+
+def get_active_passphrase() -> str:
+    return _active_passphrase
+
+
+def make_passphrase_check(passphrase: str) -> str:
+    """Value stored in settings to verify a passphrase later (no passphrase kept)."""
+    return encrypt_session_password(PASSPHRASE_CHECK_MARKER, passphrase)
+
+
+def verify_passphrase(check: str, passphrase: str) -> bool:
+    try:
+        return decrypt_session_password(check, passphrase) == PASSPHRASE_CHECK_MARKER
+    except ZashterminalError:
+        return False
+
 
 def _get_securecrt_v2_crypto_backend() -> Tuple[Optional[object], Optional[object]]:
     """
@@ -80,11 +105,15 @@ def is_securecrt_v2_password(value: str) -> bool:
     return bool(value and value.startswith(SECURECRT_V2_PREFIX))
 
 
-def encrypt_session_password(password: str, config_passphrase: str = "") -> str:
+def encrypt_session_password(
+    password: str, config_passphrase: Optional[str] = None
+) -> str:
     """
     Encrypt plaintext password in a SecureCRT Password V2-compatible payload.
-    Result format: `02:<hex>`.
+    Result format: `02:<hex>`. ``config_passphrase=None`` uses the active one.
     """
+    if config_passphrase is None:
+        config_passphrase = _active_passphrase
     aes, sha256 = _get_securecrt_v2_crypto_backend()
     if aes is None or sha256 is None:
         raise ZashterminalError(
@@ -110,11 +139,28 @@ def encrypt_session_password(password: str, config_passphrase: str = "") -> str:
     return f"{SECURECRT_V2_PREFIX}{encrypted_hex}"
 
 
-def decrypt_session_password(value: str, config_passphrase: str = "") -> str:
+def decrypt_session_password(
+    value: str, config_passphrase: Optional[str] = None
+) -> str:
     """
     Decrypt a SecureCRT Password V2-compatible value.
     Accepts either `<hex>` or `02:<hex>`.
+
+    ``config_passphrase=None`` uses the active passphrase and, if that fails,
+    the empty one (passwords imported from SecureCRT or saved before a
+    passphrase was set).
     """
+    if config_passphrase is None:
+        try:
+            return _decrypt_session_password(value, _active_passphrase)
+        except ZashterminalError:
+            if not _active_passphrase:
+                raise
+            return _decrypt_session_password(value, "")
+    return _decrypt_session_password(value, config_passphrase)
+
+
+def _decrypt_session_password(value: str, config_passphrase: str) -> str:
     aes, sha256 = _get_securecrt_v2_crypto_backend()
     if aes is None or sha256 is None:
         raise ZashterminalError(

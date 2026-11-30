@@ -9623,3 +9623,95 @@ msgstr "正在检查主机密钥…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "无法保存主机密钥：{error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "输入配置密码短语"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "密码短语不正确。"
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "已保存的会话密码受密码短语保护。"
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "密码短语"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "不使用已保存的密码继续"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "解锁"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "正在重新连接 {count} 个会话…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "没有需要重新连接的已断开会话。"
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "配置密码短语…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "重新连接所有会话"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "已保存的密码"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "配置密码短语"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "使用启动时询问的密码短语保护已保存的会话密码"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "密码短语用于保护您会话中保存的密码。它会在应用程序启动时询问,且不会被存储。如果忘记,已保存的密码将丢失。将新密码短语留空即可移除。"
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "当前密码短语"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "新密码短语"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "确认新密码短语"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "当前密码短语不正确。"
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "两次输入的新密码短语不一致。"
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "请输入新的密码短语。"
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "密码短语已更新(已重新加密 {count} 个密码)。"
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "密码短语已移除(已重新加密 {count} 个密码)。"
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} 个无法解密。"

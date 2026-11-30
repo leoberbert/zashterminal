@@ -36,11 +36,13 @@ class MainApplicationMenu:
         imports.append("Multi PuTTY…", "win.import-multiputty-sessions")
         imports.append("mRemoteNG…", "win.import-mremoteng-sessions")
         sessions = Gio.Menu()
+        sessions.append(_("Reconnect All Sessions"), "win.reconnect-all")
         sessions.append_submenu(_("Import Sessions"), imports)
         menu.append_section(_("Sessions"), sessions)
 
         tools = Gio.Menu()
         tools.append_item(MainApplicationMenu._tftp_menu_item(parent_window))
+        tools.append(_("Configuration Passphrase…"), "win.change-passphrase")
         menu.append_section(_("Tools"), tools)
 
         app_section = Gio.Menu()

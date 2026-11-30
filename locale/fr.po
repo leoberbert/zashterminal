@@ -9697,3 +9697,95 @@ msgstr "Vérification de la clé d'hôte…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Impossible d'enregistrer la clé d'hôte : {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Saisir la phrase secrète de configuration"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "La phrase secrète est incorrecte."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Les mots de passe de session enregistrés sont protégés par une phrase secrète."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Phrase secrète"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Continuer sans les mots de passe enregistrés"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Déverrouiller"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Reconnexion de {count} session(s)…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Aucune session déconnectée à reconnecter."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Phrase secrète de configuration…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Reconnecter toutes les sessions"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Mots de passe enregistrés"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Phrase secrète de configuration"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Protéger les mots de passe de session enregistrés avec une phrase secrète demandée au démarrage"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "La phrase secrète protège les mots de passe enregistrés dans vos sessions. Elle est demandée au démarrage de l'application et n'est jamais stockée. Si vous l'oubliez, les mots de passe enregistrés sont perdus. Laissez la nouvelle phrase secrète vide pour la supprimer."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Phrase secrète actuelle"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Nouvelle phrase secrète"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Confirmer la nouvelle phrase secrète"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "La phrase secrète actuelle est incorrecte."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Les nouvelles phrases secrètes ne correspondent pas."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Saisissez une nouvelle phrase secrète."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Phrase secrète mise à jour ({count} mot(s) de passe rechiffré(s))."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Phrase secrète supprimée ({count} mot(s) de passe rechiffré(s))."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} n'a pas pu être déchiffré."

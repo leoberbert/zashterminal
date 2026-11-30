@@ -9667,3 +9667,95 @@ msgstr "Provjera ključa hosta…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Nije moguće spremiti ključ hosta: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Unesite zaporku konfiguracije"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Zaporka nije ispravna."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Spremljene lozinke sesija zaštićene su zaporkom."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Zaporka"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Nastavi bez spremljenih lozinki"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Otključaj"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Ponovno povezivanje: {count} sesija…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Nema prekinutih sesija za ponovno povezivanje."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Zaporka konfiguracije…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Ponovno poveži sve sesije"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Spremljene lozinke"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Zaporka konfiguracije"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Zaštiti spremljene lozinke sesija zaporkom koja se traži pri pokretanju"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Zaporka štiti lozinke spremljene u vašim sesijama. Traži se pri pokretanju aplikacije i nikad se ne pohranjuje. Ako je zaboravite, spremljene lozinke bit će izgubljene. Ostavite novu zaporku praznom da je uklonite."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Trenutna zaporka"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Nova zaporka"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Potvrdite novu zaporku"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Trenutna zaporka nije ispravna."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Nove zaporke se ne podudaraju."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Unesite novu zaporku."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Zaporka je ažurirana (ponovno šifrirano lozinki: {count})."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Zaporka je uklonjena (ponovno šifrirano lozinki: {count})."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "Nije moguće dešifrirati: {count}."

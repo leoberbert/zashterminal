@@ -9644,3 +9644,95 @@ msgstr "בודק מפתח מארח…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "לא ניתן לשמור את מפתח המארח: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "הזן ביטוי סיסמה לתצורה"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "ביטוי הסיסמה שגוי."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "סיסמאות ההפעלה השמורות מוגנות באמצעות ביטוי סיסמה."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "ביטוי סיסמה"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "המשך בלי סיסמאות שמורות"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "בטל נעילה"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "מתחבר מחדש ל-{count} הפעלות…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "אין הפעלות מנותקות להתחברות מחדש."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "ביטוי סיסמה לתצורה…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "התחבר מחדש לכל ההפעלות"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "סיסמאות שמורות"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "ביטוי סיסמה לתצורה"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "הגן על סיסמאות ההפעלה השמורות באמצעות ביטוי סיסמה הנדרש בעת ההפעלה"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "ביטוי הסיסמה מגן על הסיסמאות השמורות בהפעלות שלך. הוא נדרש בעת הפעלת היישום ואינו נשמר לעולם. אם תשכח אותו, הסיסמאות השמורות יאבדו. השאר את ביטוי הסיסמה החדש ריק כדי להסיר אותו."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "ביטוי הסיסמה הנוכחי"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "ביטוי סיסמה חדש"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "אשר ביטוי סיסמה חדש"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "ביטוי הסיסמה הנוכחי שגוי."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "ביטויי הסיסמה החדשים אינם תואמים."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "הזן ביטוי סיסמה חדש."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "ביטוי הסיסמה עודכן ({count} סיסמאות הוצפנו מחדש)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "ביטוי הסיסמה הוסר ({count} סיסמאות הוצפנו מחדש)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "לא ניתן היה לפענח {count}."

@@ -43,6 +43,7 @@ SHORTCUT_DATA = [
             ("clear-session", _("Clear Session")),
             ("toggle-search", _("Search in Terminal")),
             ("toggle-broadcast", _("Send Command to All Tabs")),
+            ("reconnect-all", _("Reconnect All Sessions")),
             ("ai-assistant", _("Ask AI Assistant")),
         ],
     },

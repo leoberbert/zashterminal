@@ -941,6 +941,39 @@ class SessionOperations:
                 return folder, i
         return None, -1
 
+    def change_config_passphrase(self, old: str, new: str) -> Tuple[int, int]:
+        """Re-encrypt every saved session password from ``old`` to ``new``.
+
+        Returns ``(re-encrypted, could_not_decrypt)``. Passwords that cannot be
+        decrypted are left untouched. Nothing changes if saving fails.
+        """
+        from ..utils import crypto
+
+        changes = []
+        failed = 0
+        for session in self.session_store:
+            if not isinstance(session, SessionItem):
+                continue
+            blob = session.encrypted_password
+            if not blob:
+                continue
+            try:
+                try:
+                    plain = crypto.decrypt_session_password(blob, old)
+                except Exception:
+                    plain = crypto.decrypt_session_password(blob, "")
+                changes.append((session, blob, crypto.encrypt_session_password(plain, new)))
+            except Exception as e:
+                self.logger.warning(f"Cannot re-encrypt password of '{session.name}': {e}")
+                failed += 1
+        for session, _old_blob, new_blob in changes:
+            session.encrypted_password = new_blob
+        if changes and not self._save_changes():
+            for session, old_blob, _new_blob in changes:
+                session.encrypted_password = old_blob
+            raise RuntimeError(_("Failed to save updated session data."))
+        return len(changes), failed
+
     def _save_changes(self) -> bool:
         """Saves all session and folder data."""
         return self.storage_manager.save_sessions_and_folders_safe(

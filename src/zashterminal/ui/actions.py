@@ -71,6 +71,8 @@ class WindowActions:
             "toggle-file-manager": self.toggle_file_manager,
             "toggle-search": self.toggle_search,
             "toggle-broadcast": self.toggle_broadcast,
+            "reconnect-all": self.reconnect_all,
+            "change-passphrase": self.change_passphrase,
             "show-command-manager": self.show_command_manager,
             "import-securecrt-sessions": self.import_securecrt_sessions,
             "import-putty-sessions": self.import_putty_sessions,
@@ -413,6 +415,22 @@ class WindowActions:
         self.window.search_button.set_active(
             not self.window.search_button.get_active()
         )
+
+    def reconnect_all(self, *_args):
+        """Reconnect every SSH tab whose connection dropped or failed."""
+        count = self.window.tab_manager.reconnect_all_disconnected()
+        message = (
+            _("Reconnecting {count} session(s)…").format(count=count)
+            if count
+            else _("No disconnected sessions to reconnect.")
+        )
+        self.window.toast_overlay.add_toast(Adw.Toast(title=message))
+
+    def change_passphrase(self, *_args):
+        """Set, change or remove the configuration passphrase."""
+        from .dialogs.passphrase_dialog import PassphraseDialog
+
+        PassphraseDialog(self.window).present()
 
     def toggle_broadcast(self, *_args):
         self.window.broadcast_button.set_active(

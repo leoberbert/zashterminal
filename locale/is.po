@@ -9667,3 +9667,95 @@ msgstr "Athuga hýsilslykil…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Ekki tókst að vista hýsilslykilinn: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Sláðu inn lykilsetningu stillinga"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Lykilsetningin er röng."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Vistuð lykilorð lota eru varin með lykilsetningu."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Lykilsetning"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Halda áfram án vistaðra lykilorða"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Aflæsa"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Endurtengi {count} lotu/lotur…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Engar aftengdar lotur til að tengja aftur."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Lykilsetning stillinga…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Endurtengja allar lotur"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Vistuð lykilorð"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Lykilsetning stillinga"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Verja vistuð lykilorð lota með lykilsetningu sem beðið er um við ræsingu"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Lykilsetningin ver lykilorðin sem vistuð eru í lotunum þínum. Beðið er um hana þegar forritið ræsist og hún er aldrei vistuð. Ef þú gleymir henni glatast vistuðu lykilorðin. Skildu nýju lykilsetninguna eftir auða til að fjarlægja hana."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Núverandi lykilsetning"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Ný lykilsetning"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Staðfestu nýja lykilsetningu"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Núverandi lykilsetning er röng."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Nýju lykilsetningarnar passa ekki saman."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Sláðu inn nýja lykilsetningu."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Lykilsetning uppfærð ({count} lykilorð endurdulrituð)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Lykilsetning fjarlægð ({count} lykilorð endurdulrituð)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "Ekki tókst að afkóða {count}."

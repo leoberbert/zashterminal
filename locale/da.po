@@ -9675,3 +9675,95 @@ msgstr "Kontrollerer værtsnøgle…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Værtsnøglen kunne ikke gemmes: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Indtast adgangssætning til konfiguration"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Adgangssætningen er forkert."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Gemte sessionsadgangskoder er beskyttet af en adgangssætning."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Adgangssætning"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Fortsæt uden gemte adgangskoder"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Lås op"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Genopretter forbindelse til {count} session(er)…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Ingen afbrudte sessioner at genoprette forbindelse til."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Konfigurationsadgangssætning…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Genopret alle sessioner"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Gemte adgangskoder"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Konfigurationsadgangssætning"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Beskyt gemte sessionsadgangskoder med en adgangssætning, der spørges om ved start"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Adgangssætningen beskytter de adgangskoder, der er gemt i dine sessioner. Der spørges om den, når programmet starter, og den gemmes aldrig. Hvis du glemmer den, går de gemte adgangskoder tabt. Lad den nye adgangssætning stå tom for at fjerne den."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Nuværende adgangssætning"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Ny adgangssætning"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Bekræft ny adgangssætning"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Den nuværende adgangssætning er forkert."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "De nye adgangssætninger er ikke ens."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Indtast en ny adgangssætning."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Adgangssætning opdateret ({count} adgangskode(r) genkrypteret)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Adgangssætning fjernet ({count} adgangskode(r) genkrypteret)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} kunne ikke dekrypteres."

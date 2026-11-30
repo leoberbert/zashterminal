@@ -9694,3 +9694,95 @@ msgstr "Comprobando clave de host…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "No se pudo guardar la clave de host: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Introduzca la frase de contraseña de configuración"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "La frase de contraseña no es correcta."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Las contraseñas guardadas de las sesiones están protegidas por una frase de contraseña."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Frase de contraseña"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Continuar sin contraseñas guardadas"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Desbloquear"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Reconectando {count} sesión(es)…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "No hay sesiones desconectadas que reconectar."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Frase de contraseña de configuración…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Reconectar todas las sesiones"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Contraseñas guardadas"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Frase de contraseña de configuración"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Proteger las contraseñas guardadas de las sesiones con una frase de contraseña solicitada al iniciar"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "La frase de contraseña protege las contraseñas guardadas en sus sesiones. Se solicita al iniciar la aplicación y nunca se almacena. Si la olvida, las contraseñas guardadas se pierden. Deje vacía la nueva frase de contraseña para eliminarla."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Frase de contraseña actual"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Nueva frase de contraseña"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Confirmar nueva frase de contraseña"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "La frase de contraseña actual no es correcta."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Las nuevas frases de contraseña no coinciden."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Introduzca una nueva frase de contraseña."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Frase de contraseña actualizada ({count} contraseña(s) recifrada(s))."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Frase de contraseña eliminada ({count} contraseña(s) recifrada(s))."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "No se pudo descifrar {count}."

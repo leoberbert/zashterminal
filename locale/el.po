@@ -9697,3 +9697,95 @@ msgstr "Έλεγχος κλειδιού κεντρικού υπολογιστή�
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Δεν ήταν δυνατή η αποθήκευση του κλειδιού κεντρικού υπολογιστή: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Εισαγάγετε τη φράση πρόσβασης διαμόρφωσης"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Η φράση πρόσβασης δεν είναι σωστή."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Οι αποθηκευμένοι κωδικοί των συνεδριών προστατεύονται με φράση πρόσβασης."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Φράση πρόσβασης"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Συνέχεια χωρίς αποθηκευμένους κωδικούς"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Ξεκλείδωμα"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Επανασύνδεση {count} συνεδρίας(ών)…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Δεν υπάρχουν αποσυνδεδεμένες συνεδρίες για επανασύνδεση."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Φράση πρόσβασης διαμόρφωσης…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Επανασύνδεση όλων των συνεδριών"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Αποθηκευμένοι κωδικοί"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Φράση πρόσβασης διαμόρφωσης"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Προστασία των αποθηκευμένων κωδικών συνεδριών με φράση πρόσβασης που ζητείται κατά την εκκίνηση"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Η φράση πρόσβασης προστατεύει τους κωδικούς που είναι αποθηκευμένοι στις συνεδρίες σας. Ζητείται κατά την εκκίνηση της εφαρμογής και δεν αποθηκεύεται ποτέ. Αν την ξεχάσετε, οι αποθηκευμένοι κωδικοί χάνονται. Αφήστε τη νέα φράση πρόσβασης κενή για να την καταργήσετε."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Τρέχουσα φράση πρόσβασης"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Νέα φράση πρόσβασης"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Επιβεβαίωση νέας φράσης πρόσβασης"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Η τρέχουσα φράση πρόσβασης δεν είναι σωστή."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Οι νέες φράσεις πρόσβασης δεν ταιριάζουν."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Εισαγάγετε μια νέα φράση πρόσβασης."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Η φράση πρόσβασης ενημερώθηκε (επανακρυπτογραφήθηκαν {count} κωδικός(οί))."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Η φράση πρόσβασης καταργήθηκε (επανακρυπτογραφήθηκαν {count} κωδικός(οί))."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "Δεν ήταν δυνατή η αποκρυπτογράφηση: {count}."

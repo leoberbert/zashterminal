@@ -9625,3 +9625,95 @@ msgstr "호스트 키 확인 중…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "호스트 키를 저장할 수 없습니다: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "구성 암호문 입력"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "암호문이 올바르지 않습니다."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "저장된 세션 비밀번호는 암호문으로 보호됩니다."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "암호문"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "저장된 비밀번호 없이 계속"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "잠금 해제"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "{count}개 세션 다시 연결 중…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "다시 연결할 끊어진 세션이 없습니다."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "구성 암호문…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "모든 세션 다시 연결"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "저장된 비밀번호"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "구성 암호문"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "시작 시 요청하는 암호문으로 저장된 세션 비밀번호 보호"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "암호문은 세션에 저장된 비밀번호를 보호합니다. 애플리케이션을 시작할 때 요청되며 저장되지 않습니다. 잊어버리면 저장된 비밀번호를 복구할 수 없습니다. 새 암호문을 비워 두면 제거됩니다."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "현재 암호문"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "새 암호문"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "새 암호문 확인"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "현재 암호문이 올바르지 않습니다."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "새 암호문이 일치하지 않습니다."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "새 암호문을 입력하세요."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "암호문이 업데이트되었습니다(비밀번호 {count}개 다시 암호화됨)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "암호문이 제거되었습니다(비밀번호 {count}개 다시 암호화됨)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count}개를 복호화할 수 없습니다."

@@ -9675,3 +9675,95 @@ msgstr "Tarkistetaan isäntäavainta…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Isäntäavaimen tallennus epäonnistui: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Anna asetusten salalause"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Salalause ei ole oikein."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Tallennetut istuntojen salasanat on suojattu salalauseella."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Salalause"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Jatka ilman tallennettuja salasanoja"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Avaa lukitus"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Yhdistetään uudelleen {count} istuntoa…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Ei katkenneita istuntoja, joihin yhdistää uudelleen."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Asetusten salalause…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Yhdistä kaikki istunnot uudelleen"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Tallennetut salasanat"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Asetusten salalause"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Suojaa tallennetut istuntojen salasanat käynnistyksessä kysyttävällä salalauseella"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Salalause suojaa istunnoissasi tallennettuja salasanoja. Se kysytään sovelluksen käynnistyessä, eikä sitä tallenneta. Jos unohdat sen, tallennetut salasanat menetetään. Jätä uusi salalause tyhjäksi poistaaksesi sen."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Nykyinen salalause"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Uusi salalause"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Vahvista uusi salalause"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Nykyinen salalause ei ole oikein."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Uudet salalauseet eivät täsmää."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Anna uusi salalause."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Salalause päivitetty ({count} salasanaa salattu uudelleen)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Salalause poistettu ({count} salasanaa salattu uudelleen)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} salauksen purku epäonnistui."

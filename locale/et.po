@@ -9707,3 +9707,95 @@ msgstr "Hosti võtme kontrollimine…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Hosti võtit ei õnnestunud salvestada: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Sisestage konfiguratsiooni paroolifraas"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Paroolifraas ei ole õige."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Salvestatud seansiparoole kaitseb paroolifraas."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Paroolifraas"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Jätka ilma salvestatud paroolideta"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Ava lukk"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "{count} seansi taasühendamine…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Taasühendamiseks pole katkestatud seansse."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Konfiguratsiooni paroolifraas…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Ühenda kõik seansid uuesti"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Salvestatud paroolid"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Konfiguratsiooni paroolifraas"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Kaitse salvestatud seansiparoole käivitamisel küsitava paroolifraasiga"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Paroolifraas kaitseb teie seanssidesse salvestatud paroole. Seda küsitakse rakenduse käivitamisel ja seda ei salvestata kunagi. Kui unustate selle, lähevad salvestatud paroolid kaotsi. Eemaldamiseks jätke uus paroolifraas tühjaks."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Praegune paroolifraas"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Uus paroolifraas"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Kinnitage uus paroolifraas"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Praegune paroolifraas ei ole õige."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Uued paroolifraasid ei ühti."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Sisestage uus paroolifraas."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Paroolifraas uuendatud ({count} parooli krüptitud uuesti)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Paroolifraas eemaldatud ({count} parooli krüptitud uuesti)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} dekrüptimine ebaõnnestus."

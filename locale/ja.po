@@ -9628,3 +9628,95 @@ msgstr "ホストキーを確認中…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "ホストキーを保存できませんでした: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "設定パスフレーズを入力"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "パスフレーズが正しくありません。"
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "保存されたセッションのパスワードはパスフレーズで保護されています。"
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "パスフレーズ"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "保存されたパスワードなしで続行"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "ロック解除"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "{count} 件のセッションを再接続中…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "再接続する切断済みセッションはありません。"
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "設定パスフレーズ…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "すべてのセッションを再接続"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "保存されたパスワード"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "設定パスフレーズ"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "起動時に確認するパスフレーズで保存されたセッションのパスワードを保護する"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "パスフレーズは、セッションに保存されたパスワードを保護します。アプリケーションの起動時に要求され、保存されることはありません。忘れた場合、保存されたパスワードは失われます。新しいパスフレーズを空のままにすると解除されます。"
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "現在のパスフレーズ"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "新しいパスフレーズ"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "新しいパスフレーズの確認"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "現在のパスフレーズが正しくありません。"
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "新しいパスフレーズが一致しません。"
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "新しいパスフレーズを入力してください。"
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "パスフレーズを更新しました（{count} 件のパスワードを再暗号化）。"
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "パスフレーズを削除しました（{count} 件のパスワードを再暗号化）。"
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} 件を復号できませんでした。"

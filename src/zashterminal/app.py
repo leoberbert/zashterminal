@@ -278,6 +278,7 @@ class ZashTerminalApp(Adw.Application):
         "next-tab",
         "previous-tab",
         "toggle-broadcast",
+        "reconnect-all",
         "ai-assistant",
         "command-palette",
     )
@@ -301,8 +302,76 @@ class ZashTerminalApp(Adw.Application):
         except Exception as e:
             self.logger.error(f"Failed to update window shortcuts: {e}")
 
+    # --- Configuration passphrase -------------------------------------
+
+    _unlocked = False
+    _unlock_pending: Optional[list] = None
+
+    def _after_unlock(self, callback) -> None:
+        """Run ``callback`` once the configuration passphrase (if any) is entered."""
+        check = self.settings_manager.get("config_passphrase_check", "") if self.settings_manager else ""
+        if self._unlocked or not check:
+            callback()
+            return
+        if self._unlock_pending is not None:  # dialog already showing
+            self._unlock_pending.append(callback)
+            return
+        self._unlock_pending = [callback]
+        self.hold()  # keep the app alive while no window exists yet
+        self._prompt_passphrase(check, error=False)
+
+    def _prompt_passphrase(self, check: str, error: bool) -> None:
+        from .utils import crypto
+
+        dialog = Adw.MessageDialog(
+            heading=_("Enter Configuration Passphrase"),
+            body=_("The passphrase is not correct.")
+            if error
+            else _("Saved session passwords are protected by a passphrase."),
+            close_response="quit",
+        )
+        entry = Gtk.PasswordEntry(placeholder_text=_("Passphrase"), show_peek_icon=True)
+        entry.connect("activate", lambda _e: dialog.response("unlock"))
+        dialog.set_extra_child(entry)
+        dialog.add_response("quit", _("Quit"))
+        dialog.add_response("skip", _("Continue Without Saved Passwords"))
+        dialog.add_response("unlock", _("Unlock"))
+        dialog.set_default_response("unlock")
+        dialog.set_response_appearance("unlock", Adw.ResponseAppearance.SUGGESTED)
+
+        def finish(unlocked: bool) -> None:
+            pending, self._unlock_pending = self._unlock_pending or [], None
+            self._unlocked = True
+            self.release()
+            if unlocked is None:
+                self.quit()
+                return
+            for cb in pending:
+                cb()
+
+        def on_response(_dlg, response_id: str) -> None:
+            if response_id == "unlock":
+                passphrase = entry.get_text()
+                if crypto.verify_passphrase(check, passphrase):
+                    crypto.set_active_passphrase(passphrase)
+                    finish(True)
+                else:
+                    self._prompt_passphrase(check, error=True)
+            elif response_id == "skip":
+                finish(False)
+            else:
+                finish(None)
+
+        dialog.connect("response", on_response)
+        dialog.present()
+
     def _on_activate(self, app) -> None:
         """Handle application activation when launched without command-line arguments."""
+        if not self._unlocked and self.settings_manager and self.settings_manager.get(
+            "config_passphrase_check", ""
+        ):
+            self._after_unlock(lambda: self._on_activate(app))
+            return
         # Skip if we already presented the window during command-line processing
         if getattr(self, "_window_already_presented", False):
             self._window_already_presented = False
@@ -578,10 +647,14 @@ class ZashTerminalApp(Adw.Application):
         except Exception as e:
             self.logger.debug(f"Could not read command line cwd: {e}")
         self.logger.info(f"Processing command line: {arguments}, cwd={cwd_uri}")
-        self._process_and_execute_args(arguments, cwd_uri)
-        # Mark that we've already presented window to avoid duplicate present() in _on_activate
-        self._window_already_presented = True
-        self.activate()
+
+        def run() -> None:
+            self._process_and_execute_args(arguments, cwd_uri)
+            # Mark that we've already presented window to avoid duplicate present() in _on_activate
+            self._window_already_presented = True
+            self.activate()
+
+        self._after_unlock(run)
         return 0
 
     def _convert_file_uri_to_path(self, path: Optional[str]) -> Optional[str]:
