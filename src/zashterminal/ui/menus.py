@@ -42,6 +42,7 @@ class MainApplicationMenu:
 
         tools = Gio.Menu()
         tools.append_item(MainApplicationMenu._tftp_menu_item(parent_window))
+        tools.append(_("SSH Key Tools…"), "win.ssh-key-tools")
         tools.append(_("Run Script…"), "win.run-script")
         tools.append(_("Stop Script"), "win.stop-script")
         tools.append(_("Configuration Passphrase…"), "win.change-passphrase")

@@ -9887,3 +9887,311 @@ msgstr "{program} wurde auf {host} nicht gefunden."
 msgid "no shared SSH connection"
 msgstr "keine gemeinsame SSH-Verbindung"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(kein Kommentar)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(keine)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "Ein Schlüssel mit diesem Namen existiert bereits; wählen Sie eine andere Datei."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "Schlüssel hinzufügen"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "Schlüssel hinzufügen…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "Schlüssel hinzufügen"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "Agent"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "Auf einem Server autorisieren"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "Sicherung gespeichert als {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "Zertifikat"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "Wählen Sie eine private Schlüsseldatei."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "Auswählen…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "Kommentar"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "Im Terminal konvertieren"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "Schlüssel konvertieren"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "Privaten Schlüssel konvertieren"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "Kopiert einen ssh-copy-id-Befehl; führen Sie ihn in einem beliebigen Terminal aus."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "Fingerabdruck kopieren"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "Öffentlichen Schlüssel kopieren"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "ssh-copy-id-Befehl kopieren"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "Die PKCS#12-Datei konnte nicht gelesen werden (passwortgeschützte Bündel werden nicht unterstützt)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "Kommunikation mit dem SSH-Agent nicht möglich."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "Details"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 ist die empfohlene Wahl"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "Geben Sie den Server als Benutzer@Host an."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "Alle Schlüssel werden aus dem SSH-Agent entfernt. Die Schlüsseldateien werden nicht gelöscht."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "Extrahiert den öffentlichen OpenSSH-Schlüssel aus einem PEM- oder DER-Zertifikat oder einer PKCS#12-Datei ohne Passwort."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "Fingerabdruck"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "Fingerabdruck (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "Beheben (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "Im Terminal erzeugen"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "Schlüssel erzeugen"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "Prüfen"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "Schlüsselassistent"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "Schlüsseldatei"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "Im SSH-Agent geladene Schlüssel"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "Schlüssel, die der Agent Servern ohne erneute Nachfrage anbietet."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "Neues Schlüsselpaar"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "Es läuft kein SSH-Agent (SSH_AUTH_SOCK ist nicht gesetzt)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "Keine Datei ausgewählt"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "Berechtigungen sind zu offen"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "Berechtigungen auf 600 gesetzt."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "Wählen Sie einen privaten oder öffentlichen Schlüssel, um Fingerabdruck und öffentlichen Schlüssel anzuzeigen. Die Passphrase wird nie abgefragt."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "Privater Schlüssel"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "Privater Schlüssel, ohne Passphrase"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "Privater Schlüssel, durch eine Passphrase geschützt"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "PuTTY-.ppk-Schlüssel werden nicht unterstützt: Konvertieren Sie ihn zuerst mit puttygen."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "Öffentlicher Schlüssel"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "Öffentlicher Schlüssel aus einem Zertifikat"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "Speichert einen alten PEM-Schlüssel im OpenSSH-Format neu. Zuvor wird eine Sicherungskopie erstellt."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "Alle entfernen"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "Alle Schlüssel entfernen?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "Aus Agent entfernen"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "Ergebnis"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "Führt ssh-keygen in einem Terminal-Tab aus, in dem Sie die Passphrase eingeben (leer lassen für keine)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "SSH-Schlüssel-Werkzeuge"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "SSH-Schlüssel-Werkzeuge…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "Öffentlichen Schlüssel speichern"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "Als .pub speichern…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "{path} gespeichert"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "Der Agent hat keine Schlüssel."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "Die Datei existiert nicht."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "Der Ordner existiert nicht."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "Der öffentliche Schlüssel ist durch die Passphrase verborgen. Verwenden Sie die passende .pub-Datei."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "Das sieht nicht nach einem Zertifikat aus."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "Das sieht nicht nach einer SSH-Schlüsseldatei aus."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "Typ"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "Unbekannter Schlüsseltyp."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "Nicht unterstützter öffentlicher Schlüsseltyp in diesem Zertifikat."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "Verwenden Sie einen absoluten Dateipfad."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh lehnt private Schlüssel ab, die von anderen Benutzern lesbar sind."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add konnte den Schlüssel nicht entfernen."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add konnte die Schlüssel nicht entfernen."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen konnte diesen Schlüssel nicht lesen."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} ist nicht installiert."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "Zeitüberschreitung bei {tool}."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "Kopiert: {what}"

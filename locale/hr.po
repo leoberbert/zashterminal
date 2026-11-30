@@ -9846,3 +9846,311 @@ msgstr "{program} nije pronađen na {host}."
 msgid "no shared SSH connection"
 msgstr "nema zajedničke SSH veze"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(bez komentara)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(nema)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "Ključ s ovim imenom već postoji; odaberite drugu datoteku."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "Dodaj ključ"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "Dodaj ključ…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "Dodaj ključ"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "Agent"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "Autoriziraj na poslužitelju"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "Sigurnosna kopija spremljena kao {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "Certifikat"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "Odaberite datoteku privatnog ključa."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "Odaberi…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "Komentar"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "Pretvori u terminalu"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "Pretvori ključ"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "Pretvori privatni ključ"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "Kopira naredbu ssh-copy-id; pokrenite je u bilo kojem terminalu."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "Kopiraj otisak"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "Kopiraj javni ključ"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "Kopiraj naredbu ssh-copy-id"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "Nije moguće pročitati PKCS#12 datoteku (paketi zaštićeni lozinkom nisu podržani)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "Komunikacija sa SSH agentom nije uspjela."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "Detalji"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 je preporučeni izbor"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "Unesite poslužitelj kao korisnik@host."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "Svi ključevi bit će uklonjeni iz SSH agenta. Datoteke ključeva se ne brišu."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "Izvlači OpenSSH javni ključ iz PEM ili DER certifikata ili PKCS#12 datoteke bez lozinke."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "Otisak"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "Otisak (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "Popravi (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "Generiraj u terminalu"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "Generiraj ključ"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "Pregledaj"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "Pomoćnik za ključeve"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "Datoteka ključa"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "Ključevi učitani u SSH agent"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "Ključevi koje agent nudi poslužiteljima bez ponovnog pitanja."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "Novi par ključeva"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "SSH agent nije pokrenut (SSH_AUTH_SOCK nije postavljen)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "Nije odabrana datoteka"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "Dozvole su preotvorene"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "Dozvole postavljene na 600."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "Odaberite privatni ili javni ključ da biste vidjeli njegov otisak i javni ključ. Zaporka se nikada ne traži."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "Privatni ključ"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "Privatni ključ, bez zaporke"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "Privatni ključ, zaštićen zaporkom"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "PuTTY .ppk ključevi nisu podržani: prvo ga pretvorite pomoću puttygen."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "Javni ključ"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "Javni ključ iz certifikata"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "Ponovno sprema stari PEM ključ u OpenSSH formatu. Prvo se izrađuje sigurnosna kopija."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "Ukloni sve"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "Ukloniti sve ključeve?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "Ukloni iz agenta"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "Rezultat"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "Pokreće ssh-keygen u kartici terminala, gdje upisujete zaporku (ostavite prazno za bez zaporke)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "Alati za SSH ključeve"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "Alati za SSH ključeve…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "Spremi javni ključ"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "Spremi kao .pub…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "Spremljeno {path}"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "Agent nema ključeva."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "Datoteka ne postoji."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "Mapa ne postoji."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "Javni ključ skriven je zaporkom. Koristite odgovarajuću .pub datoteku."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "Ovo ne izgleda kao certifikat."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "Ovo ne izgleda kao datoteka SSH ključa."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "Vrsta"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "Nepoznata vrsta ključa."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "Nepodržana vrsta javnog ključa u ovom certifikatu."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "Koristite apsolutnu putanju datoteke."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh odbija privatne ključeve koje mogu čitati drugi korisnici."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add nije mogao ukloniti ključ."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add nije mogao ukloniti ključeve."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen nije mogao pročitati ovaj ključ."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} nije instaliran."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "{tool}: isteklo je vrijeme."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "Kopirano: {what}"

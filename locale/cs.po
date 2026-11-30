@@ -9844,3 +9844,311 @@ msgstr "{program} nebyl na {host} nalezen."
 msgid "no shared SSH connection"
 msgstr "žádné sdílené připojení SSH"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(bez komentáře)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(žádný)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "Klíč s tímto názvem již existuje; zvolte jiný soubor."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "Přidat klíč"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "Přidat klíč…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "Přidat klíč"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "Agent"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "Autorizovat na serveru"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "Záloha uložena jako {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "Certifikát"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "Zvolte soubor soukromého klíče."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "Vybrat…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "Komentář"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "Převést v terminálu"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "Převést klíč"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "Převést soukromý klíč"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "Zkopíruje příkaz ssh-copy-id; spusťte ho v libovolném terminálu."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "Kopírovat otisk"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "Kopírovat veřejný klíč"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "Kopírovat příkaz ssh-copy-id"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "Soubor PKCS#12 nelze přečíst (balíčky chráněné heslem nejsou podporovány)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "Nelze komunikovat s agentem SSH."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "Podrobnosti"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 je doporučená volba"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "Zadejte server jako uživatel@hostitel."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "Všechny klíče budou odebrány z agenta SSH. Soubory klíčů se nesmažou."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "Extrahuje veřejný klíč OpenSSH z certifikátu PEM nebo DER nebo ze souboru PKCS#12 bez hesla."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "Otisk"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "Otisk (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "Opravit (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "Vygenerovat v terminálu"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "Vygenerovat klíč"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "Zkontrolovat"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "Asistent klíčů"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "Soubor klíče"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "Klíče načtené v agentu SSH"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "Klíče, které agent nabízí serverům bez dalšího dotazu."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "Nový pár klíčů"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "Neběží žádný agent SSH (SSH_AUTH_SOCK není nastaven)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "Není vybrán žádný soubor"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "Oprávnění jsou příliš volná"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "Oprávnění nastavena na 600."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "Vyberte soukromý nebo veřejný klíč a zobrazí se jeho otisk a veřejný klíč. Heslová fráze se nikdy nevyžaduje."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "Soukromý klíč"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "Soukromý klíč bez heslové fráze"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "Soukromý klíč chráněný heslovou frází"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "Klíče PuTTY .ppk nejsou podporovány: nejprve je převeďte pomocí puttygen."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "Veřejný klíč"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "Veřejný klíč z certifikátu"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "Znovu uloží starý klíč PEM ve formátu OpenSSH. Nejprve se vytvoří záloha."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "Odebrat vše"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "Odebrat všechny klíče?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "Odebrat z agenta"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "Výsledek"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "Spustí ssh-keygen v kartě terminálu, kde zadáte heslovou frázi (nechte prázdné pro žádnou)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "Nástroje klíčů SSH"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "Nástroje klíčů SSH…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "Uložit veřejný klíč"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "Uložit jako .pub…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "Uloženo: {path}"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "Agent nemá žádné klíče."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "Soubor neexistuje."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "Složka neexistuje."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "Veřejný klíč je skrytý za heslovou frází. Použijte odpovídající soubor .pub."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "Toto nevypadá jako certifikát."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "Toto nevypadá jako soubor klíče SSH."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "Typ"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "Neznámý typ klíče."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "Nepodporovaný typ veřejného klíče v tomto certifikátu."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "Použijte absolutní cestu k souboru."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh odmítá soukromé klíče čitelné pro ostatní uživatele."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add nemohl klíč odebrat."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add nemohl klíče odebrat."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen nemohl tento klíč přečíst."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} není nainstalován."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "{tool} vypršel časový limit."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "Zkopírováno: {what}"

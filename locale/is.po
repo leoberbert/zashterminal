@@ -9846,3 +9846,311 @@ msgstr "{program} fannst ekki á {host}."
 msgid "no shared SSH connection"
 msgstr "engin sameiginleg SSH-tenging"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(engin athugasemd)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(ekkert)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "Lykill með þessu nafni er þegar til; veldu aðra skrá."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "Bæta við lykli"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "Bæta við lykli…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "Bæta við lykli"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "Þjónn"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "Heimila á netþjóni"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "Öryggisafrit vistað sem {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "Skilríki"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "Veldu skrá með einkalykli."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "Velja…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "Athugasemd"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "Umbreyta í skjáglugga"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "Umbreyta lykli"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "Umbreyta einkalykli"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "Afritar ssh-copy-id skipun; keyrðu hana í hvaða útstöð sem er."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "Afrita fingrafar"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "Afrita opinberan lykil"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "Afrita ssh-copy-id skipun"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "Ekki tókst að lesa PKCS#12 skrána (pakkar varðir með lykilorði eru ekki studdir)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "Ekki tókst að eiga samskipti við SSH-umboðið."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "Nánar"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 er ráðlagður kostur"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "Sláðu inn netþjóninn sem notandi@vél."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "Allir lyklar verða fjarlægðir úr SSH-umboðinu. Lyklaskrárnar eru ekki eyddar."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "Dregur út OpenSSH opinberan lykil úr PEM eða DER skilríki, eða PKCS#12 skrá án lykilorðs."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "Fingrafar"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "Fingrafar (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "Laga (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "Útbúa í útstöð"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "Útbúa lykil"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "Skoða"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "Lyklahjálp"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "Lyklaskrá"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "Lyklar hlaðnir í SSH-umboðið"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "Lyklar sem umboðið býður netþjónum án þess að spyrja aftur."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "Nýtt lyklapar"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "Ekkert SSH-umboð er í gangi (SSH_AUTH_SOCK er ekki stillt)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "Engin skrá valin"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "Heimildir eru of opnar"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "Heimildir stilltar á 600."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "Veldu einka- eða opinberan lykil til að sjá fingrafar hans og opinbera lykilinn. Aldrei er beðið um lykilorðið."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "Einkalykill"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "Einkalykill, án lykilorðs"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "Einkalykill, varinn með lykilorði"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "PuTTY .ppk lyklar eru ekki studdir: umbreyttu honum fyrst með puttygen."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "Opinber lykill"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "Opinber lykill úr skilríki"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "Vistar gamlan PEM lykil aftur á OpenSSH sniði. Öryggisafrit er gert fyrst."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "Fjarlægja allt"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "Fjarlægja alla lykla?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "Fjarlægja úr umboði"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "Niðurstaða"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "Keyrir ssh-keygen í flipa útstöðvar þar sem þú slærð inn lykilorðið (hafðu tómt fyrir ekkert)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "SSH-lyklaverkfæri"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "SSH-lyklaverkfæri…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "Vista opinberan lykil"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "Vista sem .pub…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "Vistað {path}"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "Umboðið hefur enga lykla."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "Skráin er ekki til."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "Mappan er ekki til."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "Opinberi lykillinn er falinn af lykilorðinu. Notaðu samsvarandi .pub skrá."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "Þetta lítur ekki út eins og skilríki."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "Þetta lítur ekki út eins og SSH-lyklaskrá."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "Gerð"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "Óþekkt lyklagerð."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "Óstudd gerð opinbers lykils í þessu skilríki."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "Notaðu algilda skráarslóð."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh hafnar einkalyklum sem aðrir notendur geta lesið."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add gat ekki fjarlægt lykilinn."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add gat ekki fjarlægt lyklana."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen gat ekki lesið þennan lykil."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} er ekki uppsett."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "{tool} rann út á tíma."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "Afritað: {what}"

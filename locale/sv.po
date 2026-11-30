@@ -9849,3 +9849,311 @@ msgstr "{program} hittades inte på {host}."
 msgid "no shared SSH connection"
 msgstr "ingen delad SSH-anslutning"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(ingen kommentar)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(ingen)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "En nyckel med detta namn finns redan; välj en annan fil."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "Lägg till nyckel"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "Lägg till nyckel…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "Lägg till nyckel"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "Agent"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "Auktorisera på en server"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "Säkerhetskopia sparad som {path}"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "Certifikat"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "Välj en privat nyckelfil."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "Välj…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "Kommentar"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "Konvertera i terminalen"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "Konvertera nyckel"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "Konvertera privat nyckel"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "Kopierar ett ssh-copy-id-kommando; kör det i valfri terminal."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "Kopiera fingeravtryck"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "Kopiera publik nyckel"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "Kopiera ssh-copy-id-kommando"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "Kunde inte läsa PKCS#12-filen (lösenordsskyddade paket stöds inte)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "Kunde inte kommunicera med SSH-agenten."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "Detaljer"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 är det rekommenderade valet"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "Ange servern som user@host."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "Alla nycklar tas bort från SSH-agenten. Nyckelfilerna raderas inte."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "Extraherar den publika OpenSSH-nyckeln från ett PEM- eller DER-certifikat, eller en PKCS#12-fil utan lösenord."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "Fingeravtryck"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "Fingeravtryck (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "Åtgärda (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "Skapa i terminalen"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "Skapa nyckel"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "Granska"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "Nyckelassistent"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "Nyckelfil"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "Nycklar laddade i SSH-agenten"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "Nycklar som agenten erbjuder till servrar utan att fråga igen."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "Nytt nyckelpar"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "Ingen SSH-agent körs (SSH_AUTH_SOCK är inte satt)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "Ingen fil vald"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "Behörigheterna är för öppna"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "Behörigheterna har satts till 600."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "Välj en privat eller publik nyckel för att se dess fingeravtryck och publika nyckel. Lösenfrasen efterfrågas aldrig."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "Privat nyckel"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "Privat nyckel, utan lösenfras"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "Privat nyckel, skyddad av en lösenfras"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "PuTTY .ppk-nycklar stöds inte: konvertera den med puttygen först."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "Publik nyckel"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "Publik nyckel från ett certifikat"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "Sparar om en gammal PEM-nyckel i OpenSSH-format. En säkerhetskopia skapas först."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "Ta bort alla"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "Ta bort alla nycklar?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "Ta bort från agenten"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "Resultat"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "Kör ssh-keygen i en terminalflik där du skriver lösenfrasen (lämna tomt för ingen)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "SSH-nyckelverktyg"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "SSH-nyckelverktyg…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "Spara publik nyckel"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr "Spara som .pub…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "Sparade {path}"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "Agenten har inga nycklar."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "Filen finns inte."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "Mappen finns inte."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "Den publika nyckeln är dold av lösenfrasen. Använd motsvarande .pub-fil."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "Detta ser inte ut som ett certifikat."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "Detta ser inte ut som en SSH-nyckelfil."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "Typ"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "Okänd nyckeltyp."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "Publik nyckeltyp som inte stöds i detta certifikat."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "Använd en absolut filsökväg."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh vägrar privata nycklar som kan läsas av andra användare."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add kunde inte ta bort nyckeln."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add kunde inte ta bort nycklarna."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen kunde inte läsa den här nyckeln."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} är inte installerat."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "Tidsgränsen för {tool} överskreds."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "Kopierat: {what}."

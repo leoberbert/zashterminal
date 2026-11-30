@@ -9847,3 +9847,311 @@ msgstr "{program}, {host} üzerinde bulunamadı."
 msgid "no shared SSH connection"
 msgstr "paylaşılan SSH bağlantısı yok"
 
+
+#: src/zashterminal
+msgid "(no comment)"
+msgstr "(yorum yok)"
+
+#: src/zashterminal
+msgid "(none)"
+msgstr "(yok)"
+
+#: src/zashterminal
+msgid "A key with this name already exists; choose another file."
+msgstr "Bu adda bir anahtar zaten var; başka bir dosya seçin."
+
+#: src/zashterminal
+msgid "Add Key"
+msgstr "Anahtar Ekle"
+
+#: src/zashterminal
+msgid "Add Key…"
+msgstr "Anahtar Ekle…"
+
+#: src/zashterminal
+msgid "Add key"
+msgstr "Anahtar ekle"
+
+#: src/zashterminal
+msgid "Agent"
+msgstr "Aracı"
+
+#: src/zashterminal
+msgid "Authorize on a server"
+msgstr "Bir sunucuda yetkilendir"
+
+#: src/zashterminal
+msgid "Backup saved as {path}"
+msgstr "Yedek {path} olarak kaydedildi"
+
+#: src/zashterminal
+msgid "Certificate"
+msgstr "Sertifika"
+
+#: src/zashterminal
+msgid "Choose a private key file."
+msgstr "Bir özel anahtar dosyası seçin."
+
+#: src/zashterminal
+msgid "Choose…"
+msgstr "Seç…"
+
+#: src/zashterminal
+msgid "Comment"
+msgstr "Yorum"
+
+#: src/zashterminal
+msgid "Convert in Terminal"
+msgstr "Terminalde Dönüştür"
+
+#: src/zashterminal
+msgid "Convert key"
+msgstr "Anahtarı dönüştür"
+
+#: src/zashterminal
+msgid "Convert private key"
+msgstr "Özel anahtarı dönüştür"
+
+#: src/zashterminal
+msgid "Copies an ssh-copy-id command; run it in any terminal."
+msgstr "Bir ssh-copy-id komutunu kopyalar; herhangi bir terminalde çalıştırın."
+
+#: src/zashterminal
+msgid "Copy Fingerprint"
+msgstr "Parmak İzini Kopyala"
+
+#: src/zashterminal
+msgid "Copy Public Key"
+msgstr "Genel Anahtarı Kopyala"
+
+#: src/zashterminal
+msgid "Copy ssh-copy-id Command"
+msgstr "ssh-copy-id Komutunu Kopyala"
+
+#: src/zashterminal
+msgid "Could not read the PKCS#12 file (password-protected bundles are not supported)."
+msgstr "PKCS#12 dosyası okunamadı (parola korumalı paketler desteklenmez)."
+
+#: src/zashterminal
+msgid "Could not talk to the SSH agent."
+msgstr "SSH aracısıyla iletişim kurulamadı."
+
+#: src/zashterminal
+msgid "Details"
+msgstr "Ayrıntılar"
+
+#: src/zashterminal
+msgid "Ed25519 is the recommended choice"
+msgstr "Ed25519 önerilen seçenektir"
+
+#: src/zashterminal
+msgid "Enter the server as user@host."
+msgstr "Sunucuyu user@host biçiminde girin."
+
+#: src/zashterminal
+msgid "Every key will be unloaded from the SSH agent. The key files are not deleted."
+msgstr "Tüm anahtarlar SSH aracısından kaldırılacak. Anahtar dosyaları silinmez."
+
+#: src/zashterminal
+msgid "Extracts the OpenSSH public key from a PEM or DER certificate, or a PKCS#12 file without a password."
+msgstr "Bir PEM veya DER sertifikasından ya da parolasız bir PKCS#12 dosyasından OpenSSH genel anahtarını çıkarır."
+
+#: src/zashterminal
+msgid "Fingerprint"
+msgstr "Parmak izi"
+
+#: src/zashterminal
+msgid "Fingerprint (SHA256)"
+msgstr "Parmak izi (SHA256)"
+
+#: src/zashterminal
+msgid "Fix (chmod 600)"
+msgstr "Düzelt (chmod 600)"
+
+#: src/zashterminal
+msgid "Generate in Terminal"
+msgstr "Terminalde Oluştur"
+
+#: src/zashterminal
+msgid "Generate key"
+msgstr "Anahtar oluştur"
+
+#: src/zashterminal
+msgid "Inspect"
+msgstr "İncele"
+
+#: src/zashterminal
+msgid "Key Assistant"
+msgstr "Anahtar Yardımcısı"
+
+#: src/zashterminal
+msgid "Key file"
+msgstr "Anahtar dosyası"
+
+#: src/zashterminal
+msgid "Keys loaded in the SSH agent"
+msgstr "SSH aracısında yüklü anahtarlar"
+
+#: src/zashterminal
+msgid "Keys the agent offers to servers without asking again."
+msgstr "Aracının sunuculara tekrar sormadan sunduğu anahtarlar."
+
+#: src/zashterminal
+msgid "New key pair"
+msgstr "Yeni anahtar çifti"
+
+#: src/zashterminal
+msgid "No SSH agent is running (SSH_AUTH_SOCK is not set)."
+msgstr "Çalışan bir SSH aracısı yok (SSH_AUTH_SOCK ayarlı değil)."
+
+#: src/zashterminal
+msgid "No file selected"
+msgstr "Dosya seçilmedi"
+
+#: src/zashterminal
+msgid "Permissions are too open"
+msgstr "İzinler çok açık"
+
+#: src/zashterminal
+msgid "Permissions set to 600."
+msgstr "İzinler 600 olarak ayarlandı."
+
+#: src/zashterminal
+msgid "Pick a private or public key to see its fingerprint and public key. The passphrase is never asked."
+msgstr "Parmak izini ve genel anahtarı görmek için bir özel veya genel anahtar seçin. Parola ifadesi asla sorulmaz."
+
+#: src/zashterminal
+msgid "Private key"
+msgstr "Özel anahtar"
+
+#: src/zashterminal
+msgid "Private key, no passphrase"
+msgstr "Özel anahtar, parola ifadesiz"
+
+#: src/zashterminal
+msgid "Private key, protected by a passphrase"
+msgstr "Özel anahtar, parola ifadesiyle korunuyor"
+
+#: src/zashterminal
+msgid "PuTTY .ppk keys are not supported: convert it with puttygen first."
+msgstr "PuTTY .ppk anahtarları desteklenmez: önce puttygen ile dönüştürün."
+
+#: src/zashterminal
+msgid "Public key"
+msgstr "Genel anahtar"
+
+#: src/zashterminal
+msgid "Public key from a certificate"
+msgstr "Sertifikadan genel anahtar"
+
+#: src/zashterminal
+msgid "Re-saves an old PEM key in the OpenSSH format. A backup copy is made first."
+msgstr "Eski bir PEM anahtarını OpenSSH biçiminde yeniden kaydeder. Önce bir yedek kopya alınır."
+
+#: src/zashterminal
+msgid "Remove All"
+msgstr "Tümünü Kaldır"
+
+#: src/zashterminal
+msgid "Remove All Keys?"
+msgstr "Tüm Anahtarlar Kaldırılsın mı?"
+
+#: src/zashterminal
+msgid "Remove from agent"
+msgstr "Aracıdan kaldır"
+
+#: src/zashterminal
+msgid "Result"
+msgstr "Sonuç"
+
+#: src/zashterminal
+msgid "Runs ssh-keygen in a terminal tab, where you type the passphrase (leave it empty for none)."
+msgstr "ssh-keygen'i parola ifadesini yazdığınız bir terminal sekmesinde çalıştırır (boş bırakırsanız parola ifadesi olmaz)."
+
+#: src/zashterminal
+msgid "SSH Key Tools"
+msgstr "SSH Anahtar Araçları"
+
+#: src/zashterminal
+msgid "SSH Key Tools…"
+msgstr "SSH Anahtar Araçları…"
+
+#: src/zashterminal
+msgid "Save Public Key"
+msgstr "Genel Anahtarı Kaydet"
+
+#: src/zashterminal
+msgid "Save as .pub…"
+msgstr ".pub olarak kaydet…"
+
+#: src/zashterminal
+msgid "Saved {path}"
+msgstr "{path} kaydedildi"
+
+#: src/zashterminal
+msgid "The agent has no keys."
+msgstr "Aracıda hiç anahtar yok."
+
+#: src/zashterminal
+msgid "The file does not exist."
+msgstr "Dosya mevcut değil."
+
+#: src/zashterminal
+msgid "The folder does not exist."
+msgstr "Klasör mevcut değil."
+
+#: src/zashterminal
+msgid "The public key is hidden by the passphrase. Use the matching .pub file."
+msgstr "Genel anahtar parola ifadesi tarafından gizlenmiş. Eşleşen .pub dosyasını kullanın."
+
+#: src/zashterminal
+msgid "This does not look like a certificate."
+msgstr "Bu bir sertifikaya benzemiyor."
+
+#: src/zashterminal
+msgid "This does not look like an SSH key file."
+msgstr "Bu bir SSH anahtar dosyasına benzemiyor."
+
+#: src/zashterminal
+msgid "Type"
+msgstr "Tür"
+
+#: src/zashterminal
+msgid "Unknown key type."
+msgstr "Bilinmeyen anahtar türü."
+
+#: src/zashterminal
+msgid "Unsupported public key type in this certificate."
+msgstr "Bu sertifikada desteklenmeyen genel anahtar türü."
+
+#: src/zashterminal
+msgid "Use an absolute file path."
+msgstr "Mutlak bir dosya yolu kullanın."
+
+#: src/zashterminal
+msgid "ssh refuses private keys readable by other users."
+msgstr "ssh, diğer kullanıcılar tarafından okunabilen özel anahtarları reddeder."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the key."
+msgstr "ssh-add anahtarı kaldıramadı."
+
+#: src/zashterminal
+msgid "ssh-add could not remove the keys."
+msgstr "ssh-add anahtarları kaldıramadı."
+
+#: src/zashterminal
+msgid "ssh-keygen could not read this key."
+msgstr "ssh-keygen bu anahtarı okuyamadı."
+
+#: src/zashterminal
+msgid "{tool} is not installed."
+msgstr "{tool} yüklü değil."
+
+#: src/zashterminal
+msgid "{tool} timed out."
+msgstr "{tool} zaman aşımına uğradı."
+
+#: src/zashterminal
+msgid "{what} copied."
+msgstr "Kopyalandı: {what}."
