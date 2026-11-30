@@ -9541,3 +9541,139 @@ msgstr "Tolk escape-sekvenser"
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
 msgstr "\\r \\n \\t \\e \\b \\\\ sendes som kontrolltegn, og \\p venter ett sekund"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev."
+msgstr "Seriell enhet må være en sti under /dev."
+
+#: src/zashterminal
+msgid "Invalid baud rate."
+msgstr "Ugyldig baudrate."
+
+#: src/zashterminal
+msgid "Invalid data bits or stop bits."
+msgstr "Ugyldige databiter eller stoppbiter."
+
+#: src/zashterminal
+msgid "Invalid parity or flow control."
+msgstr "Ugyldig paritet eller flytkontroll."
+
+#: src/zashterminal
+msgid "Host is required."
+msgstr "Vert er påkrevd."
+
+#: src/zashterminal
+msgid "Confirm New Host Keys"
+msgstr "Bekreft nye vertsnøkler"
+
+#: src/zashterminal
+msgid "Show the fingerprint and ask before trusting an unknown server"
+msgstr "Vis fingeravtrykket og spør før en ukjent server stoles på"
+
+#: src/zashterminal
+msgid "Baud Rate"
+msgstr "Baudrate"
+
+#: src/zashterminal
+msgid "Data Bits"
+msgstr "Databiter"
+
+#: src/zashterminal
+msgid "Parity"
+msgstr "Paritet"
+
+#: src/zashterminal
+msgid "Stop Bits"
+msgstr "Stoppbiter"
+
+#: src/zashterminal
+msgid "Flow Control"
+msgstr "Flytkontroll"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev, e.g. /dev/ttyUSB0."
+msgstr "Seriell enhet må være en sti under /dev, f.eks. /dev/ttyUSB0."
+
+#: src/zashterminal
+msgid "Please enter a valid host name or IP address."
+msgstr "Skriv inn et gyldig vertsnavn eller en gyldig IP-adresse."
+
+#: src/zashterminal
+msgid "Local terminal, SSH, Telnet, raw TCP or serial port"
+msgstr "Lokal terminal, SSH, Telnet, rå TCP eller seriell port"
+
+#: src/zashterminal
+msgid "Serial Port"
+msgstr "Seriell port"
+
+#: src/zashterminal
+msgid "Device (e.g. /dev/ttyUSB0)"
+msgstr "Enhet (f.eks. /dev/ttyUSB0)"
+
+#: src/zashterminal
+msgid "None"
+msgstr "Ingen"
+
+#: src/zashterminal
+msgid "Even"
+msgstr "Partall"
+
+#: src/zashterminal
+msgid "Odd"
+msgstr "Oddetall"
+
+#: src/zashterminal
+msgid "XON/XOFF (software)"
+msgstr "XON/XOFF (programvare)"
+
+#: src/zashterminal
+msgid "RTS/CTS (hardware)"
+msgstr "RTS/CTS (maskinvare)"
+
+#: src/zashterminal
+msgid "Telnet"
+msgstr "Telnet"
+
+#: src/zashterminal
+msgid "Raw TCP"
+msgstr "Rå TCP"
+
+#: src/zashterminal
+msgid "Connection"
+msgstr "Tilkobling"
+
+#: src/zashterminal
+msgid "Accept & Save"
+msgstr "Godta & lagre"
+
+#: src/zashterminal
+msgid "Unknown Host Key"
+msgstr "Ukjent vertsnøkkel"
+
+#: src/zashterminal
+msgid "Cannot Open Session"
+msgstr "Kan ikke åpne økt"
+
+#: src/zashterminal
+msgid "Serial device {device} was not found."
+msgstr "Seriell enhet {device} ble ikke funnet."
+
+#: src/zashterminal
+msgid "No permission to use {device}. Add your user to the group that owns it (usually 'dialout' or 'uucp') and log in again."
+msgstr "Ingen tillatelse til å bruke {device}. Legg brukeren din til gruppen som eier den (vanligvis 'dialout' eller 'uucp') og logg inn på nytt."
+
+#: src/zashterminal
+msgid "The authenticity of host '{host}' can't be established.\n\nCompare these fingerprints with the ones given by the server administrator. Only continue if you trust this host."
+msgstr "Ektheten til verten '{host}' kan ikke bekreftes.\n\nSammenlign disse fingeravtrykkene med de du har fått av serveradministratoren. Fortsett bare hvis du stoler på denne verten."
+
+#: src/zashterminal
+msgid "Host Key Error"
+msgstr "Feil med vertsnøkkel"
+
+#: src/zashterminal
+msgid "Checking host key…"
+msgstr "Kontrollerer vertsnøkkel…"
+
+#: src/zashterminal
+msgid "Could not save the host key: {error}"
+msgstr "Kunne ikke lagre vertsnøkkelen: {error}"

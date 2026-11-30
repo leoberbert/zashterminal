@@ -137,6 +137,11 @@ class SessionOperations:
             original_session.local_startup_command = (
                 updated_session.local_startup_command
             )
+            for attr in (
+                "serial_device", "serial_baud", "serial_data_bits",
+                "serial_parity", "serial_stop_bits", "serial_flow",
+            ):
+                setattr(original_session, attr, getattr(updated_session, attr))
 
             # Per-session highlighting overrides (tri-state)
             original_session.output_highlighting = updated_session.output_highlighting

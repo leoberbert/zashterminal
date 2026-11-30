@@ -327,8 +327,11 @@ def validate_session_data(session_data: Dict[str, Any]) -> Tuple[bool, List[str]
                 errors.append(_("Hostname cannot be empty for SSH sessions"))
             elif not HostnameValidator.is_valid_hostname(host.strip()):
                 errors.append(_("Invalid hostname format: {}").format(host))
+        needs_login = session_data.get("session_type", "ssh") not in (
+            "telnet", "raw", "serial",
+        )
         username = session_data.get("user", "")
-        if host and not username:
+        if needs_login and host and not username:
             errors.append(_("Username is required for SSH sessions"))
         elif username and len(username) > SecurityConfig.MAX_USERNAME_LENGTH:
             errors.append(
@@ -345,7 +348,7 @@ def validate_session_data(session_data: Dict[str, Any]) -> Tuple[bool, List[str]
                 errors.append(_("Port must be a valid number"))
         auth_type = session_data.get("auth_type", "")
         auth_value = session_data.get("auth_value", "")
-        if host:
+        if host and needs_login:
             if auth_type == "key":
                 # CORRECTED LOGIC: Only validate the key path if one is provided.
                 # An empty path is valid for agent-based authentication.

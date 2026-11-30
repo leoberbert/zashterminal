@@ -1013,12 +1013,118 @@ class ZashTerminalWindow(WindowSearchBroadcastMixin, Adw.ApplicationWindow):
                 ),
             )
             return
-        if session.is_local():
+        if session.is_ssh() and self._should_check_host_key(session):
+            self._check_host_key_then(session, lambda: self._open_session(session))
+            return
+        self._open_session(session)
+
+    def _open_session(self, session: SessionItem) -> None:
+        if session.is_device():
+            problem = self._device_session_problem(session)
+            if problem:
+                self._show_error_dialog(_("Cannot Open Session"), problem)
+                return
+        if session.is_local() or session.is_device():
             terminal = self.tab_manager.create_local_tab(session=session)
         else:
             terminal = self.tab_manager.create_ssh_tab(session)
         if terminal is not None:
             self._focus_terminal_later(terminal)
+
+    def _device_session_problem(self, session: SessionItem) -> Optional[str]:
+        """User-facing reason a telnet/raw/serial session cannot start, if any."""
+        import os
+
+        from .terminal.device_command import DeviceCommandError, build_device_argv
+
+        try:
+            build_device_argv(session)
+        except DeviceCommandError as exc:
+            return str(exc)
+        if session.session_type == "serial":
+            device = session.serial_device
+            if not os.path.exists(device):
+                return _("Serial device {device} was not found.").format(device=device)
+            if not os.access(device, os.R_OK | os.W_OK):
+                return _(
+                    "No permission to use {device}. Add your user to the group that owns it (usually 'dialout' or 'uucp') and log in again."
+                ).format(device=device)
+        return None
+
+    def _should_check_host_key(self, session: SessionItem) -> bool:
+        return bool(
+            self.settings_manager.get("confirm_new_host_keys", True)
+            and session.host
+            and not session.proxy_jump
+        )
+
+    def _check_host_key_then(self, session: SessionItem, proceed) -> None:
+        """Ask before trusting an unknown SSH host key, then call ``proceed``.
+
+        Checking or scanning failures never block the connection: ssh itself
+        keeps handling the host key as before.
+        """
+        import threading
+
+        from .utils.host_key import is_host_known, scan_host_keys
+
+        host, port = session.host, session.port
+
+        def worker() -> None:
+            keys = []
+            if not is_host_known(host, port):
+                GLib.idle_add(
+                    self.toast_overlay.add_toast,
+                    Adw.Toast(title=_("Checking host key…")),
+                )
+                keys = scan_host_keys(host, port)
+            GLib.idle_add(self._on_host_key_checked, session, keys, proceed)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _on_host_key_checked(self, session: SessionItem, keys, proceed) -> bool:
+        if not keys:
+            proceed()
+            return GLib.SOURCE_REMOVE
+        from .utils.host_key import trust_host_keys
+
+        dialog = Adw.MessageDialog(
+            transient_for=self,
+            heading=_("Unknown Host Key"),
+            body=_(
+                "The authenticity of host '{host}' can't be established.\n\nCompare these fingerprints with the ones given by the server administrator. Only continue if you trust this host."
+            ).format(host=session.host),
+            close_response="cancel",
+        )
+        label = Gtk.Label(
+            label="\n".join(f"{k.key_type}\n{k.fingerprint}" for k in keys),
+            xalign=0,
+            selectable=True,
+            wrap=True,
+        )
+        label.add_css_class("monospace")
+        dialog.set_extra_child(label)
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("accept", _("Accept & Save"))
+        dialog.set_default_response("cancel")
+        dialog.set_response_appearance("accept", Adw.ResponseAppearance.SUGGESTED)
+
+        def on_response(_dlg, response_id: str) -> None:
+            if response_id != "accept":
+                return
+            try:
+                trust_host_keys(keys)
+            except OSError as exc:
+                self._show_error_dialog(
+                    _("Host Key Error"),
+                    _("Could not save the host key: {error}").format(error=exc),
+                )
+                return
+            proceed()
+
+        dialog.connect("response", on_response)
+        dialog.present()
+        return GLib.SOURCE_REMOVE
 
     def _focus_terminal_later(self, terminal) -> None:
         """Give the new terminal the keyboard focus once the sidebar (which

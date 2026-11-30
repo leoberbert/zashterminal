@@ -14,6 +14,12 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
 from ...sessions.models import SessionItem
+from ...terminal.device_command import (
+    DEFAULT_PORTS,
+    SERIAL_BAUDS,
+    SERIAL_FLOWS,
+    SERIAL_PARITIES,
+)
 from ...utils.exceptions import (
     HostnameValidationError,
     SessionValidationError,
@@ -32,6 +38,9 @@ from .base_dialog import BaseDialog, close_on_escape
 
 
 class SessionEditDialog(BaseDialog):
+    # Session Type combo order (index -> session_type)
+    _TYPE_ORDER = ("local", "ssh", "telnet", "raw", "serial")
+
     def __init__(
         self,
         parent_window,
@@ -167,6 +176,7 @@ class SessionEditDialog(BaseDialog):
             self._create_name_section(prefs_page)
             self._create_local_terminal_section(prefs_page)
             self._create_ssh_section(prefs_page)
+            self._create_serial_section(prefs_page)
             self._create_organization_section(prefs_page)
             self._create_ssh_options_group(prefs_page)
             self._create_advanced_section(prefs_page)
@@ -175,6 +185,7 @@ class SessionEditDialog(BaseDialog):
             self._update_ssh_visibility()
             self._update_local_visibility()
             self._update_auth_visibility()
+            self._update_device_visibility()
         except Exception as e:
             self.logger.error(f"Failed to setup UI: {e}")
             self._show_error_dialog(
@@ -224,12 +235,24 @@ class SessionEditDialog(BaseDialog):
         # Session Type - using Adw.ComboRow properly
         self.type_combo = Adw.ComboRow(
             title=_("Session Type"),
-            subtitle=_("Choose between local terminal or SSH connection"),
+            subtitle=_("Local terminal, SSH, Telnet, raw TCP or serial port"),
         )
         self.type_combo.set_model(
-            Gtk.StringList.new([_("Local Terminal"), _("SSH Connection")])
+            Gtk.StringList.new(
+                [
+                    _("Local Terminal"),
+                    _("SSH Connection"),
+                    _("Telnet"),
+                    _("Raw TCP"),
+                    _("Serial Port"),
+                ]
+            )
         )
-        self.type_combo.set_selected(0 if self.editing_session.is_local() else 1)
+        self.type_combo.set_selected(
+            self._TYPE_ORDER.index(self.editing_session.session_type)
+            if self.editing_session.session_type in self._TYPE_ORDER
+            else 1
+        )
         self.type_combo.connect("notify::selected", self._on_type_changed)
         name_group.add(self.type_combo)
         parent.add(name_group)
@@ -752,6 +775,61 @@ class SessionEditDialog(BaseDialog):
         self.ssh_box = ssh_group
         parent.add(ssh_group)
 
+    def _create_serial_section(self, parent: Adw.PreferencesPage) -> None:
+        """Serial port settings (shown for the Serial Port type)."""
+        session = self.editing_session
+        group = Adw.PreferencesGroup(title=_("Serial Port"))
+
+        self.serial_device_row = self._create_entry_row(
+            title=_("Device (e.g. /dev/ttyUSB0)"),
+            text=session.serial_device,
+            on_changed=lambda _e: self._mark_changed(),
+        )
+        group.add(self.serial_device_row)
+
+        def combo(title, labels, selected):
+            row = Adw.ComboRow(title=title)
+            row.set_model(Gtk.StringList.new(labels))
+            row.set_selected(selected)
+            row.connect("notify::selected", lambda *_a: self._mark_changed())
+            group.add(row)
+            return row
+
+        bauds = list(SERIAL_BAUDS)
+        if session.serial_baud not in bauds:
+            bauds.append(session.serial_baud)
+        self._serial_bauds = bauds
+        self.serial_baud_row = combo(
+            _("Baud Rate"), [str(b) for b in bauds], bauds.index(session.serial_baud)
+        )
+        self._serial_bits = (5, 6, 7, 8)
+        self.serial_bits_row = combo(
+            _("Data Bits"),
+            [str(b) for b in self._serial_bits],
+            self._serial_bits.index(session.serial_data_bits)
+            if session.serial_data_bits in self._serial_bits
+            else 3,
+        )
+        self.serial_parity_row = combo(
+            _("Parity"),
+            [_("None"), _("Even"), _("Odd")],
+            SERIAL_PARITIES.index(session.serial_parity)
+            if session.serial_parity in SERIAL_PARITIES
+            else 0,
+        )
+        self.serial_stop_row = combo(
+            _("Stop Bits"), ["1", "2"], 1 if session.serial_stop_bits == 2 else 0
+        )
+        self.serial_flow_row = combo(
+            _("Flow Control"),
+            [_("None"), _("XON/XOFF (software)"), _("RTS/CTS (hardware)")],
+            SERIAL_FLOWS.index(session.serial_flow)
+            if session.serial_flow in SERIAL_FLOWS
+            else 0,
+        )
+        self.serial_group = group
+        parent.add(group)
+
     def _create_ssh_options_group(self, parent: Adw.PreferencesPage) -> None:
         """Create additional SSH options like post-login command, X11, SFTP."""
         # Post-login command section - dedicated group with switch and command input
@@ -1230,10 +1308,41 @@ class SessionEditDialog(BaseDialog):
     def _on_folder_changed(self, combo_row, param) -> None:
         self._mark_changed()
 
+    def _selected_type(self) -> str:
+        return self._TYPE_ORDER[self.type_combo.get_selected()]
+
     def _on_type_changed(self, combo_row, param) -> None:
+        kind = self._selected_type()
+        port = int(self.port_row.get_value()) if self.port_row else 0
+        if kind in DEFAULT_PORTS and port == 22:
+            self.port_row.set_value(DEFAULT_PORTS[kind])
+        elif kind == "ssh" and port in DEFAULT_PORTS.values():
+            self.port_row.set_value(22)
         self._update_ssh_visibility()
         self._update_local_visibility()
+        self._update_device_visibility()
         self._mark_changed()
+
+    def _update_device_visibility(self) -> None:
+        """Show the connection group for telnet/raw (host+port only) and serial."""
+        kind = self._selected_type()
+        is_ssh = kind == "ssh"
+        has_host = kind in ("ssh", "telnet", "raw")
+        if self.ssh_box:
+            self.ssh_box.set_visible(has_host)
+            self.ssh_box.set_title(
+                _("SSH Configuration") if is_ssh else _("Connection")
+            )
+        self.user_row.set_visible(is_ssh)
+        self.auth_combo.set_visible(is_ssh)
+        if is_ssh:
+            self._update_auth_visibility()
+        else:
+            self.key_box.set_visible(False)
+            self.password_box.set_visible(False)
+        self.serial_group.set_visible(kind == "serial")
+        if hasattr(self, "test_button"):
+            self.test_button.set_visible(is_ssh)
 
     def _on_host_changed(self, entry: Gtk.Entry) -> None:
         entry.remove_css_class("error")
@@ -1667,17 +1776,19 @@ class SessionEditDialog(BaseDialog):
         self._clear_validation_errors()
         if not self._validate_basic_fields():
             return None
-        is_local = self.type_combo.get_selected() == 0
-        if is_local and not self._validate_local_fields():
+        kind = self._selected_type()
+        if kind == "local" and not self._validate_local_fields():
             return None
-        if not is_local and not self._validate_ssh_fields():
+        if kind == "ssh" and not self._validate_ssh_fields():
+            return None
+        if kind in ("telnet", "raw", "serial") and not self._validate_device_fields(kind):
             return None
 
         # Create a new SessionItem instance with the data from the form
         session_data = self.editing_session.to_dict()
         session_data.update({
             "name": self.name_row.get_text().strip(),
-            "session_type": "local" if self.type_combo.get_selected() == 0 else "ssh",
+            "session_type": self._selected_type(),
         })
 
         # Per-session highlighting overrides (tri-state)
@@ -1826,6 +1937,33 @@ class SessionEditDialog(BaseDialog):
             # Clear local terminal fields for SSH sessions
             session_data["local_working_directory"] = ""
             session_data["local_startup_command"] = ""
+        elif session_data["session_type"] in ("telnet", "raw", "serial"):
+            is_serial = session_data["session_type"] == "serial"
+            session_data.update({
+                "host": "" if is_serial else self.host_entry.get_text().strip(),
+                "user": "",
+                "port": 22 if is_serial else int(self.port_entry.get_value()),
+                "auth_type": "",
+                "auth_value": "",
+                "sftp_session_enabled": False,
+                "port_forwardings": [],
+                "x11_forwarding": False,
+                "ssh_connection_mode": "shell",
+                "proxy_jump": "",
+                "post_login_command_enabled": False,
+                "post_login_command": "",
+                "local_working_directory": "",
+                "local_startup_command": "",
+            })
+            if is_serial:
+                session_data.update({
+                    "serial_device": self.serial_device_row.get_text().strip(),
+                    "serial_baud": self._serial_bauds[self.serial_baud_row.get_selected()],
+                    "serial_data_bits": self._serial_bits[self.serial_bits_row.get_selected()],
+                    "serial_parity": SERIAL_PARITIES[self.serial_parity_row.get_selected()],
+                    "serial_stop_bits": 2 if self.serial_stop_row.get_selected() == 1 else 1,
+                    "serial_flow": SERIAL_FLOWS[self.serial_flow_row.get_selected()],
+                })
         else:
             session_data.update({
                 "host": "",
@@ -1900,6 +2038,29 @@ class SessionEditDialog(BaseDialog):
                 "\n".join(self._validation_errors),
             )
         return valid
+
+    def _validate_device_fields(self, kind: str) -> bool:
+        """Validate Telnet / raw TCP (host) and serial (device path) fields."""
+        if kind == "serial":
+            device = self.serial_device_row.get_text().strip()
+            valid = device.startswith("/dev/") and ".." not in device
+            self._toggle_error(self.serial_device_row, not valid)
+            message = _("Serial device must be a path under /dev, e.g. /dev/ttyUSB0.")
+        else:
+            host = self.host_entry.get_text().strip()
+            valid = bool(host) and HostnameValidator.is_valid_hostname(host)
+            self._toggle_error(self.host_entry, not valid)
+            message = _("Please enter a valid host name or IP address.")
+        if not valid:
+            self._show_error_dialog(_("Validation Error"), message)
+        return valid
+
+    @staticmethod
+    def _toggle_error(widget, has_error: bool) -> None:
+        if has_error:
+            widget.add_css_class("error")
+        else:
+            widget.remove_css_class("error")
 
     def _validate_ssh_fields(self) -> bool:
         valid = True

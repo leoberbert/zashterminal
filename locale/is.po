@@ -9531,3 +9531,139 @@ msgstr "Túlka escape-runur"
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
 msgstr "\\r \\n \\t \\e \\b \\\\ eru sendar sem stýritákn og \\p bíður í eina sekúndu"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev."
+msgstr "Raðtæki verður að vera slóð undir /dev."
+
+#: src/zashterminal
+msgid "Invalid baud rate."
+msgstr "Ógilt baud-hraði."
+
+#: src/zashterminal
+msgid "Invalid data bits or stop bits."
+msgstr "Ógild gagnabitar eða stöðvunarbitar."
+
+#: src/zashterminal
+msgid "Invalid parity or flow control."
+msgstr "Ógild jafnstaða eða flæðisstýring."
+
+#: src/zashterminal
+msgid "Host is required."
+msgstr "Hýsill er áskilinn."
+
+#: src/zashterminal
+msgid "Confirm New Host Keys"
+msgstr "Staðfesta nýja hýsilslykla"
+
+#: src/zashterminal
+msgid "Show the fingerprint and ask before trusting an unknown server"
+msgstr "Sýna fingrafarið og spyrja áður en óþekktum þjóni er treyst"
+
+#: src/zashterminal
+msgid "Baud Rate"
+msgstr "Baud-hraði"
+
+#: src/zashterminal
+msgid "Data Bits"
+msgstr "Gagnabitar"
+
+#: src/zashterminal
+msgid "Parity"
+msgstr "Jafnstaða"
+
+#: src/zashterminal
+msgid "Stop Bits"
+msgstr "Stöðvunarbitar"
+
+#: src/zashterminal
+msgid "Flow Control"
+msgstr "Flæðisstýring"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev, e.g. /dev/ttyUSB0."
+msgstr "Raðtæki verður að vera slóð undir /dev, t.d. /dev/ttyUSB0."
+
+#: src/zashterminal
+msgid "Please enter a valid host name or IP address."
+msgstr "Sláðu inn gilt hýsilheiti eða IP-tölu."
+
+#: src/zashterminal
+msgid "Local terminal, SSH, Telnet, raw TCP or serial port"
+msgstr "Staðbundin skel, SSH, Telnet, hrátt TCP eða raðtengi"
+
+#: src/zashterminal
+msgid "Serial Port"
+msgstr "Raðtengi"
+
+#: src/zashterminal
+msgid "Device (e.g. /dev/ttyUSB0)"
+msgstr "Tæki (t.d. /dev/ttyUSB0)"
+
+#: src/zashterminal
+msgid "None"
+msgstr "Engin"
+
+#: src/zashterminal
+msgid "Even"
+msgstr "Jöfn"
+
+#: src/zashterminal
+msgid "Odd"
+msgstr "Oddatala"
+
+#: src/zashterminal
+msgid "XON/XOFF (software)"
+msgstr "XON/XOFF (hugbúnaður)"
+
+#: src/zashterminal
+msgid "RTS/CTS (hardware)"
+msgstr "RTS/CTS (vélbúnaður)"
+
+#: src/zashterminal
+msgid "Telnet"
+msgstr "Telnet"
+
+#: src/zashterminal
+msgid "Raw TCP"
+msgstr "Hrátt TCP"
+
+#: src/zashterminal
+msgid "Connection"
+msgstr "Tenging"
+
+#: src/zashterminal
+msgid "Accept & Save"
+msgstr "Samþykkja og vista"
+
+#: src/zashterminal
+msgid "Unknown Host Key"
+msgstr "Óþekktur hýsilslykill"
+
+#: src/zashterminal
+msgid "Cannot Open Session"
+msgstr "Ekki tókst að opna setu"
+
+#: src/zashterminal
+msgid "Serial device {device} was not found."
+msgstr "Raðtækið {device} fannst ekki."
+
+#: src/zashterminal
+msgid "No permission to use {device}. Add your user to the group that owns it (usually 'dialout' or 'uucp') and log in again."
+msgstr "Engin heimild til að nota {device}. Bættu notanda þínum í hópinn sem á það (venjulega 'dialout' eða 'uucp') og skráðu þig inn aftur."
+
+#: src/zashterminal
+msgid "The authenticity of host '{host}' can't be established.\n\nCompare these fingerprints with the ones given by the server administrator. Only continue if you trust this host."
+msgstr "Ekki er hægt að staðfesta áreiðanleika hýsilsins '{host}'.\n\nBorðu þessi fingraför saman við þau sem kerfisstjóri þjónsins gaf upp. Haltu aðeins áfram ef þú treystir þessum hýsli."
+
+#: src/zashterminal
+msgid "Host Key Error"
+msgstr "Villa í hýsilslykli"
+
+#: src/zashterminal
+msgid "Checking host key…"
+msgstr "Athuga hýsilslykil…"
+
+#: src/zashterminal
+msgid "Could not save the host key: {error}"
+msgstr "Ekki tókst að vista hýsilslykilinn: {error}"

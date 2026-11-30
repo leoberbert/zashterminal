@@ -9531,3 +9531,139 @@ msgstr "Tumači escape sekvence"
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
 msgstr "\\r \\n \\t \\e \\b \\\\ šalju se kao kontrolni znakovi, a \\p čeka jednu sekundu"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev."
+msgstr "Serijski uređaj mora biti putanja unutar /dev."
+
+#: src/zashterminal
+msgid "Invalid baud rate."
+msgstr "Neispravna brzina prijenosa (baud)."
+
+#: src/zashterminal
+msgid "Invalid data bits or stop bits."
+msgstr "Neispravni podatkovni ili stop bitovi."
+
+#: src/zashterminal
+msgid "Invalid parity or flow control."
+msgstr "Neispravan paritet ili kontrola toka."
+
+#: src/zashterminal
+msgid "Host is required."
+msgstr "Host je obavezan."
+
+#: src/zashterminal
+msgid "Confirm New Host Keys"
+msgstr "Potvrdi nove ključeve hosta"
+
+#: src/zashterminal
+msgid "Show the fingerprint and ask before trusting an unknown server"
+msgstr "Prikaži otisak i pitaj prije povjerenja nepoznatom poslužitelju"
+
+#: src/zashterminal
+msgid "Baud Rate"
+msgstr "Brzina prijenosa (baud)"
+
+#: src/zashterminal
+msgid "Data Bits"
+msgstr "Podatkovni bitovi"
+
+#: src/zashterminal
+msgid "Parity"
+msgstr "Paritet"
+
+#: src/zashterminal
+msgid "Stop Bits"
+msgstr "Stop bitovi"
+
+#: src/zashterminal
+msgid "Flow Control"
+msgstr "Kontrola toka"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev, e.g. /dev/ttyUSB0."
+msgstr "Serijski uređaj mora biti putanja unutar /dev, npr. /dev/ttyUSB0."
+
+#: src/zashterminal
+msgid "Please enter a valid host name or IP address."
+msgstr "Unesite ispravan naziv hosta ili IP adresu."
+
+#: src/zashterminal
+msgid "Local terminal, SSH, Telnet, raw TCP or serial port"
+msgstr "Lokalni terminal, SSH, Telnet, sirovi TCP ili serijski port"
+
+#: src/zashterminal
+msgid "Serial Port"
+msgstr "Serijski port"
+
+#: src/zashterminal
+msgid "Device (e.g. /dev/ttyUSB0)"
+msgstr "Uređaj (npr. /dev/ttyUSB0)"
+
+#: src/zashterminal
+msgid "None"
+msgstr "Nema"
+
+#: src/zashterminal
+msgid "Even"
+msgstr "Parni"
+
+#: src/zashterminal
+msgid "Odd"
+msgstr "Neparni"
+
+#: src/zashterminal
+msgid "XON/XOFF (software)"
+msgstr "XON/XOFF (softverski)"
+
+#: src/zashterminal
+msgid "RTS/CTS (hardware)"
+msgstr "RTS/CTS (hardverski)"
+
+#: src/zashterminal
+msgid "Telnet"
+msgstr "Telnet"
+
+#: src/zashterminal
+msgid "Raw TCP"
+msgstr "Sirovi TCP"
+
+#: src/zashterminal
+msgid "Connection"
+msgstr "Veza"
+
+#: src/zashterminal
+msgid "Accept & Save"
+msgstr "Prihvati i spremi"
+
+#: src/zashterminal
+msgid "Unknown Host Key"
+msgstr "Nepoznati ključ hosta"
+
+#: src/zashterminal
+msgid "Cannot Open Session"
+msgstr "Nije moguće otvoriti sesiju"
+
+#: src/zashterminal
+msgid "Serial device {device} was not found."
+msgstr "Serijski uređaj {device} nije pronađen."
+
+#: src/zashterminal
+msgid "No permission to use {device}. Add your user to the group that owns it (usually 'dialout' or 'uucp') and log in again."
+msgstr "Nemate dopuštenje za korištenje {device}. Dodajte svog korisnika u grupu koja ga posjeduje (obično 'dialout' ili 'uucp') i ponovno se prijavite."
+
+#: src/zashterminal
+msgid "The authenticity of host '{host}' can't be established.\n\nCompare these fingerprints with the ones given by the server administrator. Only continue if you trust this host."
+msgstr "Autentičnost hosta '{host}' ne može se utvrditi.\n\nUsporedite ove otiske s onima koje je dao administrator poslužitelja. Nastavite samo ako vjerujete ovom hostu."
+
+#: src/zashterminal
+msgid "Host Key Error"
+msgstr "Pogreška ključa hosta"
+
+#: src/zashterminal
+msgid "Checking host key…"
+msgstr "Provjera ključa hosta…"
+
+#: src/zashterminal
+msgid "Could not save the host key: {error}"
+msgstr "Nije moguće spremiti ključ hosta: {error}"

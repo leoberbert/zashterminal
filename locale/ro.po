@@ -9551,3 +9551,139 @@ msgstr "Interpretează secvențele de escape"
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
 msgstr "\\r \\n \\t \\e \\b \\\\ sunt trimise ca caractere de control, iar \\p așteaptă o secundă"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev."
+msgstr "Dispozitivul serial trebuie să fie o cale în /dev."
+
+#: src/zashterminal
+msgid "Invalid baud rate."
+msgstr "Viteză de transmisie (baud) nevalidă."
+
+#: src/zashterminal
+msgid "Invalid data bits or stop bits."
+msgstr "Biți de date sau biți de stop nevalizi."
+
+#: src/zashterminal
+msgid "Invalid parity or flow control."
+msgstr "Paritate sau control al fluxului nevalide."
+
+#: src/zashterminal
+msgid "Host is required."
+msgstr "Gazda este obligatorie."
+
+#: src/zashterminal
+msgid "Confirm New Host Keys"
+msgstr "Confirmă noile chei de gazdă"
+
+#: src/zashterminal
+msgid "Show the fingerprint and ask before trusting an unknown server"
+msgstr "Afișează amprenta și întreabă înainte de a avea încredere într-un server necunoscut"
+
+#: src/zashterminal
+msgid "Baud Rate"
+msgstr "Viteză de transmisie (baud)"
+
+#: src/zashterminal
+msgid "Data Bits"
+msgstr "Biți de date"
+
+#: src/zashterminal
+msgid "Parity"
+msgstr "Paritate"
+
+#: src/zashterminal
+msgid "Stop Bits"
+msgstr "Biți de stop"
+
+#: src/zashterminal
+msgid "Flow Control"
+msgstr "Control al fluxului"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev, e.g. /dev/ttyUSB0."
+msgstr "Dispozitivul serial trebuie să fie o cale în /dev, de ex. /dev/ttyUSB0."
+
+#: src/zashterminal
+msgid "Please enter a valid host name or IP address."
+msgstr "Introduceți un nume de gazdă sau o adresă IP valide."
+
+#: src/zashterminal
+msgid "Local terminal, SSH, Telnet, raw TCP or serial port"
+msgstr "Terminal local, SSH, Telnet, TCP brut sau port serial"
+
+#: src/zashterminal
+msgid "Serial Port"
+msgstr "Port serial"
+
+#: src/zashterminal
+msgid "Device (e.g. /dev/ttyUSB0)"
+msgstr "Dispozitiv (de ex. /dev/ttyUSB0)"
+
+#: src/zashterminal
+msgid "None"
+msgstr "Niciuna"
+
+#: src/zashterminal
+msgid "Even"
+msgstr "Pară"
+
+#: src/zashterminal
+msgid "Odd"
+msgstr "Impară"
+
+#: src/zashterminal
+msgid "XON/XOFF (software)"
+msgstr "XON/XOFF (software)"
+
+#: src/zashterminal
+msgid "RTS/CTS (hardware)"
+msgstr "RTS/CTS (hardware)"
+
+#: src/zashterminal
+msgid "Telnet"
+msgstr "Telnet"
+
+#: src/zashterminal
+msgid "Raw TCP"
+msgstr "TCP brut"
+
+#: src/zashterminal
+msgid "Connection"
+msgstr "Conexiune"
+
+#: src/zashterminal
+msgid "Accept & Save"
+msgstr "Acceptă & salvează"
+
+#: src/zashterminal
+msgid "Unknown Host Key"
+msgstr "Cheie de gazdă necunoscută"
+
+#: src/zashterminal
+msgid "Cannot Open Session"
+msgstr "Sesiunea nu poate fi deschisă"
+
+#: src/zashterminal
+msgid "Serial device {device} was not found."
+msgstr "Dispozitivul serial {device} nu a fost găsit."
+
+#: src/zashterminal
+msgid "No permission to use {device}. Add your user to the group that owns it (usually 'dialout' or 'uucp') and log in again."
+msgstr "Nu aveți permisiunea de a folosi {device}. Adăugați utilizatorul în grupul care îl deține (de obicei 'dialout' sau 'uucp') și autentificați-vă din nou."
+
+#: src/zashterminal
+msgid "The authenticity of host '{host}' can't be established.\n\nCompare these fingerprints with the ones given by the server administrator. Only continue if you trust this host."
+msgstr "Autenticitatea gazdei '{host}' nu poate fi stabilită.\n\nCompară aceste amprente cu cele furnizate de administratorul serverului. Continuă doar dacă ai încredere în această gazdă."
+
+#: src/zashterminal
+msgid "Host Key Error"
+msgstr "Eroare cheie de gazdă"
+
+#: src/zashterminal
+msgid "Checking host key…"
+msgstr "Se verifică cheia de gazdă…"
+
+#: src/zashterminal
+msgid "Could not save the host key: {error}"
+msgstr "Nu s-a putut salva cheia de gazdă: {error}"
