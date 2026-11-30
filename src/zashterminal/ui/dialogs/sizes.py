@@ -1,9 +1,14 @@
-"""Size shared by the SSH-key windows (key tools, configuration passphrase).
+"""Sizes that do not grow with the main window.
 
-Both open at the same width so they look like one family, and never larger
-than 90% of the main window. Other windows keep their own sizes.
+- SSH-key windows (key tools, configuration passphrase): one shared width.
+- Command Manager and its editor: a fixed size (they used 70% x 75% of the
+  main window, i.e. 1342x808 on a full-screen 1920x1080 window).
+
+All are capped at 90% of the main window. Other windows keep their own sizes.
 """
 
+COMMAND_WINDOW_WIDTH = 760   # Command Manager and its editor: fixed, not a fraction of the window
+COMMAND_WINDOW_HEIGHT = 640
 KEY_WINDOW_WIDTH = 640
 KEY_WINDOW_HEIGHT = 560
 _PARENT_FRACTION = 0.9

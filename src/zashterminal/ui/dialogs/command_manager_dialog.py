@@ -23,6 +23,7 @@ from ...data.command_manager_models import (
     generate_id,
 )
 from ...settings.manager import SettingsManager
+from . import sizes
 from ...utils.syntax_utils import get_bash_pango_markup
 from ...utils.tooltip_helper import get_tooltip_helper
 from ...utils.translation_utils import _
@@ -786,15 +787,15 @@ class CommandEditorDialog(Adw.Window):
 
     def __init__(self, parent, command: Optional[CommandButton] = None,
                  settings_manager: Optional[SettingsManager] = None):
-        # Match the Command Manager dialog size
-        parent_width = parent.get_width() if parent else 800
-        parent_height = parent.get_height() if parent else 600
-
+        # Same fixed size as the Command Manager dialog
+        width, height = sizes.fit(
+            parent, sizes.COMMAND_WINDOW_WIDTH, sizes.COMMAND_WINDOW_HEIGHT
+        )
         super().__init__(
             transient_for=parent,
             modal=True,
-            default_width=int(parent_width * 0.7),
-            default_height=int(parent_height * 0.75),
+            default_width=width,
+            default_height=height,
         )
         self.add_css_class("zashterminal-dialog")
         self.add_css_class("command-editor-dialog")
@@ -2464,10 +2465,11 @@ class CommandManagerDialog(Adw.Dialog):
 
         # In-window dialog: no separate toplevel, so the compositor shows no
         # window close animation when a command is picked.
-        parent_width = parent_window.get_width()
-        parent_height = parent_window.get_height()
-        self.set_content_width(int(parent_width * 0.7))
-        self.set_content_height(int(parent_height * 0.75))
+        width, height = sizes.fit(
+            parent_window, sizes.COMMAND_WINDOW_WIDTH, sizes.COMMAND_WINDOW_HEIGHT
+        )
+        self.set_content_width(width)
+        self.set_content_height(height)
         self.set_title(_("Command Manager"))
 
         self._build_ui()
