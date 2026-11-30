@@ -9772,3 +9772,15 @@ msgstr "スクリプトを実行…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "スクリプトを停止"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "対応スクリプト"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Shell、Python、Perl のスクリプトはローカルターミナルでのみ実行できます。"
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} が見つかりません。"

@@ -459,13 +459,38 @@ class WindowActions:
             self._toast(_("A script is already running in this terminal."))
             return
         dialog = Gtk.FileDialog(title=_("Run Script"), modal=True)
+        dialog.set_filters(self._script_filters())
         dialog.open(self.window, None, self._on_script_chosen, terminal)
+
+    @staticmethod
+    def _script_filters() -> Gio.ListStore:
+        """Only supported script types are offered (the first filter is the default)."""
+        from ..terminal.script_files import INTERPRETERS, SUPPORTED_SUFFIXES, ZASH_SUFFIX
+
+        def make(name: str, suffixes) -> Gtk.FileFilter:
+            file_filter = Gtk.FileFilter(name=name)
+            for suffix in suffixes:
+                file_filter.add_suffix(suffix.lstrip("."))  # case-insensitive
+            return file_filter
+
+        filters = Gio.ListStore.new(Gtk.FileFilter)
+        filters.append(make(_("Supported Scripts"), SUPPORTED_SUFFIXES))
+        filters.append(make("Zash Script (*.zs)", [ZASH_SUFFIX]))
+        labels = {".sh": "Shell Script (*.sh)", ".py": "Python Script (*.py)", ".pl": "Perl Script (*.pl)"}
+        for suffix in INTERPRETERS:
+            filters.append(make(labels[suffix], [suffix]))
+        return filters
 
     def _on_script_chosen(self, dialog, result, terminal) -> None:
         try:
             path = dialog.open_finish(result).get_path()
         except GLib.Error:
             return  # cancelled
+        from ..terminal.script_files import interpreter_for
+
+        if interpreter_for(path):
+            self._run_interpreted(terminal, path)
+            return
         try:
             with open(path, encoding="utf-8") as fh:
                 source = fh.read()
@@ -473,6 +498,37 @@ class WindowActions:
             self._toast(_("Cannot read script: {error}").format(error=exc))
             return
         self.start_script(terminal, source, os.path.basename(path))
+
+    def _run_interpreted(self, terminal, path: str) -> None:
+        """Run a .sh/.py/.pl file in the local terminal, e.g. ``python3 file.py``."""
+        import shutil
+
+        from ..terminal.script_files import command_line_for, interpreter_for
+
+        info = self.window.tab_manager.terminal_manager.registry.get_terminal_info(
+            getattr(terminal, "terminal_id", None)
+        )
+        identifier = info.get("identifier") if info else None
+        if (
+            not info
+            or info.get("type") != "local"
+            or (isinstance(identifier, SessionItem) and identifier.is_device())
+        ):
+            self._toast(
+                _("Shell, Python and Perl scripts can only run in local terminals."),
+                timeout=5,
+            )
+            return
+        program = interpreter_for(path)
+        if not shutil.which(program):
+            self._toast(_("{program} was not found.").format(program=program))
+            return
+        if not os.path.isfile(path):
+            self._toast(_("Cannot read script: {error}").format(error=path))
+            return
+        terminal.feed_child((command_line_for(path) + "\r").encode("utf-8"))
+        terminal.grab_focus()
+        self._toast(_("Running script {name}…").format(name=os.path.basename(path)))
 
     def start_script(self, terminal, source: str, name: str = "") -> None:
         import time

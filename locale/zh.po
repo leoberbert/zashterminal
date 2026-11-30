@@ -9767,3 +9767,15 @@ msgstr "运行脚本…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "停止脚本"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "支持的脚本"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Shell、Python 和 Perl 脚本只能在本地终端中运行。"
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "未找到 {program}。"

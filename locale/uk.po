@@ -9812,3 +9812,15 @@ msgstr "Запустити скрипт…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Зупинити скрипт"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Підтримувані скрипти"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Скрипти Shell, Python і Perl можна запускати лише в локальних терміналах."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} не знайдено."

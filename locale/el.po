@@ -9841,3 +9841,15 @@ msgstr "Εκτέλεση σεναρίου…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Διακοπή σεναρίου"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Υποστηριζόμενα σενάρια"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Τα σενάρια Shell, Python και Perl μπορούν να εκτελεστούν μόνο σε τοπικά τερματικά."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "Το {program} δεν βρέθηκε."

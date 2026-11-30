@@ -9821,3 +9821,15 @@ msgstr "Kjør skript…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Stopp skript"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Støttede skript"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Shell-, Python- og Perl-skript kan bare kjøres i lokale terminaler."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} ble ikke funnet."

@@ -9851,3 +9851,15 @@ msgstr "Käivita skript…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Peata skript"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Toetatud skriptid"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Shell-, Python- ja Perl-skripte saab käivitada ainult kohalikes terminalides."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} ei leitud."

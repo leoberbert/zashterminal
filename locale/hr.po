@@ -9811,3 +9811,15 @@ msgstr "Pokreni skriptu…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Zaustavi skriptu"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Podržane skripte"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Shell, Python i Perl skripte mogu se izvoditi samo u lokalnim terminalima."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} nije pronađen."

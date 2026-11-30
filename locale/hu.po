@@ -9830,3 +9830,15 @@ msgstr "Szkript futtatása…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Szkript leállítása"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Támogatott szkriptek"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "A Shell-, Python- és Perl-szkriptek csak helyi terminálokban futtathatók."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "A(z) {program} nem található."

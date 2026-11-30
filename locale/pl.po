@@ -9825,3 +9825,15 @@ msgstr "Uruchom skrypt…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Zatrzymaj skrypt"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Obsługiwane skrypty"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Skrypty Shell, Python i Perl można uruchamiać tylko w terminalach lokalnych."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "Nie znaleziono {program}."

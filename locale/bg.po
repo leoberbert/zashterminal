@@ -9821,3 +9821,15 @@ msgstr "Изпълнение на скрипт…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Спиране на скрипта"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Поддържани скриптове"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Скриптове на Shell, Python и Perl могат да се изпълняват само в локални терминали."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} не беше намерен."

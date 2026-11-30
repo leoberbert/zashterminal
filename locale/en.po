@@ -10579,3 +10579,15 @@ msgstr ""
 #: src/zashterminal
 msgid "Stop Script"
 msgstr ""
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr ""
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr ""
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr ""

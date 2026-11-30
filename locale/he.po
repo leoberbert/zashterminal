@@ -9788,3 +9788,15 @@ msgstr "הרץ סקריפט…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "עצור סקריפט"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "סקריפטים נתמכים"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "סקריפטים של Shell, Python ו-Perl יכולים לפעול רק בטרמינלים מקומיים."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} לא נמצא."

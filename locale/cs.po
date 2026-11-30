@@ -9809,3 +9809,15 @@ msgstr "Spustit skript…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Zastavit skript"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Podporované skripty"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Skripty Shell, Python a Perl lze spouštět pouze v lokálních terminálech."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} nebyl nalezen."

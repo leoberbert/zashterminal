@@ -9812,3 +9812,15 @@ msgstr "Betik Çalıştır…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Betiği Durdur"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Desteklenen Betikler"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Shell, Python ve Perl betikleri yalnızca yerel terminallerde çalıştırılabilir."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} bulunamadı."

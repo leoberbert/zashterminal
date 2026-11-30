@@ -9819,3 +9819,15 @@ msgstr "Suorita komentosarja…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Pysäytä komentosarja"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Tuetut komentosarjat"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Shell-, Python- ja Perl-komentosarjoja voi suorittaa vain paikallisissa päätteissä."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} ei löytynyt."

@@ -256,7 +256,10 @@ Without the extension, standard Wayland background effects, older KDE Wayland bl
 
 ## Scripts
 
-**Main menu → Tools → Run Script…** runs a plain-text script in the current terminal; **Stop Script** aborts it. Progress and errors appear as toasts.
+**Main menu → Tools → Run Script…** opens a file chooser that lists only supported scripts (`.zs`, `.sh`, `.py`, `.pl`); **Stop Script** aborts a running `.zs` script.
+
+- `.sh`, `.py` and `.pl` files run in the current **local** terminal as `bash file`, `python3 file` and `perl file`, so they can read your input and show output like any program. They are refused in SSH, Telnet and serial tabs.
+- `.zs` files use the small automation language below (it drives the terminal: wait for output, answer prompts). Progress and errors appear as toasts.
 
 ```text
 # comments start with #

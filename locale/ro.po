@@ -9831,3 +9831,15 @@ msgstr "Rulează script…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Oprește scriptul"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Scripturi acceptate"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Scripturile Shell, Python și Perl pot rula doar în terminale locale."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} nu a fost găsit."

@@ -9811,3 +9811,15 @@ msgstr "Keyra skriftu…"
 #: src/zashterminal
 msgid "Stop Script"
 msgstr "Stöðva skriftu"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Studd skriftur"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts can only run in local terminals."
+msgstr "Shell-, Python- og Perl-skriftur er aðeins hægt að keyra í staðbundnum skjáhermum."
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} fannst ekki."
