@@ -500,35 +500,104 @@ class WindowActions:
         self.start_script(terminal, source, os.path.basename(path))
 
     def _run_interpreted(self, terminal, path: str) -> None:
-        """Run a .sh/.py/.pl file in the local terminal, e.g. ``python3 file.py``."""
+        """Run a .sh/.py/.pl file: locally in a local tab, on the server in an SSH tab."""
         import shutil
 
         from ..terminal.script_files import command_line_for, interpreter_for
 
+        name = os.path.basename(path)
+        program = interpreter_for(path)
         info = self.window.tab_manager.terminal_manager.registry.get_terminal_info(
             getattr(terminal, "terminal_id", None)
         )
         identifier = info.get("identifier") if info else None
-        if (
-            not info
-            or info.get("type") != "local"
-            or (isinstance(identifier, SessionItem) and identifier.is_device())
-        ):
-            self._toast(
-                _("Shell, Python and Perl scripts can only run in local terminals."),
-                timeout=5,
-            )
-            return
-        program = interpreter_for(path)
-        if not shutil.which(program):
-            self._toast(_("{program} was not found.").format(program=program))
-            return
+        kind = info.get("type") if info else None
+        is_device = isinstance(identifier, SessionItem) and identifier.is_device()
         if not os.path.isfile(path):
             self._toast(_("Cannot read script: {error}").format(error=path))
             return
+        if kind == "ssh" and isinstance(identifier, SessionItem) and identifier.is_ssh():
+            self._run_on_server(terminal, identifier, path, program)
+            return
+        if kind != "local" or is_device:
+            self._toast(
+                _(
+                    "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
+                ),
+                timeout=6,
+            )
+            return
+        if not shutil.which(program):
+            self._toast(_("{program} was not found.").format(program=program))
+            return
         terminal.feed_child((command_line_for(path) + "\r").encode("utf-8"))
         terminal.grab_focus()
-        self._toast(_("Running script {name}…").format(name=os.path.basename(path)))
+        self._toast(_("Started {name} in this terminal.").format(name=name))
+
+    def _run_on_server(self, terminal, session, path: str, program: str) -> None:
+        """scp the file to the server over the tab's connection, run it there, delete it."""
+        import subprocess
+        import threading
+        import uuid
+
+        from ..terminal.remote_script import (
+            MAX_SCRIPT_BYTES,
+            build_scp_command,
+            build_which_command,
+            remote_path_for,
+            remote_run_line,
+        )
+        from ..terminal.spawner import get_spawner
+
+        name = os.path.basename(path)
+        if os.path.getsize(path) > MAX_SCRIPT_BYTES:
+            self._toast(_("The script is too large (limit 1 MB)."))
+            return
+        control_path = get_spawner()._get_ssh_control_path(session)
+        remote_path = remote_path_for(name, uuid.uuid4().hex[:8])
+        try:
+            which_cmd = build_which_command(session, control_path, program)
+            scp_cmd = build_scp_command(session, control_path, path, remote_path)
+        except ValueError as exc:
+            self._toast(_("Could not send {name}: {error}").format(name=name, error=exc))
+            return
+        self._toast(_("Sending {name} to {host}…").format(name=name, host=session.host))
+
+        def work() -> None:
+            error = None
+            try:
+                found = subprocess.run(which_cmd, capture_output=True, text=True, timeout=20)
+                if found.returncode == 1:
+                    error = ("missing", "")
+                elif found.returncode != 0:
+                    error = ("fail", (found.stderr or "").strip())
+                else:
+                    sent = subprocess.run(scp_cmd, capture_output=True, text=True, timeout=60)
+                    if sent.returncode != 0:
+                        error = ("fail", (sent.stderr or "").strip())
+            except (OSError, subprocess.SubprocessError) as exc:
+                error = ("fail", str(exc))
+            GLib.idle_add(finish, error)
+
+        def finish(error) -> bool:
+            if error and error[0] == "missing":
+                self._toast(
+                    _("{program} was not found on {host}.").format(program=program, host=session.host),
+                    timeout=5,
+                )
+            elif error:
+                detail = error[1].splitlines()[-1] if error[1] else _("no shared SSH connection")
+                self._toast(
+                    _("Could not send {name}: {error}").format(name=name, error=detail),
+                    timeout=6,
+                )
+            else:
+                terminal.feed_child((remote_run_line(program, remote_path) + "\r").encode("utf-8"))
+                terminal.grab_focus()
+                self._toast(_("Started {name} on {host}.").format(name=name, host=session.host))
+            return GLib.SOURCE_REMOVE
+
+        threading.Thread(target=work, daemon=True).start()
 
     def start_script(self, terminal, source: str, name: str = "") -> None:
         import time

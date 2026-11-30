@@ -258,7 +258,10 @@ Without the extension, standard Wayland background effects, older KDE Wayland bl
 
 **Main menu → Tools → Run Script…** opens a file chooser that lists only supported scripts (`.zs`, `.sh`, `.py`, `.pl`); **Stop Script** aborts a running `.zs` script.
 
-- `.sh`, `.py` and `.pl` files run in the current **local** terminal as `bash file`, `python3 file` and `perl file`, so they can read your input and show output like any program. They are refused in SSH, Telnet and serial tabs.
+- `.sh`, `.py` and `.pl` files run as `bash file`, `python3 file` and `perl file`, so they can read your input and show output like any program:
+  - in a **local** tab, on your machine;
+  - in an **SSH** tab, **on the server**: the file is copied to `/tmp/zash-<id>-<name>` with `scp` over the tab's existing SSH connection (no new login or password prompt), run there and deleted afterwards. The server needs the interpreter (checked first) and the tab needs a shared connection, which is the default; tabs with X11 or port forwarding, or in network-device mode, do not share one. Limit: 1 MB per script.
+  - Telnet, serial and SFTP tabs refuse them.
 - `.zs` files use the small automation language below (it drives the terminal: wait for output, answer prompts). Progress and errors appear as toasts.
 
 ```text

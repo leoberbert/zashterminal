@@ -9777,10 +9777,39 @@ msgstr "スクリプトを停止"
 msgid "Supported Scripts"
 msgstr "対応スクリプト"
 
-#: src/zashterminal
-msgid "Shell, Python and Perl scripts can only run in local terminals."
-msgstr "Shell、Python、Perl のスクリプトはローカルターミナルでのみ実行できます。"
 
 #: src/zashterminal
 msgid "{program} was not found."
 msgstr "{program} が見つかりません。"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
+msgstr "Shell、Python、Perl のスクリプトは、ローカルタブと SSH タブで実行できます。Telnet、シリアル、SFTP タブでは実行できません。"
+
+#: src/zashterminal
+msgid "Started {name} in this terminal."
+msgstr "{name} をこのターミナルで開始しました。"
+
+#: src/zashterminal
+msgid "The script is too large (limit 1 MB)."
+msgstr "スクリプトが大きすぎます(上限 1 MB)。"
+
+#: src/zashterminal
+msgid "Could not send {name}: {error}"
+msgstr "{name} を送信できませんでした: {error}"
+
+#: src/zashterminal
+msgid "Sending {name} to {host}…"
+msgstr "{name} を {host} に送信中…"
+
+#: src/zashterminal
+msgid "{program} was not found on {host}."
+msgstr "{host} に {program} が見つかりませんでした。"
+
+#: src/zashterminal
+msgid "no shared SSH connection"
+msgstr "共有 SSH 接続がありません"
+
+#: src/zashterminal
+msgid "Started {name} on {host}."
+msgstr "{name} を {host} で開始しました。"

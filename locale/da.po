@@ -9824,10 +9824,39 @@ msgstr "Stop script"
 msgid "Supported Scripts"
 msgstr "Understøttede scripts"
 
-#: src/zashterminal
-msgid "Shell, Python and Perl scripts can only run in local terminals."
-msgstr "Shell-, Python- og Perl-scripts kan kun køre i lokale terminaler."
 
 #: src/zashterminal
 msgid "{program} was not found."
 msgstr "{program} blev ikke fundet."
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
+msgstr "Shell-, Python- og Perl-scripts kan køres i lokale faner og SSH-faner, ikke i Telnet-, serielle eller SFTP-faner."
+
+#: src/zashterminal
+msgid "Started {name} in this terminal."
+msgstr "{name} er startet i denne terminal."
+
+#: src/zashterminal
+msgid "The script is too large (limit 1 MB)."
+msgstr "Scriptet er for stort (grænse 1 MB)."
+
+#: src/zashterminal
+msgid "Could not send {name}: {error}"
+msgstr "Kunne ikke sende {name}: {error}"
+
+#: src/zashterminal
+msgid "Sending {name} to {host}…"
+msgstr "Sender {name} til {host}…"
+
+#: src/zashterminal
+msgid "{program} was not found on {host}."
+msgstr "{program} blev ikke fundet på {host}."
+
+#: src/zashterminal
+msgid "no shared SSH connection"
+msgstr "ingen delt SSH-forbindelse"
+
+#: src/zashterminal
+msgid "Started {name} on {host}."
+msgstr "{name} er startet på {host}."

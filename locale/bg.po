@@ -9826,10 +9826,39 @@ msgstr "Спиране на скрипта"
 msgid "Supported Scripts"
 msgstr "Поддържани скриптове"
 
-#: src/zashterminal
-msgid "Shell, Python and Perl scripts can only run in local terminals."
-msgstr "Скриптове на Shell, Python и Perl могат да се изпълняват само в локални терминали."
 
 #: src/zashterminal
 msgid "{program} was not found."
 msgstr "{program} не беше намерен."
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
+msgstr "Скриптове на Shell, Python и Perl се изпълняват в локални и SSH раздели, но не в Telnet, серийни или SFTP раздели."
+
+#: src/zashterminal
+msgid "Started {name} in this terminal."
+msgstr "{name} е стартиран в този терминал."
+
+#: src/zashterminal
+msgid "The script is too large (limit 1 MB)."
+msgstr "Скриптът е твърде голям (лимит 1 MB)."
+
+#: src/zashterminal
+msgid "Could not send {name}: {error}"
+msgstr "{name} не можа да бъде изпратен: {error}"
+
+#: src/zashterminal
+msgid "Sending {name} to {host}…"
+msgstr "Изпращане на {name} към {host}…"
+
+#: src/zashterminal
+msgid "{program} was not found on {host}."
+msgstr "{program} не беше намерен на {host}."
+
+#: src/zashterminal
+msgid "no shared SSH connection"
+msgstr "няма споделена SSH връзка"
+
+#: src/zashterminal
+msgid "Started {name} on {host}."
+msgstr "{name} е стартиран на {host}."
