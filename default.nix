@@ -15,7 +15,7 @@
 
 python3Packages.buildPythonApplication {
   pname = "zashterminal";
-  version = "0.8.47";
+  version = "0.8.48";
 
   src = ./.;
 
