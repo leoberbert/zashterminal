@@ -9844,9 +9844,6 @@ msgstr "A(z) {program} nem található."
 msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
 msgstr "A Shell-, Python- és Perl-szkriptek helyi és SSH-lapokon futnak, Telnet-, soros és SFTP-lapokon nem."
 
-#: src/zashterminal
-msgid "Started {name} in this terminal."
-msgstr "A(z) {name} elindult ebben a terminálban."
 
 #: src/zashterminal
 msgid "The script is too large (limit 1 MB)."
@@ -9868,6 +9865,3 @@ msgstr "A(z) {program} nem található itt: {host}."
 msgid "no shared SSH connection"
 msgstr "nincs megosztott SSH-kapcsolat"
 
-#: src/zashterminal
-msgid "Started {name} on {host}."
-msgstr "A(z) {name} elindult itt: {host}."

@@ -9855,9 +9855,6 @@ msgstr "{program} est introuvable."
 msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
 msgstr "Les scripts Shell, Python et Perl s’exécutent dans les onglets locaux et SSH, pas dans les onglets Telnet, série ou SFTP."
 
-#: src/zashterminal
-msgid "Started {name} in this terminal."
-msgstr "{name} a été lancé dans ce terminal."
 
 #: src/zashterminal
 msgid "The script is too large (limit 1 MB)."
@@ -9879,6 +9876,3 @@ msgstr "{program} est introuvable sur {host}."
 msgid "no shared SSH connection"
 msgstr "aucune connexion SSH partagée"
 
-#: src/zashterminal
-msgid "Started {name} on {host}."
-msgstr "{name} a été lancé sur {host}."

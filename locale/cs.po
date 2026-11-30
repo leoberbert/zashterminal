@@ -9823,9 +9823,6 @@ msgstr "{program} nebyl nalezen."
 msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
 msgstr "Skripty Shell, Python a Perl se spouštějí v místních a SSH kartách, ne v kartách Telnet, sériových ani SFTP."
 
-#: src/zashterminal
-msgid "Started {name} in this terminal."
-msgstr "{name} bylo spuštěno v tomto terminálu."
 
 #: src/zashterminal
 msgid "The script is too large (limit 1 MB)."
@@ -9847,6 +9844,3 @@ msgstr "{program} nebyl na {host} nalezen."
 msgid "no shared SSH connection"
 msgstr "žádné sdílené připojení SSH"
 
-#: src/zashterminal
-msgid "Started {name} on {host}."
-msgstr "{name} bylo spuštěno na {host}."

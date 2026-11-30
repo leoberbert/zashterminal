@@ -9822,9 +9822,6 @@ msgstr "{program} не найден."
 msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
 msgstr "Скрипты Shell, Python и Perl выполняются в локальных вкладках и вкладках SSH, но не во вкладках Telnet, последовательного порта или SFTP."
 
-#: src/zashterminal
-msgid "Started {name} in this terminal."
-msgstr "{name} запущен в этом терминале."
 
 #: src/zashterminal
 msgid "The script is too large (limit 1 MB)."
@@ -9846,6 +9843,3 @@ msgstr "{program} не найден на {host}."
 msgid "no shared SSH connection"
 msgstr "нет общего SSH-соединения"
 
-#: src/zashterminal
-msgid "Started {name} on {host}."
-msgstr "{name} запущен на {host}."

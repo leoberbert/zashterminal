@@ -9783,9 +9783,6 @@ msgstr "{program}을(를) 찾을 수 없습니다."
 msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
 msgstr "Shell, Python 및 Perl 스크립트는 로컬 및 SSH 탭에서 실행되며, Telnet, 시리얼, SFTP 탭에서는 실행되지 않습니다."
 
-#: src/zashterminal
-msgid "Started {name} in this terminal."
-msgstr "이 터미널에서 {name}을(를) 시작했습니다."
 
 #: src/zashterminal
 msgid "The script is too large (limit 1 MB)."
@@ -9807,6 +9804,3 @@ msgstr "{host}에서 {program}을(를) 찾을 수 없습니다."
 msgid "no shared SSH connection"
 msgstr "공유된 SSH 연결 없음"
 
-#: src/zashterminal
-msgid "Started {name} on {host}."
-msgstr "{host}에서 {name}을(를) 시작했습니다."

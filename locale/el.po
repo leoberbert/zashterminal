@@ -9855,9 +9855,6 @@ msgstr "Το {program} δεν βρέθηκε."
 msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
 msgstr "Τα σενάρια Shell, Python και Perl εκτελούνται σε τοπικές καρτέλες και καρτέλες SSH, όχι σε καρτέλες Telnet, σειριακές ή SFTP."
 
-#: src/zashterminal
-msgid "Started {name} in this terminal."
-msgstr "Το {name} ξεκίνησε σε αυτό το τερματικό."
 
 #: src/zashterminal
 msgid "The script is too large (limit 1 MB)."
@@ -9879,6 +9876,3 @@ msgstr "Το {program} δεν βρέθηκε στο {host}."
 msgid "no shared SSH connection"
 msgstr "δεν υπάρχει κοινή σύνδεση SSH"
 
-#: src/zashterminal
-msgid "Started {name} on {host}."
-msgstr "Το {name} ξεκίνησε στο {host}."

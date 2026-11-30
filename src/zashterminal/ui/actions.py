@@ -530,9 +530,17 @@ class WindowActions:
         if not shutil.which(program):
             self._toast(_("{program} was not found.").format(program=program))
             return
-        terminal.feed_child((command_line_for(path) + "\r").encode("utf-8"))
+        self._type_quietly(terminal, command_line_for(path))
+
+    @staticmethod
+    def _type_quietly(terminal, command: str) -> None:
+        """Run ``command`` in the tab's shell; its echoed line erases itself."""
+        from ..terminal.script_files import quiet_command
+
+        col, _row = terminal.get_cursor_position()
+        line = quiet_command(command, col, terminal.get_column_count())
+        terminal.feed_child((line + "\r").encode("utf-8"))
         terminal.grab_focus()
-        self._toast(_("Started {name} in this terminal.").format(name=name))
 
     def _run_on_server(self, terminal, session, path: str, program: str) -> None:
         """scp the file to the server over the tab's connection, run it there, delete it."""
@@ -561,7 +569,11 @@ class WindowActions:
         except ValueError as exc:
             self._toast(_("Could not send {name}: {error}").format(name=name, error=exc))
             return
-        self._toast(_("Sending {name} to {host}…").format(name=name, host=session.host))
+        sending = Adw.Toast(
+            title=_("Sending {name} to {host}…").format(name=name, host=session.host),
+            timeout=0,
+        )
+        self.window.toast_overlay.add_toast(sending)
 
         def work() -> None:
             error = None
@@ -580,6 +592,7 @@ class WindowActions:
             GLib.idle_add(finish, error)
 
         def finish(error) -> bool:
+            sending.dismiss()
             if error and error[0] == "missing":
                 self._toast(
                     _("{program} was not found on {host}.").format(program=program, host=session.host),
@@ -592,9 +605,7 @@ class WindowActions:
                     timeout=6,
                 )
             else:
-                terminal.feed_child((remote_run_line(program, remote_path) + "\r").encode("utf-8"))
-                terminal.grab_focus()
-                self._toast(_("Started {name} on {host}.").format(name=name, host=session.host))
+                self._type_quietly(terminal, remote_run_line(program, remote_path))
             return GLib.SOURCE_REMOVE
 
         threading.Thread(target=work, daemon=True).start()

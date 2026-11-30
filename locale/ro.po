@@ -9845,9 +9845,6 @@ msgstr "{program} nu a fost găsit."
 msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
 msgstr "Scripturile Shell, Python și Perl rulează în filele locale și SSH, nu în filele Telnet, serial sau SFTP."
 
-#: src/zashterminal
-msgid "Started {name} in this terminal."
-msgstr "{name} a fost pornit în acest terminal."
 
 #: src/zashterminal
 msgid "The script is too large (limit 1 MB)."
@@ -9869,6 +9866,3 @@ msgstr "{program} nu a fost găsit pe {host}."
 msgid "no shared SSH connection"
 msgstr "nicio conexiune SSH partajată"
 
-#: src/zashterminal
-msgid "Started {name} on {host}."
-msgstr "{name} a fost pornit pe {host}."

@@ -9845,9 +9845,6 @@ msgstr "{program} non è stato trovato."
 msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
 msgstr "Gli script Shell, Python e Perl vengono eseguiti nelle schede locali e SSH, non nelle schede Telnet, seriali o SFTP."
 
-#: src/zashterminal
-msgid "Started {name} in this terminal."
-msgstr "{name} avviato in questo terminale."
 
 #: src/zashterminal
 msgid "The script is too large (limit 1 MB)."
@@ -9869,6 +9866,3 @@ msgstr "{program} non trovato su {host}."
 msgid "no shared SSH connection"
 msgstr "nessuna connessione SSH condivisa"
 
-#: src/zashterminal
-msgid "Started {name} on {host}."
-msgstr "{name} avviato su {host}."

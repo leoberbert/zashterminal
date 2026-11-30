@@ -9781,9 +9781,6 @@ msgstr "未找到 {program}。"
 msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
 msgstr "Shell、Python 和 Perl 脚本可在本地和 SSH 标签页中运行,不能在 Telnet、串行或 SFTP 标签页中运行。"
 
-#: src/zashterminal
-msgid "Started {name} in this terminal."
-msgstr "已在此终端中启动 {name}。"
 
 #: src/zashterminal
 msgid "The script is too large (limit 1 MB)."
@@ -9805,6 +9802,3 @@ msgstr "在 {host} 上未找到 {program}。"
 msgid "no shared SSH connection"
 msgstr "没有共享的 SSH 连接"
 
-#: src/zashterminal
-msgid "Started {name} on {host}."
-msgstr "已在 {host} 上启动 {name}。"
