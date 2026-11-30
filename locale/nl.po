@@ -9679,3 +9679,95 @@ msgstr "Hostsleutel controleren…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Kon de hostsleutel niet opslaan: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Voer configuratiewachtzin in"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "De wachtzin is onjuist."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Opgeslagen sessiewachtwoorden worden beschermd door een wachtzin."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Wachtzin"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Doorgaan zonder opgeslagen wachtwoorden"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Ontgrendelen"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "{count} sessie(s) opnieuw verbinden…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Geen verbroken sessies om opnieuw te verbinden."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Configuratiewachtzin…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Alle sessies opnieuw verbinden"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Opgeslagen wachtwoorden"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Configuratiewachtzin"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Beveilig opgeslagen sessiewachtwoorden met een wachtzin die bij het opstarten wordt gevraagd"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "De wachtzin beschermt de wachtwoorden die in uw sessies zijn opgeslagen. Hij wordt gevraagd wanneer de toepassing start en wordt nooit opgeslagen. Als u hem vergeet, gaan de opgeslagen wachtwoorden verloren. Laat de nieuwe wachtzin leeg om hem te verwijderen."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Huidige wachtzin"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Nieuwe wachtzin"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Nieuwe wachtzin bevestigen"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "De huidige wachtzin is onjuist."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "De nieuwe wachtzinnen komen niet overeen."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Voer een nieuwe wachtzin in."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Wachtzin bijgewerkt ({count} wachtwoord(en) opnieuw versleuteld)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Wachtzin verwijderd ({count} wachtwoord(en) opnieuw versleuteld)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} kon(den) niet worden ontsleuteld."

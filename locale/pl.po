@@ -9681,3 +9681,95 @@ msgstr "Sprawdzanie klucza hosta…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Nie udało się zapisać klucza hosta: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Wpisz hasło konfiguracji"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Hasło jest nieprawidłowe."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Zapisane hasła sesji są chronione hasłem."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Hasło"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Kontynuuj bez zapisanych haseł"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Odblokuj"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Ponowne łączenie sesji: {count}…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Brak rozłączonych sesji do ponownego połączenia."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Hasło konfiguracji…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Połącz ponownie wszystkie sesje"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Zapisane hasła"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Hasło konfiguracji"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Chroń zapisane hasła sesji hasłem pytanym przy uruchomieniu"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Hasło chroni hasła zapisane w Twoich sesjach. Jest wymagane przy uruchomieniu aplikacji i nigdy nie jest przechowywane. Jeśli je zapomnisz, zapisane hasła zostaną utracone. Pozostaw nowe hasło puste, aby je usunąć."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Bieżące hasło"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Nowe hasło"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Potwierdź nowe hasło"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Bieżące hasło jest nieprawidłowe."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Nowe hasła nie są zgodne."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Wpisz nowe hasło."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Hasło zaktualizowane (ponownie zaszyfrowano haseł: {count})."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Hasło usunięte (ponownie zaszyfrowano haseł: {count})."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "Nie udało się odszyfrować: {count}."

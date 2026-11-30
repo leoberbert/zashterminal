@@ -2179,6 +2179,43 @@ class TabManager:
         """Check if terminal has an active error banner."""
         return hasattr(terminal, "_error_banner") and terminal._error_banner is not None
 
+    def reconnect_all_disconnected(self) -> int:
+        """Retry every SSH terminal that failed or lost its connection.
+
+        Live connections are left alone. Returns how many retries started.
+        """
+        manager = self.terminal_manager
+        registry = manager.registry
+        ids = []
+        for status in ("spawn_failed", "disconnected"):
+            ids.extend(i for i in registry.get_terminals_by_status(status) if i not in ids)
+        started = 0
+        for terminal_id in ids:
+            info = registry.get_terminal_info(terminal_id)
+            terminal = registry.get_terminal(terminal_id)
+            session = info.get("identifier") if info else None
+            if (
+                terminal is None
+                or not isinstance(session, SessionItem)
+                or info.get("type") != "ssh"
+                or manager.is_auto_reconnect_active(terminal)
+                or getattr(terminal, "_retry_in_progress", False)
+                or getattr(terminal, "_reconnect_queued", False)
+            ):
+                continue
+            self.hide_error_banner_for_terminal(terminal)
+            manager.lifecycle_manager.unmark_terminal_closing(terminal_id)
+            terminal._reconnect_queued = True
+
+            def retry(t=terminal, tid=terminal_id, sess=session) -> bool:
+                t._reconnect_queued = False
+                manager._retry_ssh_in_same_terminal(t, tid, sess, 30)
+                return GLib.SOURCE_REMOVE
+
+            GLib.idle_add(retry)
+            started += 1
+        return started
+
     def _handle_banner_action(
         self,
         action,

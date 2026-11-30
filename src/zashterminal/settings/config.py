@@ -220,6 +220,8 @@ class DefaultSettings:
             "paste_confirm_multiline": True,
             # Ask before trusting an unknown SSH host key on first connect
             "confirm_new_host_keys": True,
+            # Verifier for the optional configuration passphrase ("" = none)
+            "config_passphrase_check": "",
             "mouse_autohide": True,
             "cursor_blink": 0,
             "new_instance_behavior": "new_tab",
@@ -363,6 +365,7 @@ class DefaultSettings:
                 "toggle-file-manager": "<Control><Shift>e",
                 "toggle-search": "<Control><Shift>f",
                 "toggle-broadcast": "<Control><Shift>b",
+                "reconnect-all": "<Control><Shift>r",
                 "ai-assistant": "<Control><Shift>i",
                 "command-palette": "<Control><Shift>p",
             },

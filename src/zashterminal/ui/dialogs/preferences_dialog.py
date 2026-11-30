@@ -1230,6 +1230,16 @@ class PreferencesDialog(Adw.Window):
             ),
         )
 
+        passphrase_group = self._make_group(page, _("Saved Passwords"))
+        self._register_row(
+            passphrase_group,
+            self._create_launcher_row(
+                _("Configuration Passphrase"),
+                _("Protect saved session passwords with a passphrase asked at startup"),
+                "win.change-passphrase",
+            ),
+        )
+
     # --- Launcher pages ------------------------------------------------
 
     def _setup_ai_page(self) -> None:

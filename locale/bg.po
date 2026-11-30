@@ -9677,3 +9677,95 @@ msgstr "Проверка на ключа на хоста…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Ключът на хоста не можа да бъде запазен: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Въведете парола за конфигурацията"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Паролата не е вярна."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Запазените пароли на сесиите са защитени с парола."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Парола"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Продължи без запазени пароли"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Отключи"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Повторно свързване на {count} сесия/и…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Няма прекъснати сесии за повторно свързване."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Парола за конфигурацията…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Свържи отново всички сесии"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Запазени пароли"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Парола за конфигурацията"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Защита на запазените пароли на сесиите с парола, изисквана при стартиране"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Паролата защитава паролите, запазени във вашите сесии. Изисква се при стартиране на приложението и никога не се съхранява. Ако я забравите, запазените пароли се губят. Оставете новата парола празна, за да я премахнете."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Текуща парола"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Нова парола"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Потвърдете новата парола"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Текущата парола не е вярна."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Новите пароли не съвпадат."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Въведете нова парола."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Паролата е обновена ({count} парола/и са прекриптирани)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Паролата е премахната ({count} парола/и са прекриптирани)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} не можаха да бъдат декриптирани."

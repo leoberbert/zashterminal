@@ -9670,3 +9670,95 @@ msgstr "Kontrollerar värdnyckel…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Kunde inte spara värdnyckeln: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Ange konfigurationens lösenfras"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Lösenfrasen är felaktig."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Sparade sessionslösenord skyddas av en lösenfras."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Lösenfras"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Fortsätt utan sparade lösenord"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Lås upp"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Återansluter {count} session(er)…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Inga frånkopplade sessioner att återansluta."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Konfigurationens lösenfras…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Återanslut alla sessioner"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Sparade lösenord"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Konfigurationens lösenfras"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Skydda sparade sessionslösenord med en lösenfras som efterfrågas vid start"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Lösenfrasen skyddar lösenorden som sparats i dina sessioner. Den efterfrågas när programmet startar och lagras aldrig. Om du glömmer den går de sparade lösenorden förlorade. Lämna den nya lösenfrasen tom för att ta bort den."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Nuvarande lösenfras"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Ny lösenfras"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Bekräfta ny lösenfras"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Den nuvarande lösenfrasen är felaktig."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "De nya lösenfraserna matchar inte."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Ange en ny lösenfras."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Lösenfrasen har uppdaterats ({count} lösenord omkrypterade)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Lösenfrasen har tagits bort ({count} lösenord omkrypterade)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} kunde inte dekrypteras."

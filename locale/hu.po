@@ -9686,3 +9686,95 @@ msgstr "Gazdakulcs ellenőrzése…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "A gazdakulcs nem menthető: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Adja meg a konfigurációs jelmondatot"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "A jelmondat helytelen."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "A mentett munkamenet-jelszavakat jelmondat védi."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Jelmondat"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Folytatás mentett jelszavak nélkül"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Feloldás"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "{count} munkamenet újracsatlakoztatása…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Nincs újracsatlakoztatható megszakadt munkamenet."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Konfigurációs jelmondat…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Összes munkamenet újracsatlakoztatása"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Mentett jelszavak"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Konfigurációs jelmondat"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "A mentett munkamenet-jelszavak védelme indításkor kért jelmondattal"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "A jelmondat védi a munkameneteiben mentett jelszavakat. Az alkalmazás indításakor kéri be, és soha nem tárolja. Ha elfelejti, a mentett jelszavak elvesznek. Hagyja üresen az új jelmondatot az eltávolításhoz."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Jelenlegi jelmondat"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Új jelmondat"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Új jelmondat megerősítése"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "A jelenlegi jelmondat helytelen."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Az új jelmondatok nem egyeznek."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Adjon meg új jelmondatot."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Jelmondat frissítve ({count} jelszó újratitkosítva)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Jelmondat eltávolítva ({count} jelszó újratitkosítva)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} nem fejthető vissza."

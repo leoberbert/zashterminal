@@ -9665,3 +9665,95 @@ msgstr "Kontrola klíče hostitele…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Klíč hostitele se nepodařilo uložit: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Zadejte heslo konfigurace"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Heslo není správné."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Uložená hesla relací jsou chráněna přístupovou frází."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Přístupová fráze"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Pokračovat bez uložených hesel"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Odemknout"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Opětovné připojování {count} relací…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Žádné odpojené relace k opětovnému připojení."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Přístupová fráze konfigurace…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Znovu připojit všechny relace"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Uložená hesla"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Přístupová fráze konfigurace"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Chránit uložená hesla relací přístupovou frází vyžadovanou při spuštění"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Přístupová fráze chrání hesla uložená ve vašich relacích. Vyžaduje se při spuštění aplikace a nikdy se neukládá. Pokud ji zapomenete, uložená hesla budou ztracena. Chcete-li ji odstranit, nechte novou frázi prázdnou."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Současná přístupová fráze"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Nová přístupová fráze"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Potvrďte novou přístupovou frázi"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Současná přístupová fráze není správná."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Nové přístupové fráze se neshodují."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Zadejte novou přístupovou frázi."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Přístupová fráze aktualizována (znovu zašifrováno hesel: {count})."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Přístupová fráze odstraněna (znovu zašifrováno hesel: {count})."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} se nepodařilo dešifrovat."

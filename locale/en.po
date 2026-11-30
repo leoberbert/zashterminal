@@ -10435,3 +10435,95 @@ msgstr ""
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr ""
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr ""
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr ""
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr ""
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr ""
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr ""
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr ""
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr ""
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr ""
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr ""
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr ""
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr ""
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr ""
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr ""
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr ""
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr ""
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr ""
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr ""
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr ""
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr ""
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr ""
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr ""
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr ""
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr ""

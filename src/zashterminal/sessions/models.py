@@ -282,6 +282,20 @@ class SessionItem(BaseModel):
             return ""
         return self._auth_value
 
+    @property
+    def encrypted_password(self) -> str:
+        """The stored `02:<hex>` password blob ('' when none, or kept in the keyring)."""
+        if self.uses_password_auth() and _get_crypto().is_securecrt_v2_password(
+            self._auth_value
+        ):
+            return self._auth_value
+        return ""
+
+    @encrypted_password.setter
+    def encrypted_password(self, blob: str) -> None:
+        self._auth_value = blob
+        self._mark_modified()
+
     @auth_value.setter
     def auth_value(self, value: str):
         """Sets the auth value, storing it encrypted or in the keyring if it's a password."""

@@ -9668,3 +9668,95 @@ msgstr "Ana makine anahtarı denetleniyor…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Ana makine anahtarı kaydedilemedi: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Yapılandırma Parola İfadesini Girin"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Parola ifadesi doğru değil."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Kayıtlı oturum parolaları bir parola ifadesiyle korunur."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Parola ifadesi"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Kayıtlı Parolalar Olmadan Devam Et"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Kilidi Aç"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "{count} oturum yeniden bağlanıyor…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Yeniden bağlanacak bağlantısı kesilmiş oturum yok."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Yapılandırma Parola İfadesi…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Tüm Oturumları Yeniden Bağla"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Kayıtlı Parolalar"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Yapılandırma Parola İfadesi"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Kayıtlı oturum parolalarını başlangıçta sorulan bir parola ifadesiyle koru"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Parola ifadesi, oturumlarınızda kayıtlı parolaları korur. Uygulama başlatılırken sorulur ve asla saklanmaz. Unutursanız kayıtlı parolalar kaybolur. Kaldırmak için yeni parola ifadesini boş bırakın."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Geçerli parola ifadesi"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Yeni parola ifadesi"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Yeni parola ifadesini onaylayın"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Geçerli parola ifadesi doğru değil."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Yeni parola ifadeleri eşleşmiyor."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Yeni bir parola ifadesi girin."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Parola ifadesi güncellendi ({count} parola yeniden şifrelendi)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Parola ifadesi kaldırıldı ({count} parola yeniden şifrelendi)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} öğenin şifresi çözülemedi."

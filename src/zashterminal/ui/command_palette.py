@@ -55,6 +55,7 @@ def _action_entries(window: "ZashTerminalWindow") -> List[PaletteEntry]:
             "add-session-root": _("Add Session"),
             "add-folder-root": _("Add Folder"),
             "save-layout": _("Save Current Layout"),
+            "change-passphrase": _("Configuration Passphrase…"),
             "import-securecrt-sessions": _("Import Sessions") + ": SecureCRT",
             "import-putty-sessions": _("Import Sessions") + ": PuTTY",
             "import-multiputty-sessions": _("Import Sessions") + ": Multi PuTTY",

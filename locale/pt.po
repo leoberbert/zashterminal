@@ -10227,3 +10227,95 @@ msgstr "Verificando chave de host…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Não foi possível salvar a chave de host: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Digite a frase secreta de configuração"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "A frase secreta não está correta."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "As senhas salvas nas sessões são protegidas por uma frase secreta."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Frase secreta"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Continuar sem senhas salvas"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Desbloquear"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Reconectando {count} sessão(ões)…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Nenhuma sessão desconectada para reconectar."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Frase secreta de configuração…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Reconectar todas as sessões"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Senhas salvas"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Frase secreta de configuração"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Proteger as senhas salvas nas sessões com uma frase secreta pedida ao iniciar"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "A frase secreta protege as senhas salvas nas suas sessões. Ela é pedida quando o aplicativo inicia e nunca é armazenada. Se você a esquecer, as senhas salvas serão perdidas. Deixe a nova frase secreta vazia para removê-la."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Frase secreta atual"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Nova frase secreta"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Confirmar nova frase secreta"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "A frase secreta atual não está correta."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "As novas frases secretas não coincidem."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Digite uma nova frase secreta."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Frase secreta atualizada ({count} senha(s) recriptografada(s))."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Frase secreta removida ({count} senha(s) recriptografada(s))."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "Não foi possível descriptografar {count}."

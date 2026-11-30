@@ -9687,3 +9687,95 @@ msgstr "Se verifică cheia de gazdă…"
 #: src/zashterminal
 msgid "Could not save the host key: {error}"
 msgstr "Nu s-a putut salva cheia de gazdă: {error}"
+
+#: src/zashterminal
+msgid "Enter Configuration Passphrase"
+msgstr "Introduceți fraza secretă de configurare"
+
+#: src/zashterminal
+msgid "The passphrase is not correct."
+msgstr "Fraza secretă nu este corectă."
+
+#: src/zashterminal
+msgid "Saved session passwords are protected by a passphrase."
+msgstr "Parolele salvate ale sesiunilor sunt protejate de o frază secretă."
+
+#: src/zashterminal
+msgid "Passphrase"
+msgstr "Frază secretă"
+
+#: src/zashterminal
+msgid "Continue Without Saved Passwords"
+msgstr "Continuă fără parolele salvate"
+
+#: src/zashterminal
+msgid "Unlock"
+msgstr "Deblochează"
+
+#: src/zashterminal
+msgid "Reconnecting {count} session(s)…"
+msgstr "Se reconectează {count} sesiune/sesiuni…"
+
+#: src/zashterminal
+msgid "No disconnected sessions to reconnect."
+msgstr "Nu există sesiuni deconectate de reconectat."
+
+#: src/zashterminal
+msgid "Configuration Passphrase…"
+msgstr "Frază secretă de configurare…"
+
+#: src/zashterminal
+msgid "Reconnect All Sessions"
+msgstr "Reconectează toate sesiunile"
+
+#: src/zashterminal
+msgid "Saved Passwords"
+msgstr "Parole salvate"
+
+#: src/zashterminal
+msgid "Configuration Passphrase"
+msgstr "Frază secretă de configurare"
+
+#: src/zashterminal
+msgid "Protect saved session passwords with a passphrase asked at startup"
+msgstr "Protejează parolele salvate ale sesiunilor cu o frază secretă solicitată la pornire"
+
+#: src/zashterminal
+msgid "The passphrase protects the passwords saved in your sessions. It is asked when the application starts and is never stored. If you forget it, the saved passwords are lost. Leave the new passphrase empty to remove it."
+msgstr "Fraza secretă protejează parolele salvate în sesiunile dvs. Este solicitată la pornirea aplicației și nu este stocată niciodată. Dacă o uitați, parolele salvate se pierd. Lăsați fraza secretă nouă goală pentru a o elimina."
+
+#: src/zashterminal
+msgid "Current passphrase"
+msgstr "Fraza secretă curentă"
+
+#: src/zashterminal
+msgid "New passphrase"
+msgstr "Fraza secretă nouă"
+
+#: src/zashterminal
+msgid "Confirm new passphrase"
+msgstr "Confirmați fraza secretă nouă"
+
+#: src/zashterminal
+msgid "The current passphrase is not correct."
+msgstr "Fraza secretă curentă nu este corectă."
+
+#: src/zashterminal
+msgid "The new passphrases do not match."
+msgstr "Frazele secrete noi nu se potrivesc."
+
+#: src/zashterminal
+msgid "Enter a new passphrase."
+msgstr "Introduceți o frază secretă nouă."
+
+#: src/zashterminal
+msgid "Passphrase updated ({count} password(s) re-encrypted)."
+msgstr "Fraza secretă a fost actualizată ({count} parolă/parole recriptate)."
+
+#: src/zashterminal
+msgid "Passphrase removed ({count} password(s) re-encrypted)."
+msgstr "Fraza secretă a fost eliminată ({count} parolă/parole recriptate)."
+
+#: src/zashterminal
+msgid "{count} could not be decrypted."
+msgstr "{count} nu au putut fi decriptate."
