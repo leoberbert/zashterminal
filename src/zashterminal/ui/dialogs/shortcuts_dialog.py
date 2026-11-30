@@ -9,6 +9,7 @@ from gi.repository import Adw, Gdk, Gtk
 from ...helpers import accelerator_to_label, normalize_accelerator
 from ...utils.tooltip_helper import get_tooltip_helper
 from ...utils.translation_utils import _
+from . import sizes
 
 # Centralized data structure for shortcuts.
 # This makes adding, removing, or reorganizing shortcuts much easier.
@@ -81,8 +82,8 @@ class ShortcutsDialog(Adw.PreferencesWindow):
             transient_for=parent_window,
             title=_("Keyboard Shortcuts"),
             search_enabled=True,
-            default_width=700,
-            default_height=600,
+            default_width=sizes.fit(parent_window)[0],
+            default_height=sizes.fit(parent_window)[1],
         )
         self.add_css_class("zashterminal-dialog")
         self.app = parent_window.get_application()

@@ -12,6 +12,7 @@ from ...sessions.models import SessionFolder
 from ...utils.platform import normalize_path
 from ...utils.translation_utils import _
 from .base_dialog import BaseDialog
+from . import sizes
 
 
 class FolderEditDialog(BaseDialog):
@@ -25,7 +26,12 @@ class FolderEditDialog(BaseDialog):
     ):
         self.is_new_item = is_new
         title = _("Add Folder") if self.is_new_item else _("Edit Folder")
-        super().__init__(parent_window, title, default_width=600, default_height=500)
+        super().__init__(
+            parent_window,
+            title,
+            default_width=sizes.fit(parent_window)[0],
+            default_height=sizes.fit(parent_window)[1],
+        )
         self.folder_store = folder_store
         self.original_folder = folder_item if not self.is_new_item else None
         self.editing_folder = (

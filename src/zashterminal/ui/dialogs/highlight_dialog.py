@@ -36,6 +36,7 @@ from ..colors import (
     get_text_effect_options,
 )
 from ..widgets.regex_text_view import RegexTextView
+from . import sizes
 
 # Get color options from centralized module
 LOGICAL_COLOR_OPTIONS = get_foreground_color_options()
@@ -355,8 +356,8 @@ class RuleEditDialog(Adw.Window):
     # Settings keys for window size persistence
     _SIZE_KEY_WIDTH = "rule_edit_dialog_width"
     _SIZE_KEY_HEIGHT = "rule_edit_dialog_height"
-    _DEFAULT_WIDTH = 850
-    _DEFAULT_HEIGHT = 600
+    _DEFAULT_WIDTH = sizes.STANDARD_WIDTH
+    _DEFAULT_HEIGHT = sizes.STANDARD_HEIGHT
 
     def __init__(
         self,
@@ -376,6 +377,7 @@ class RuleEditDialog(Adw.Window):
         settings = get_settings_manager()
         saved_width = settings.get(self._SIZE_KEY_WIDTH, self._DEFAULT_WIDTH)
         saved_height = settings.get(self._SIZE_KEY_HEIGHT, self._DEFAULT_HEIGHT)
+        saved_width, saved_height = sizes.cap_saved(saved_width, saved_height)
 
         super().__init__()
         close_on_escape(self)
@@ -821,8 +823,8 @@ class ContextRulesDialog(Adw.Window):
     # Settings keys for window size persistence
     _SIZE_KEY_WIDTH = "context_rules_dialog_width"
     _SIZE_KEY_HEIGHT = "context_rules_dialog_height"
-    _DEFAULT_WIDTH = 850
-    _DEFAULT_HEIGHT = 600
+    _DEFAULT_WIDTH = sizes.STANDARD_WIDTH
+    _DEFAULT_HEIGHT = sizes.STANDARD_HEIGHT
 
     def __init__(self, parent: Gtk.Widget, context_name: str):
         """
@@ -836,6 +838,7 @@ class ContextRulesDialog(Adw.Window):
         settings = get_settings_manager()
         saved_width = settings.get(self._SIZE_KEY_WIDTH, self._DEFAULT_WIDTH)
         saved_height = settings.get(self._SIZE_KEY_HEIGHT, self._DEFAULT_HEIGHT)
+        saved_width, saved_height = sizes.cap_saved(saved_width, saved_height)
 
         super().__init__()
         close_on_escape(self)
@@ -1396,8 +1399,8 @@ class HighlightDialog(Adw.PreferencesWindow):
     # Settings keys for window size persistence
     _SIZE_KEY_WIDTH = "highlight_dialog_width"
     _SIZE_KEY_HEIGHT = "highlight_dialog_height"
-    _DEFAULT_WIDTH = 900
-    _DEFAULT_HEIGHT = 700
+    _DEFAULT_WIDTH = sizes.STANDARD_WIDTH
+    _DEFAULT_HEIGHT = sizes.STANDARD_HEIGHT
 
     def __init__(self, parent_window: Gtk.Window):
         """
@@ -1410,6 +1413,7 @@ class HighlightDialog(Adw.PreferencesWindow):
         settings = get_settings_manager()
         saved_width = settings.get(self._SIZE_KEY_WIDTH, self._DEFAULT_WIDTH)
         saved_height = settings.get(self._SIZE_KEY_HEIGHT, self._DEFAULT_HEIGHT)
+        saved_width, saved_height = sizes.cap_saved(saved_width, saved_height)
 
         super().__init__(
             title=_("Highlight Colors"),
