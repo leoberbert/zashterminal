@@ -71,7 +71,8 @@ def _action_entries(window: "ZashTerminalWindow") -> List[PaletteEntry]:
     app = window.get_application()
     entries = []
     for name, title in labels.items():
-        if not window.lookup_action(name):
+        action = window.lookup_action(name)
+        if not action or not action.get_enabled():
             continue
         accels = app.get_accels_for_action(f"win.{name}") if app else []
         entries.append(

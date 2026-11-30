@@ -1139,6 +1139,7 @@ class ZashTerminalWindow(WindowSearchBroadcastMixin, Adw.ApplicationWindow):
             GLib.timeout_add(delay_ms, focus)
 
     def _on_terminal_focus_changed(self, terminal, _from_sidebar: bool) -> None:
+        self.action_handler.refresh_stop_script_action(terminal)
         page = self.tab_manager.get_page_for_terminal(terminal)
         if not page or not hasattr(page, "content_paned"):
             return
@@ -1186,6 +1187,10 @@ class ZashTerminalWindow(WindowSearchBroadcastMixin, Adw.ApplicationWindow):
         self._sync_toggle_button_state()
         self._refresh_status_bar()
         self._update_tab_layout()
+        # the focused terminal is updated after the page switch: look again then
+        GLib.idle_add(
+            lambda: self.action_handler.refresh_stop_script_action() or GLib.SOURCE_REMOVE
+        )
 
     def _on_toggle_file_manager(self, button: Gtk.ToggleButton):
         """Toggle file manager for the current tab."""

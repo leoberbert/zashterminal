@@ -256,7 +256,7 @@ Without the extension, standard Wayland background effects, older KDE Wayland bl
 
 ## Scripts
 
-**Main menu → Tools → Run Script…** opens a file chooser that lists only supported scripts (`.zs`, `.sh`, `.py`, `.pl`); **Stop Script** aborts a running `.zs` script.
+**Main menu → Tools → Run Script…** opens a file chooser that lists only supported scripts (`.zs`, `.sh`, `.py`, `.pl`); **Stop Script** aborts a running `.zs` script and is enabled only while the current tab is running one.
 
 - `.sh`, `.py` and `.pl` files run as `bash file`, `python3 file` and `perl file`, so they can read your input and show output like any program:
   - in a **local** tab, on your machine;

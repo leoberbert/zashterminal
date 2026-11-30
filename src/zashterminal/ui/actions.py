@@ -93,6 +93,8 @@ class WindowActions:
         for name, callback in actions_map.items():
             action = Gio.SimpleAction.new(name, None)
             action.connect("activate", callback)
+            if name == "stop-script":
+                action.set_enabled(False)  # only while a script is running
             self.window.add_action(action)
 
         restore_action = Gio.SimpleAction.new(
@@ -636,6 +638,7 @@ class WindowActions:
 
         def done(error) -> None:
             terminal._script_runner = None
+            self.refresh_stop_script_action()
             if error == "stopped":
                 self._toast(_("Script stopped."))
             elif error:
@@ -653,15 +656,32 @@ class WindowActions:
             clock=time.monotonic,
         )
         terminal._script_runner = runner
+        self.refresh_stop_script_action()
         terminal.connect("destroy", lambda _t: runner.running and runner.stop())
         self._toast(_("Running script {name}…").format(name=name))
         runner.start()
 
+    def _running_script_terminal(self):
+        """Terminal of the visible tab that is running a script (focused one first)."""
+        tab_manager = self.window.tab_manager
+        content = tab_manager.view_stack.get_visible_child()
+        visible = []
+        if content is not None:
+            tab_manager._find_terminals_recursive(content, visible)
+        selected = tab_manager.get_selected_terminal()
+        ordered = ([selected] if selected in visible else []) + visible
+        return next((t for t in ordered if getattr(t, "_script_runner", None)), None)
+
+    def refresh_stop_script_action(self, _terminal=None) -> None:
+        """Enable Stop Script only while the visible tab is running a script."""
+        action = self.window.lookup_action("stop-script")
+        if action is not None:
+            action.set_enabled(self._running_script_terminal() is not None)
+
     def stop_script(self, *_args):
-        terminal = self.window.tab_manager.get_selected_terminal()
-        runner = getattr(terminal, "_script_runner", None) if terminal else None
-        if runner:
-            runner.stop()
+        terminal = self._running_script_terminal()
+        if terminal is not None:
+            terminal._script_runner.stop()
         else:
             self._toast(_("No script is running in this terminal."))
 

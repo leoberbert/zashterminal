@@ -30,18 +30,20 @@ def interpreter_for(path: str) -> Optional[str]:
 
 
 def quiet_command(command: str, cursor_col: int, columns: int) -> str:
-    """Prefix ``command`` so the echoed command line erases itself.
+    """Prefix ``command`` so the echoed command text erases itself.
 
     Typing a command into a shell echoes it. The prefix is the first thing the
-    shell runs: it moves back to the start of the echoed line(s) and clears
-    from there down, so only the script's output stays on screen. ``cursor_col``
-    is the cursor column before typing (the prompt width); ``columns`` is the
-    terminal width. The prefix is itself part of the echo, hence the loop.
+    shell runs: it moves back to the start of the echoed row(s), goes to the
+    column just after the prompt, clears from there down and starts a new row.
+    The prompt stays, the command text disappears and the output follows below,
+    as if Enter had been pressed on an empty line. ``cursor_col`` is the cursor
+    column before typing (the prompt width); ``columns`` is the terminal width.
+    The prefix is itself part of the echo, hence the loop.
     """
     columns = max(int(columns), 1)
     rows = 1
     for _ in range(4):
-        prefix = f"printf '\\033[{rows}F\\033[J'; "
+        prefix = f"printf '\\033[{rows}F\\033[{cursor_col + 1}G\\033[J\\n'; "
         needed = (cursor_col + len(prefix) + len(command) - 1) // columns + 1
         if needed == rows:
             break

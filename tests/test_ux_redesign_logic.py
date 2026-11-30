@@ -347,7 +347,7 @@ class MenuModelTests(unittest.TestCase):
 
 
 class PaletteEntryBuildingTests(unittest.TestCase):
-    def _window(self, sessions, known_actions=("save-layout", "shortcuts")):
+    def _window(self, sessions, known_actions=("save-layout", "shortcuts"), disabled=()):
         store = SimpleNamespace(
             get_n_items=lambda: len(sessions), get_item=lambda i: sessions[i]
         )
@@ -357,7 +357,11 @@ class PaletteEntryBuildingTests(unittest.TestCase):
             layouts=[SimpleNamespace(name="dev")],
             tftp_server=None,
             get_application=lambda: app,
-            lookup_action=lambda name: name in known_actions,
+            lookup_action=lambda name: (
+                SimpleNamespace(get_enabled=lambda: name not in disabled)
+                if name in known_actions
+                else None
+            ),
             activate_action=mock.MagicMock(),
             settings_manager=mock.MagicMock(),
             action_handler=mock.MagicMock(),
@@ -373,6 +377,11 @@ class PaletteEntryBuildingTests(unittest.TestCase):
         self.assertTrue(all(e.accel for e in entries))
         entries[0].activate()
         window.activate_action.assert_called_once()
+
+    def test_disabled_actions_are_not_offered(self):
+        window = self._window([], disabled=("shortcuts",))
+        titles = [e.title for e in _action_entries(window)]
+        self.assertEqual(len(titles), 1)
 
     def test_preference_page_entries_open_their_page(self):
         window = self._window([])

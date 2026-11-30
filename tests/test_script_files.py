@@ -35,7 +35,7 @@ class ScriptFilesTests(unittest.TestCase):
 class QuietCommandTests(unittest.TestCase):
     def prefix_rows(self, line):
         import re
-        return int(re.match(r"printf '\\033\[(\d+)F\\033\[J'; ", line).group(1))
+        return int(re.match(r"printf '\\033\[(\d+)F\\033\[\d+G\\033\[J\\n'; ", line).group(1))
 
     def test_single_row_when_it_fits(self):
         line = quiet_command("bash /tmp/x.sh; rm -f /tmp/x.sh", 16, 200)
@@ -50,6 +50,11 @@ class QuietCommandTests(unittest.TestCase):
                 rows = self.prefix_rows(line)
                 total = col + len(line)  # what the shell echoes after the prompt
                 self.assertEqual(rows, (total - 1) // columns + 1, (col, columns))
+
+    def test_prompt_is_kept_and_output_starts_on_a_new_row(self):
+        line = quiet_command("bash x.sh", 15, 200)
+        self.assertIn("\\033[16G", line)   # 1-based column right after the prompt
+        self.assertTrue(line.startswith("printf '\\033[1F\\033[16G\\033[J\\n'; "))
 
     def test_degenerate_width_does_not_crash(self):
         self.assertTrue(quiet_command("bash x.sh", 5, 0).startswith("printf"))
