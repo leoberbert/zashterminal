@@ -9715,3 +9715,90 @@ msgstr "密码短语已移除(已重新加密 {count} 个密码)。"
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} 个无法解密。"
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "没有可运行脚本的活动终端。"
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "此终端中已有脚本正在运行。"
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "运行脚本"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "无法读取脚本：{error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "脚本错误：{error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "脚本中没有命令。"
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "脚本已停止。"
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "脚本失败：{error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "脚本已完成。"
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "正在运行脚本 {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "此终端中没有正在运行的脚本。"
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "运行脚本…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "停止脚本"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "支持的脚本"
+
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "未找到 {program}。"
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
+msgstr "Shell、Python 和 Perl 脚本可在本地和 SSH 标签页中运行,不能在 Telnet、串行或 SFTP 标签页中运行。"
+
+
+#: src/zashterminal
+msgid "The script is too large (limit 1 MB)."
+msgstr "脚本太大(上限 1 MB)。"
+
+#: src/zashterminal
+msgid "Could not send {name}: {error}"
+msgstr "无法发送 {name}:{error}"
+
+#: src/zashterminal
+msgid "Sending {name} to {host}…"
+msgstr "正在将 {name} 发送到 {host}…"
+
+#: src/zashterminal
+msgid "{program} was not found on {host}."
+msgstr "在 {host} 上未找到 {program}。"
+
+#: src/zashterminal
+msgid "no shared SSH connection"
+msgstr "没有共享的 SSH 连接"
+

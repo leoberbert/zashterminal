@@ -56,6 +56,8 @@ def _action_entries(window: "ZashTerminalWindow") -> List[PaletteEntry]:
             "add-folder-root": _("Add Folder"),
             "save-layout": _("Save Current Layout"),
             "change-passphrase": _("Configuration Passphrase…"),
+            "run-script": _("Run Script…"),
+            "stop-script": _("Stop Script"),
             "import-securecrt-sessions": _("Import Sessions") + ": SecureCRT",
             "import-putty-sessions": _("Import Sessions") + ": PuTTY",
             "import-multiputty-sessions": _("Import Sessions") + ": Multi PuTTY",
@@ -69,7 +71,8 @@ def _action_entries(window: "ZashTerminalWindow") -> List[PaletteEntry]:
     app = window.get_application()
     entries = []
     for name, title in labels.items():
-        if not window.lookup_action(name):
+        action = window.lookup_action(name)
+        if not action or not action.get_enabled():
             continue
         accels = app.get_accels_for_action(f"win.{name}") if app else []
         entries.append(

@@ -216,6 +216,7 @@ Browse, search and customize accelerators; conflicts are flagged.
 | **Highlighting** | Output rules for 50+ commands; optional Pygments for `cat` / input |
 | **AI (optional)** | 12 providers + custom OpenAI/Anthropic-compatible endpoint, per-provider keys, quick prompts, click-to-run snippets |
 | **Broadcast** | Type once; run across selected tabs/panes |
+| **Scripts** | `Tools → Run Script…`: `send`, `sendln`, `waitfor`, `sleep` in the current terminal |
 | **Appearance** | 30 built-in schemes (default: GitHub Dark), transparency, blur, shortcuts |
 
 ### Color schemes
@@ -250,6 +251,31 @@ bash native/kwin-blur/build.sh --install-system
 Installation copies only the plugin; it does not restart KWin or change its global settings. Restart the terminal application to discover and load the effect. KWin's native API is private: rebuild and revalidate the effect after KWin/Qt upgrades; the helper rejects mismatched versions.
 
 Without the extension, standard Wayland background effects, older KDE Wayland blur, and the X11 KDE blur hint remain available when advertised by the compositor. Their strength belongs to the desktop, so the independent-strength slider is disabled with installation guidance. On unsupported compositors the blur switch is disabled too. Existing nonzero screenshot-blur amounts migrate to enabled; transparency is preserved.
+
+---
+
+## Scripts
+
+**Main menu → Tools → Run Script…** opens a file chooser that lists only supported scripts (`.zs`, `.sh`, `.py`, `.pl`); **Stop Script** aborts a running `.zs` script and is enabled only while the current tab is running one.
+
+- `.sh`, `.py` and `.pl` files run as `bash file`, `python3 file` and `perl file`, so they can read your input and show output like any program:
+  - in a **local** tab, on your machine;
+  - in an **SSH** tab, **on the server**: the file is copied to `/tmp/zash-<id>-<name>` with `scp` over the tab's existing SSH connection (no new login or password prompt), run there and deleted afterwards. The server needs the interpreter (checked first) and the tab needs a shared connection, which is the default; tabs with X11 or port forwarding, or in network-device mode, do not share one. Limit: 1 MB per script.
+  - Telnet, serial and SFTP tabs refuse them.
+- `.zs` files use the small automation language below (it drives the terminal: wait for output, answer prompts). Progress and errors appear as toasts.
+
+```text
+# comments start with #
+waitfor "login:" 20      # wait for NEW output containing the text (default 30 s)
+sendln "admin"           # text followed by Enter
+waitfor "Password:"
+send "secret\r"          # text only; escapes \r \n \t \e \b \\ and \p (1 s pause)
+sleep 2                  # seconds
+```
+
+- `waitfor` only matches output that appears *after* it starts, never text already on screen. It is a case-sensitive substring match on the terminal buffer (scrollback included), so it also matches text you just typed if the command line contains the pattern; pick a pattern that only the output contains.
+- A timeout, an unknown command or a syntax error stops the script and reports the line number. Syntax is checked before anything is sent.
+- One script per terminal at a time.
 
 ---
 

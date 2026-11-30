@@ -9789,3 +9789,90 @@ msgstr "Phrase secrète supprimée ({count} mot(s) de passe rechiffré(s))."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} n'a pas pu être déchiffré."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Aucun terminal actif pour exécuter un script."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Un script est déjà en cours d'exécution dans ce terminal."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Exécuter le script"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Impossible de lire le script : {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Erreur du script : {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Le script ne contient aucune commande."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Script arrêté."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Échec du script : {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Script terminé."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Exécution du script {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Aucun script en cours d'exécution dans ce terminal."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Exécuter un script…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Arrêter le script"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Scripts pris en charge"
+
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} est introuvable."
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
+msgstr "Les scripts Shell, Python et Perl s’exécutent dans les onglets locaux et SSH, pas dans les onglets Telnet, série ou SFTP."
+
+
+#: src/zashterminal
+msgid "The script is too large (limit 1 MB)."
+msgstr "Le script est trop volumineux (limite : 1 MB)."
+
+#: src/zashterminal
+msgid "Could not send {name}: {error}"
+msgstr "Impossible d’envoyer {name} : {error}"
+
+#: src/zashterminal
+msgid "Sending {name} to {host}…"
+msgstr "Envoi de {name} vers {host}…"
+
+#: src/zashterminal
+msgid "{program} was not found on {host}."
+msgstr "{program} est introuvable sur {host}."
+
+#: src/zashterminal
+msgid "no shared SSH connection"
+msgstr "aucune connexion SSH partagée"
+

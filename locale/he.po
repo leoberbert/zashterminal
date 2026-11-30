@@ -9736,3 +9736,90 @@ msgstr "ביטוי הסיסמה הוסר ({count} סיסמאות הוצפנו מ
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "לא ניתן היה לפענח {count}."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "אין מסוף פעיל להרצת סקריפט."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "סקריפט כבר רץ במסוף זה."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "הרץ סקריפט"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "לא ניתן לקרוא את הסקריפט: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "שגיאת סקריפט: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "בסקריפט אין פקודות."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "הסקריפט הופסק."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "הסקריפט נכשל: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "הסקריפט הסתיים."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "מריץ את הסקריפט {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "אין סקריפט שרץ במסוף זה."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "הרץ סקריפט…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "עצור סקריפט"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "סקריפטים נתמכים"
+
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "{program} לא נמצא."
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
+msgstr "סקריפטים של Shell, Python ו-Perl פועלים בלשוניות מקומיות ובלשוניות SSH, לא בלשוניות Telnet, טוריות או SFTP."
+
+
+#: src/zashterminal
+msgid "The script is too large (limit 1 MB)."
+msgstr "הסקריפט גדול מדי (מגבלה: 1 MB)."
+
+#: src/zashterminal
+msgid "Could not send {name}: {error}"
+msgstr "שליחת {name} נכשלה: {error}"
+
+#: src/zashterminal
+msgid "Sending {name} to {host}…"
+msgstr "שולח את {name} אל {host}…"
+
+#: src/zashterminal
+msgid "{program} was not found on {host}."
+msgstr "{program} לא נמצא ב-{host}."
+
+#: src/zashterminal
+msgid "no shared SSH connection"
+msgstr "אין חיבור SSH משותף"
+

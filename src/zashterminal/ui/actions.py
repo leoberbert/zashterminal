@@ -5,7 +5,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING, List, Optional, Union
 from urllib.parse import unquote, urlparse
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+import gi
+
+gi.require_version("Vte", "3.91")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Vte
 
 from ..sessions.models import LayoutItem, SessionFolder, SessionItem
 from ..utils.logger import get_logger, log_session_event
@@ -74,6 +77,8 @@ class WindowActions:
             "reconnect-all": self.reconnect_all,
             "change-passphrase": self.change_passphrase,
             "show-command-manager": self.show_command_manager,
+            "run-script": self.run_script,
+            "stop-script": self.stop_script,
             "import-securecrt-sessions": self.import_securecrt_sessions,
             "import-putty-sessions": self.import_putty_sessions,
             "import-multiputty-sessions": self.import_multiputty_sessions,
@@ -88,6 +93,8 @@ class WindowActions:
         for name, callback in actions_map.items():
             action = Gio.SimpleAction.new(name, None)
             action.connect("activate", callback)
+            if name == "stop-script":
+                action.set_enabled(False)  # only while a script is running
             self.window.add_action(action)
 
         restore_action = Gio.SimpleAction.new(
@@ -442,6 +449,244 @@ class WindowActions:
         from .dialogs.command_palette_dialog import CommandPalette
 
         CommandPalette(self.window).present(self.window)
+
+    def run_script(self, *_args):
+        """Pick a script file and run it in the current terminal."""
+        self._hide_tooltip()
+        terminal = self.window.tab_manager.get_selected_terminal()
+        if terminal is None:
+            self._toast(_("No active terminal to run a script in."))
+            return
+        if getattr(terminal, "_script_runner", None):
+            self._toast(_("A script is already running in this terminal."))
+            return
+        dialog = Gtk.FileDialog(title=_("Run Script"), modal=True)
+        dialog.set_filters(self._script_filters())
+        dialog.open(self.window, None, self._on_script_chosen, terminal)
+
+    @staticmethod
+    def _script_filters() -> Gio.ListStore:
+        """Only supported script types are offered (the first filter is the default)."""
+        from ..terminal.script_files import INTERPRETERS, SUPPORTED_SUFFIXES, ZASH_SUFFIX
+
+        def make(name: str, suffixes) -> Gtk.FileFilter:
+            file_filter = Gtk.FileFilter(name=name)
+            for suffix in suffixes:
+                file_filter.add_suffix(suffix.lstrip("."))  # case-insensitive
+            return file_filter
+
+        filters = Gio.ListStore.new(Gtk.FileFilter)
+        filters.append(make(_("Supported Scripts"), SUPPORTED_SUFFIXES))
+        filters.append(make("Zash Script (*.zs)", [ZASH_SUFFIX]))
+        labels = {".sh": "Shell Script (*.sh)", ".py": "Python Script (*.py)", ".pl": "Perl Script (*.pl)"}
+        for suffix in INTERPRETERS:
+            filters.append(make(labels[suffix], [suffix]))
+        return filters
+
+    def _on_script_chosen(self, dialog, result, terminal) -> None:
+        try:
+            path = dialog.open_finish(result).get_path()
+        except GLib.Error:
+            return  # cancelled
+        from ..terminal.script_files import interpreter_for
+
+        if interpreter_for(path):
+            self._run_interpreted(terminal, path)
+            return
+        try:
+            with open(path, encoding="utf-8") as fh:
+                source = fh.read()
+        except (OSError, UnicodeDecodeError) as exc:
+            self._toast(_("Cannot read script: {error}").format(error=exc))
+            return
+        self.start_script(terminal, source, os.path.basename(path))
+
+    def _run_interpreted(self, terminal, path: str) -> None:
+        """Run a .sh/.py/.pl file: locally in a local tab, on the server in an SSH tab."""
+        import shutil
+
+        from ..terminal.script_files import command_line_for, interpreter_for
+
+        name = os.path.basename(path)
+        program = interpreter_for(path)
+        info = self.window.tab_manager.terminal_manager.registry.get_terminal_info(
+            getattr(terminal, "terminal_id", None)
+        )
+        identifier = info.get("identifier") if info else None
+        kind = info.get("type") if info else None
+        is_device = isinstance(identifier, SessionItem) and identifier.is_device()
+        if not os.path.isfile(path):
+            self._toast(_("Cannot read script: {error}").format(error=path))
+            return
+        if kind == "ssh" and isinstance(identifier, SessionItem) and identifier.is_ssh():
+            self._run_on_server(terminal, identifier, path, program)
+            return
+        if kind != "local" or is_device:
+            self._toast(
+                _(
+                    "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
+                ),
+                timeout=6,
+            )
+            return
+        if not shutil.which(program):
+            self._toast(_("{program} was not found.").format(program=program))
+            return
+        self._type_quietly(terminal, command_line_for(path))
+
+    @staticmethod
+    def _type_quietly(terminal, command: str) -> None:
+        """Run ``command`` in the tab's shell; its echoed line erases itself."""
+        from ..terminal.script_files import quiet_command
+
+        col, _row = terminal.get_cursor_position()
+        line = quiet_command(command, col, terminal.get_column_count())
+        terminal.feed_child((line + "\r").encode("utf-8"))
+        terminal.grab_focus()
+
+    def _run_on_server(self, terminal, session, path: str, program: str) -> None:
+        """scp the file to the server over the tab's connection, run it there, delete it."""
+        import subprocess
+        import threading
+        import uuid
+
+        from ..terminal.remote_script import (
+            MAX_SCRIPT_BYTES,
+            build_scp_command,
+            build_which_command,
+            remote_path_for,
+            remote_run_line,
+        )
+        from ..terminal.spawner import get_spawner
+
+        name = os.path.basename(path)
+        if os.path.getsize(path) > MAX_SCRIPT_BYTES:
+            self._toast(_("The script is too large (limit 1 MB)."))
+            return
+        control_path = get_spawner()._get_ssh_control_path(session)
+        remote_path = remote_path_for(name, uuid.uuid4().hex[:8])
+        try:
+            which_cmd = build_which_command(session, control_path, program)
+            scp_cmd = build_scp_command(session, control_path, path, remote_path)
+        except ValueError as exc:
+            self._toast(_("Could not send {name}: {error}").format(name=name, error=exc))
+            return
+        sending = Adw.Toast(
+            title=_("Sending {name} to {host}…").format(name=name, host=session.host),
+            timeout=0,
+        )
+        self.window.toast_overlay.add_toast(sending)
+
+        def work() -> None:
+            error = None
+            try:
+                found = subprocess.run(which_cmd, capture_output=True, text=True, timeout=20)
+                if found.returncode == 1:
+                    error = ("missing", "")
+                elif found.returncode != 0:
+                    error = ("fail", (found.stderr or "").strip())
+                else:
+                    sent = subprocess.run(scp_cmd, capture_output=True, text=True, timeout=60)
+                    if sent.returncode != 0:
+                        error = ("fail", (sent.stderr or "").strip())
+            except (OSError, subprocess.SubprocessError) as exc:
+                error = ("fail", str(exc))
+            GLib.idle_add(finish, error)
+
+        def finish(error) -> bool:
+            sending.dismiss()
+            if error and error[0] == "missing":
+                self._toast(
+                    _("{program} was not found on {host}.").format(program=program, host=session.host),
+                    timeout=5,
+                )
+            elif error:
+                detail = error[1].splitlines()[-1] if error[1] else _("no shared SSH connection")
+                self._toast(
+                    _("Could not send {name}: {error}").format(name=name, error=detail),
+                    timeout=6,
+                )
+            else:
+                self._type_quietly(terminal, remote_run_line(program, remote_path))
+            return GLib.SOURCE_REMOVE
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def start_script(self, terminal, source: str, name: str = "") -> None:
+        import time
+
+        from ..terminal.script_engine import ScriptRunner, parse_script
+
+        commands, errors = parse_script(source)
+        if errors:
+            self._toast(_("Script error: {error}").format(error=errors[0]), timeout=6)
+            return
+        if not commands:
+            self._toast(_("The script has no commands."))
+            return
+
+        def read_text() -> str:
+            adjustment = terminal.get_vadjustment()
+            first, last = int(adjustment.get_lower()), int(adjustment.get_upper()) - 1
+            text = terminal.get_text_range_format(
+                Vte.Format.TEXT, first, 0, last, terminal.get_column_count() - 1
+            )
+            return (text[0] if isinstance(text, tuple) else text) or ""
+
+        def schedule(seconds, fn):
+            return GLib.timeout_add(int(seconds * 1000), lambda: fn() or False)
+
+        def done(error) -> None:
+            terminal._script_runner = None
+            self.refresh_stop_script_action()
+            if error == "stopped":
+                self._toast(_("Script stopped."))
+            elif error:
+                self._toast(_("Script failed: {error}").format(error=error), timeout=6)
+            else:
+                self._toast(_("Script finished."))
+
+        runner = ScriptRunner(
+            commands,
+            send=terminal.feed_child,
+            read_text=read_text,
+            schedule=schedule,
+            cancel=GLib.source_remove,
+            on_done=done,
+            clock=time.monotonic,
+        )
+        terminal._script_runner = runner
+        self.refresh_stop_script_action()
+        terminal.connect("destroy", lambda _t: runner.running and runner.stop())
+        self._toast(_("Running script {name}…").format(name=name))
+        runner.start()
+
+    def _running_script_terminal(self):
+        """Terminal of the visible tab that is running a script (focused one first)."""
+        tab_manager = self.window.tab_manager
+        content = tab_manager.view_stack.get_visible_child()
+        visible = []
+        if content is not None:
+            tab_manager._find_terminals_recursive(content, visible)
+        selected = tab_manager.get_selected_terminal()
+        ordered = ([selected] if selected in visible else []) + visible
+        return next((t for t in ordered if getattr(t, "_script_runner", None)), None)
+
+    def refresh_stop_script_action(self, _terminal=None) -> None:
+        """Enable Stop Script only while the visible tab is running a script."""
+        action = self.window.lookup_action("stop-script")
+        if action is not None:
+            action.set_enabled(self._running_script_terminal() is not None)
+
+    def stop_script(self, *_args):
+        terminal = self._running_script_terminal()
+        if terminal is not None:
+            terminal._script_runner.stop()
+        else:
+            self._toast(_("No script is running in this terminal."))
+
+    def _toast(self, message: str, timeout: int = 3) -> None:
+        self.window.toast_overlay.add_toast(Adw.Toast(title=message, timeout=timeout))
 
     def show_command_manager(self, *_args):
         self._hide_tooltip()

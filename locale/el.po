@@ -9789,3 +9789,90 @@ msgstr "Η φράση πρόσβασης καταργήθηκε (επανακρ�
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "Δεν ήταν δυνατή η αποκρυπτογράφηση: {count}."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Δεν υπάρχει ενεργό τερματικό για την εκτέλεση σεναρίου."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Ένα σενάριο εκτελείται ήδη σε αυτό το τερματικό."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Εκτέλεση σεναρίου"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Αδυναμία ανάγνωσης σεναρίου: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Σφάλμα σεναρίου: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Το σενάριο δεν έχει εντολές."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Το σενάριο διακόπηκε."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Το σενάριο απέτυχε: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Το σενάριο ολοκληρώθηκε."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Εκτέλεση σεναρίου {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Κανένα σενάριο δεν εκτελείται σε αυτό το τερματικό."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Εκτέλεση σεναρίου…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Διακοπή σεναρίου"
+
+#: src/zashterminal
+msgid "Supported Scripts"
+msgstr "Υποστηριζόμενα σενάρια"
+
+
+#: src/zashterminal
+msgid "{program} was not found."
+msgstr "Το {program} δεν βρέθηκε."
+
+#: src/zashterminal
+msgid "Shell, Python and Perl scripts run in local and SSH tabs, not in Telnet, serial or SFTP tabs."
+msgstr "Τα σενάρια Shell, Python και Perl εκτελούνται σε τοπικές καρτέλες και καρτέλες SSH, όχι σε καρτέλες Telnet, σειριακές ή SFTP."
+
+
+#: src/zashterminal
+msgid "The script is too large (limit 1 MB)."
+msgstr "Το σενάριο είναι πολύ μεγάλο (όριο 1 MB)."
+
+#: src/zashterminal
+msgid "Could not send {name}: {error}"
+msgstr "Δεν ήταν δυνατή η αποστολή του {name}: {error}"
+
+#: src/zashterminal
+msgid "Sending {name} to {host}…"
+msgstr "Αποστολή του {name} στο {host}…"
+
+#: src/zashterminal
+msgid "{program} was not found on {host}."
+msgstr "Το {program} δεν βρέθηκε στο {host}."
+
+#: src/zashterminal
+msgid "no shared SSH connection"
+msgstr "δεν υπάρχει κοινή σύνδεση SSH"
+
