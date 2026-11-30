@@ -9516,32 +9516,32 @@ msgstr "Pokaż pasek boczny"
 
 #: src/zashterminal/terminal/manager.py
 msgid "Paste Multiple Lines?"
-msgstr ""
+msgstr "Wkleić wiele wierszy?"
 
 #: src/zashterminal/terminal/manager.py
 msgid "{count} lines will be sent to the terminal:"
-msgstr ""
+msgstr "Do terminala zostanie wysłanych wierszy: {count}"
 
 #: src/zashterminal/terminal/manager.py
 msgid "… {count} more lines"
-msgstr ""
+msgstr "… jeszcze wierszy: {count}"
 
 #: src/zashterminal/terminal/manager.py
 msgid "Do not ask again"
-msgstr ""
+msgstr "Nie pytaj ponownie"
 
 #: src/zashterminal/ui/dialogs/preferences_dialog.py
 msgid "Confirm Multi-line Paste"
-msgstr ""
+msgstr "Potwierdzaj wklejanie wielu wierszy"
 
 #: src/zashterminal/ui/dialogs/preferences_dialog.py
 msgid "Show the text and ask before pasting more than one line"
-msgstr ""
+msgstr "Pokazuje tekst i pyta przed wklejeniem więcej niż jednego wiersza"
 
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "Interpret Escape Sequences"
-msgstr ""
+msgstr "Interpretuj sekwencje ucieczki"
 
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
-msgstr ""
+msgstr "\\r \\n \\t \\e \\b \\\\ są wysyłane jako znaki sterujące, a \\p czeka jedną sekundę"

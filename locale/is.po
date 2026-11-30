@@ -9502,32 +9502,32 @@ msgstr "Sýna hliðarstiku"
 
 #: src/zashterminal/terminal/manager.py
 msgid "Paste Multiple Lines?"
-msgstr ""
+msgstr "Líma margar línur?"
 
 #: src/zashterminal/terminal/manager.py
 msgid "{count} lines will be sent to the terminal:"
-msgstr ""
+msgstr "{count} línur verða sendar í skelina:"
 
 #: src/zashterminal/terminal/manager.py
 msgid "… {count} more lines"
-msgstr ""
+msgstr "… {count} línur í viðbót"
 
 #: src/zashterminal/terminal/manager.py
 msgid "Do not ask again"
-msgstr ""
+msgstr "Ekki spyrja aftur"
 
 #: src/zashterminal/ui/dialogs/preferences_dialog.py
 msgid "Confirm Multi-line Paste"
-msgstr ""
+msgstr "Staðfesta límingu margra lína"
 
 #: src/zashterminal/ui/dialogs/preferences_dialog.py
 msgid "Show the text and ask before pasting more than one line"
-msgstr ""
+msgstr "Sýnir textann og spyr áður en fleiri en ein lína er límd"
 
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "Interpret Escape Sequences"
-msgstr ""
+msgstr "Túlka escape-runur"
 
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
-msgstr ""
+msgstr "\\r \\n \\t \\e \\b \\\\ eru sendar sem stýritákn og \\p bíður í eina sekúndu"

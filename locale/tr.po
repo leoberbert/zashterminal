@@ -9503,32 +9503,32 @@ msgstr "Kenar çubuğunu göster"
 
 #: src/zashterminal/terminal/manager.py
 msgid "Paste Multiple Lines?"
-msgstr ""
+msgstr "Birden çok satır yapıştırılsın mı?"
 
 #: src/zashterminal/terminal/manager.py
 msgid "{count} lines will be sent to the terminal:"
-msgstr ""
+msgstr "Terminale {count} satır gönderilecek:"
 
 #: src/zashterminal/terminal/manager.py
 msgid "… {count} more lines"
-msgstr ""
+msgstr "… {count} satır daha"
 
 #: src/zashterminal/terminal/manager.py
 msgid "Do not ask again"
-msgstr ""
+msgstr "Bir daha sorma"
 
 #: src/zashterminal/ui/dialogs/preferences_dialog.py
 msgid "Confirm Multi-line Paste"
-msgstr ""
+msgstr "Çok satırlı yapıştırmayı onayla"
 
 #: src/zashterminal/ui/dialogs/preferences_dialog.py
 msgid "Show the text and ask before pasting more than one line"
-msgstr ""
+msgstr "Birden fazla satır yapıştırılmadan önce metni gösterir ve sorar"
 
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "Interpret Escape Sequences"
-msgstr ""
+msgstr "Kaçış dizilerini yorumla"
 
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
-msgstr ""
+msgstr "\\r \\n \\t \\e \\b \\\\ denetim karakteri olarak gönderilir ve \\p bir saniye bekler"

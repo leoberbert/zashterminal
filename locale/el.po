@@ -9532,32 +9532,32 @@ msgstr "Εμφάνιση πλαϊνής γραμμής"
 
 #: src/zashterminal/terminal/manager.py
 msgid "Paste Multiple Lines?"
-msgstr ""
+msgstr "Επικόλληση πολλών γραμμών;"
 
 #: src/zashterminal/terminal/manager.py
 msgid "{count} lines will be sent to the terminal:"
-msgstr ""
+msgstr "Θα σταλούν {count} γραμμές στο τερματικό:"
 
 #: src/zashterminal/terminal/manager.py
 msgid "… {count} more lines"
-msgstr ""
+msgstr "… άλλες {count} γραμμές"
 
 #: src/zashterminal/terminal/manager.py
 msgid "Do not ask again"
-msgstr ""
+msgstr "Να μην ερωτηθώ ξανά"
 
 #: src/zashterminal/ui/dialogs/preferences_dialog.py
 msgid "Confirm Multi-line Paste"
-msgstr ""
+msgstr "Επιβεβαίωση επικόλλησης πολλών γραμμών"
 
 #: src/zashterminal/ui/dialogs/preferences_dialog.py
 msgid "Show the text and ask before pasting more than one line"
-msgstr ""
+msgstr "Εμφανίζει το κείμενο και ζητά επιβεβαίωση πριν επικολληθεί πάνω από μία γραμμή"
 
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "Interpret Escape Sequences"
-msgstr ""
+msgstr "Ερμηνεία ακολουθιών διαφυγής"
 
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
-msgstr ""
+msgstr "\\r \\n \\t \\e \\b \\\\ στέλνονται ως χαρακτήρες ελέγχου και το \\p περιμένει ένα δευτερόλεπτο"

@@ -9500,32 +9500,32 @@ msgstr "Zobrazit boční panel"
 
 #: src/zashterminal/terminal/manager.py
 msgid "Paste Multiple Lines?"
-msgstr ""
+msgstr "Vložit více řádků?"
 
 #: src/zashterminal/terminal/manager.py
 msgid "{count} lines will be sent to the terminal:"
-msgstr ""
+msgstr "Do terminálu bude odesláno {count} řádků:"
 
 #: src/zashterminal/terminal/manager.py
 msgid "… {count} more lines"
-msgstr ""
+msgstr "… další řádky: {count}"
 
 #: src/zashterminal/terminal/manager.py
 msgid "Do not ask again"
-msgstr ""
+msgstr "Příště se neptat"
 
 #: src/zashterminal/ui/dialogs/preferences_dialog.py
 msgid "Confirm Multi-line Paste"
-msgstr ""
+msgstr "Potvrzovat vložení více řádků"
 
 #: src/zashterminal/ui/dialogs/preferences_dialog.py
 msgid "Show the text and ask before pasting more than one line"
-msgstr ""
+msgstr "Zobrazí text a zeptá se před vložením více než jednoho řádku"
 
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "Interpret Escape Sequences"
-msgstr ""
+msgstr "Interpretovat escape sekvence"
 
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
-msgstr ""
+msgstr "\\r \\n \\t \\e \\b \\\\ se odesílají jako řídicí znaky a \\p čeká jednu sekundu"
