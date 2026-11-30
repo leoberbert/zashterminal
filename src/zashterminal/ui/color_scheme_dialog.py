@@ -13,7 +13,6 @@ from ..settings.manager import SettingsManager
 from ..utils.logger import get_logger
 from ..utils.translation_utils import _
 from .dialogs.base_dialog import close_on_escape
-from .dialogs import sizes
 
 
 # NEW: Custom widget for editing a color with a hex entry field.
@@ -100,9 +99,8 @@ class _SchemeEditorDialog(Adw.Window):
         scheme_data: Dict,
         is_new: bool,
     ):
-        _w, _h = sizes.fit(parent)
         super().__init__(
-            transient_for=parent, modal=True, default_width=_w, default_height=_h
+            transient_for=parent, modal=True, default_width=700, default_height=600
         )
         close_on_escape(self)
         # Add CSS class for theming
@@ -412,8 +410,8 @@ class ColorSchemeDialog(Adw.PreferencesWindow):
             transient_for=parent_window,
             modal=False,
             title=_("Color Schemes"),
-            default_width=sizes.fit(parent_window)[0],
-            default_height=sizes.fit(parent_window)[1],
+            default_width=680,
+            default_height=720,
             search_enabled=True,
         )
         # Add CSS class for theming

@@ -29,7 +29,6 @@ from ...utils.translation_utils import _
 from .base_dialog import close_on_escape
 from ..widgets.bash_text_view import BashTextView
 from ..widgets.form_widget_builder import create_field_from_form_field
-from . import sizes
 
 
 class CommandFormDialog(Adw.Window):
@@ -788,11 +787,14 @@ class CommandEditorDialog(Adw.Window):
     def __init__(self, parent, command: Optional[CommandButton] = None,
                  settings_manager: Optional[SettingsManager] = None):
         # Match the Command Manager dialog size
+        parent_width = parent.get_width() if parent else 800
+        parent_height = parent.get_height() if parent else 600
+
         super().__init__(
             transient_for=parent,
             modal=True,
-            default_width=sizes.fit(parent)[0],
-            default_height=sizes.fit(parent)[1],
+            default_width=int(parent_width * 0.7),
+            default_height=int(parent_height * 0.75),
         )
         self.add_css_class("zashterminal-dialog")
         self.add_css_class("command-editor-dialog")
@@ -2462,8 +2464,10 @@ class CommandManagerDialog(Adw.Dialog):
 
         # In-window dialog: no separate toplevel, so the compositor shows no
         # window close animation when a command is picked.
-        self.set_content_width(sizes.fit(parent_window)[0])
-        self.set_content_height(sizes.fit(parent_window)[1])
+        parent_width = parent_window.get_width()
+        parent_height = parent_window.get_height()
+        self.set_content_width(int(parent_width * 0.7))
+        self.set_content_height(int(parent_height * 0.75))
         self.set_title(_("Command Manager"))
 
         self._build_ui()

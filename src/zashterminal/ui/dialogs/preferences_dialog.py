@@ -17,7 +17,6 @@ from ...utils.icons import icon_image, set_image_from_icon
 from ...utils.logger import get_logger
 from ...utils.translation_utils import _
 from .preferences_preview import SchemeSwatchesCard, TerminalPreviewCard
-from . import sizes
 
 _STYLES_DIR = Path(__file__).parent.parent.parent / "data" / "styles"
 _css_loaded = False
@@ -165,8 +164,8 @@ class PreferencesDialog(Adw.Window):
             title=_("Preferences") + " — " + APP_TITLE,
             transient_for=parent_window,
             modal=False,
-            default_width=sizes.fit(parent_window, sizes.PREFERENCES_WIDTH, sizes.PREFERENCES_HEIGHT)[0],
-            default_height=sizes.fit(parent_window, sizes.PREFERENCES_WIDTH, sizes.PREFERENCES_HEIGHT)[1],
+            default_width=1180,
+            default_height=760,
         )
         _ensure_css()
         self.add_css_class("zashterminal-dialog")
@@ -345,14 +344,9 @@ class PreferencesDialog(Adw.Window):
         body.append(self.stack)
 
         self.preview_scroller = Gtk.ScrolledWindow()
-        # The preview must not force the window wider: it only shows when the
-        # window is wide enough (see _update_preview_visibility).
-        self.preview_scroller.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-        self.preview_scroller.set_size_request(380, -1)
+        self.preview_scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        self.preview_scroller.set_size_request(450, -1)
         self.preview_scroller.set_visible(False)
-        self._wants_preview = False
-        self._last_wide = None
-        self.add_tick_callback(self._on_tick)
         self.preview_column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
         self.preview_column.set_margin_top(12)
         self.preview_column.set_margin_bottom(12)
@@ -434,25 +428,9 @@ class PreferencesDialog(Adw.Window):
         self.category_list.select_row(self._category_rows[category_id])
         self._syncing_selection = False
         self.stack.set_visible_child_name(category_id)
-        self._wants_preview = category_id in self._PREVIEW_CATEGORIES
-        self._update_preview_visibility(force=True)
-
-    # Width from which the live preview column fits next to the sidebar and page.
-    _PREVIEW_MIN_WINDOW_WIDTH = 1100
-
-    def _on_tick(self, _widget, _clock) -> bool:
-        self._update_preview_visibility()
-        return GLib.SOURCE_CONTINUE
-
-    def _update_preview_visibility(self, force: bool = False) -> None:
-        width = self.get_width()
-        wide = width >= self._PREVIEW_MIN_WINDOW_WIDTH
-        if not force and wide == self._last_wide:
-            return
-        self._last_wide = wide
-        show = self._wants_preview and wide
-        self.preview_scroller.set_visible(show)
-        if show and self.get_mapped():
+        show_preview = category_id in self._PREVIEW_CATEGORIES
+        self.preview_scroller.set_visible(show_preview)
+        if show_preview and self.get_mapped():
             self._ensure_preview()
 
     def _on_category_selected(self, _listbox, row) -> None:
@@ -571,7 +549,6 @@ class PreferencesDialog(Adw.Window):
         self._syncing_selection = True
         self.category_list.unselect_all()
         self._syncing_selection = False
-        self._wants_preview = False
         self.preview_scroller.set_visible(False)
         self.stack.set_visible_child_name(_SEARCH_PAGE)
 

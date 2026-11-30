@@ -24,7 +24,6 @@ from ...terminal.ai_providers import (
 from ...utils.logger import get_logger
 from ...utils.translation_utils import _
 from .base_dialog import close_on_escape
-from . import sizes
 
 
 class AIConfigDialog(Adw.PreferencesWindow):
@@ -42,8 +41,8 @@ class AIConfigDialog(Adw.PreferencesWindow):
             title=_("Configure AI Assistant"),
             transient_for=parent_window,
             modal=True,
-            default_width=sizes.fit(parent_window)[0],
-            default_height=sizes.fit(parent_window)[1],
+            default_width=750,
+            default_height=600,
             search_enabled=False,
         )
         self.add_css_class("zashterminal-dialog")
@@ -324,8 +323,8 @@ class ModelBrowserDialog(Adw.Window):
             ),
             transient_for=parent_window,
             modal=True,
-            default_width=sizes.fit(parent_window)[0],
-            default_height=sizes.fit(parent_window)[1],
+            default_width=800,
+            default_height=600,
         )
         close_on_escape(self)
         self.add_css_class("zashterminal-dialog")

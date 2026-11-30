@@ -35,7 +35,6 @@ from ...utils.tooltip_helper import get_tooltip_helper
 from ...utils.translation_utils import _
 from ..widgets.bash_text_view import BashTextView
 from .base_dialog import BaseDialog, close_on_escape
-from . import sizes
 
 
 class SessionEditDialog(BaseDialog):
@@ -53,12 +52,7 @@ class SessionEditDialog(BaseDialog):
     ):
         self.is_new_item = position == -1
         title = _("Add Session") if self.is_new_item else _("Edit Session")
-        super().__init__(
-            parent_window,
-            title,
-            default_width=sizes.fit(parent_window)[0],
-            default_height=sizes.fit(parent_window)[1],
-        )
+        super().__init__(parent_window, title, default_width=700, default_height=720)
 
         self.session_store = session_store
         self.folder_store = folder_store

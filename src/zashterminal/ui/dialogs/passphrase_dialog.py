@@ -8,6 +8,7 @@ from gi.repository import Adw, Gtk
 
 from ...utils import crypto
 from ...utils.translation_utils import _
+from . import sizes
 from .base_dialog import close_on_escape
 
 
@@ -16,7 +17,10 @@ class PassphraseDialog(Adw.Window):
 
     def __init__(self, window):
         super().__init__(
-            transient_for=window, modal=True, default_width=460, title=_("Configuration Passphrase")
+            transient_for=window,
+            modal=True,
+            default_width=sizes.fit(window)[0],
+            title=_("Configuration Passphrase"),
         )
         close_on_escape(self)
         self._window = window
