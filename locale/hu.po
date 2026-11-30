@@ -9778,3 +9778,55 @@ msgstr "Jelmondat eltávolítva ({count} jelszó újratitkosítva)."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} nem fejthető vissza."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Nincs aktív terminál a szkript futtatásához."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Ebben a terminálban már fut egy szkript."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Szkript futtatása"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "A szkript nem olvasható: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Szkripthiba: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "A szkript nem tartalmaz parancsokat."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Szkript leállítva."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "A szkript sikertelen: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "A szkript befejeződött."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "{name} szkript futtatása…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Ebben a terminálban nem fut szkript."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Szkript futtatása…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Szkript leállítása"

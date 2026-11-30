@@ -9762,3 +9762,55 @@ msgstr "Lösenfrasen har tagits bort ({count} lösenord omkrypterade)."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} kunde inte dekrypteras."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Ingen aktiv terminal att köra ett skript i."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Ett skript körs redan i den här terminalen."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Kör skript"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Kan inte läsa skriptet: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Skriptfel: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Skriptet innehåller inga kommandon."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Skriptet stoppades."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Skriptet misslyckades: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Skriptet är klart."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Kör skriptet {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Inget skript körs i den här terminalen."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Kör skript…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Stoppa skript"

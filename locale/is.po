@@ -9759,3 +9759,55 @@ msgstr "Lykilsetning fjarlægð ({count} lykilorð endurdulrituð)."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "Ekki tókst að afkóða {count}."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Enginn virkur skjáhermir til að keyra skriftu í."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Skrifta er þegar í gangi í þessum skjáhermi."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Keyra skriftu"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Ekki tókst að lesa skriftu: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Villa í skriftu: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Skriftan inniheldur engar skipanir."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Skriftan var stöðvuð."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Skriftan mistókst: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Skriftunni er lokið."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Keyri skriftuna {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Engin skrifta er í gangi í þessum skjáhermi."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Keyra skriftu…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Stöðva skriftu"

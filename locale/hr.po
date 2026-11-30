@@ -9759,3 +9759,55 @@ msgstr "Zaporka je uklonjena (ponovno šifrirano lozinki: {count})."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "Nije moguće dešifrirati: {count}."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Nema aktivnog terminala za pokretanje skripte."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Skripta se već izvodi u ovom terminalu."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Pokreni skriptu"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Nije moguće pročitati skriptu: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Greška skripte: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Skripta nema naredbi."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Skripta je zaustavljena."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Skripta nije uspjela: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Skripta je završena."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Izvođenje skripte {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Nijedna skripta se ne izvodi u ovom terminalu."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Pokreni skriptu…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Zaustavi skriptu"

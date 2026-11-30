@@ -9736,3 +9736,55 @@ msgstr "ביטוי הסיסמה הוסר ({count} סיסמאות הוצפנו מ
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "לא ניתן היה לפענח {count}."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "אין מסוף פעיל להרצת סקריפט."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "סקריפט כבר רץ במסוף זה."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "הרץ סקריפט"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "לא ניתן לקרוא את הסקריפט: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "שגיאת סקריפט: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "בסקריפט אין פקודות."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "הסקריפט הופסק."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "הסקריפט נכשל: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "הסקריפט הסתיים."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "מריץ את הסקריפט {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "אין סקריפט שרץ במסוף זה."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "הרץ סקריפט…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "עצור סקריפט"

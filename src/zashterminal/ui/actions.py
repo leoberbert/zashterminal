@@ -5,7 +5,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING, List, Optional, Union
 from urllib.parse import unquote, urlparse
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+import gi
+
+gi.require_version("Vte", "3.91")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Vte
 
 from ..sessions.models import LayoutItem, SessionFolder, SessionItem
 from ..utils.logger import get_logger, log_session_event
@@ -74,6 +77,8 @@ class WindowActions:
             "reconnect-all": self.reconnect_all,
             "change-passphrase": self.change_passphrase,
             "show-command-manager": self.show_command_manager,
+            "run-script": self.run_script,
+            "stop-script": self.stop_script,
             "import-securecrt-sessions": self.import_securecrt_sessions,
             "import-putty-sessions": self.import_putty_sessions,
             "import-multiputty-sessions": self.import_multiputty_sessions,
@@ -442,6 +447,90 @@ class WindowActions:
         from .dialogs.command_palette_dialog import CommandPalette
 
         CommandPalette(self.window).present(self.window)
+
+    def run_script(self, *_args):
+        """Pick a script file and run it in the current terminal."""
+        self._hide_tooltip()
+        terminal = self.window.tab_manager.get_selected_terminal()
+        if terminal is None:
+            self._toast(_("No active terminal to run a script in."))
+            return
+        if getattr(terminal, "_script_runner", None):
+            self._toast(_("A script is already running in this terminal."))
+            return
+        dialog = Gtk.FileDialog(title=_("Run Script"), modal=True)
+        dialog.open(self.window, None, self._on_script_chosen, terminal)
+
+    def _on_script_chosen(self, dialog, result, terminal) -> None:
+        try:
+            path = dialog.open_finish(result).get_path()
+        except GLib.Error:
+            return  # cancelled
+        try:
+            with open(path, encoding="utf-8") as fh:
+                source = fh.read()
+        except (OSError, UnicodeDecodeError) as exc:
+            self._toast(_("Cannot read script: {error}").format(error=exc))
+            return
+        self.start_script(terminal, source, os.path.basename(path))
+
+    def start_script(self, terminal, source: str, name: str = "") -> None:
+        import time
+
+        from ..terminal.script_engine import ScriptRunner, parse_script
+
+        commands, errors = parse_script(source)
+        if errors:
+            self._toast(_("Script error: {error}").format(error=errors[0]), timeout=6)
+            return
+        if not commands:
+            self._toast(_("The script has no commands."))
+            return
+
+        def read_text() -> str:
+            adjustment = terminal.get_vadjustment()
+            first, last = int(adjustment.get_lower()), int(adjustment.get_upper()) - 1
+            text = terminal.get_text_range_format(
+                Vte.Format.TEXT, first, 0, last, terminal.get_column_count() - 1
+            )
+            return (text[0] if isinstance(text, tuple) else text) or ""
+
+        def schedule(seconds, fn):
+            return GLib.timeout_add(int(seconds * 1000), lambda: fn() or False)
+
+        def done(error) -> None:
+            terminal._script_runner = None
+            if error == "stopped":
+                self._toast(_("Script stopped."))
+            elif error:
+                self._toast(_("Script failed: {error}").format(error=error), timeout=6)
+            else:
+                self._toast(_("Script finished."))
+
+        runner = ScriptRunner(
+            commands,
+            send=terminal.feed_child,
+            read_text=read_text,
+            schedule=schedule,
+            cancel=GLib.source_remove,
+            on_done=done,
+            clock=time.monotonic,
+        )
+        terminal._script_runner = runner
+        terminal.connect("destroy", lambda _t: runner.running and runner.stop())
+        self._toast(_("Running script {name}…").format(name=name))
+        runner.start()
+
+    def stop_script(self, *_args):
+        terminal = self.window.tab_manager.get_selected_terminal()
+        runner = getattr(terminal, "_script_runner", None) if terminal else None
+        if runner:
+            runner.stop()
+        else:
+            self._toast(_("No script is running in this terminal."))
+
+    def _toast(self, message: str, timeout: int = 3) -> None:
+        self.window.toast_overlay.add_toast(Adw.Toast(title=message, timeout=timeout))
 
     def show_command_manager(self, *_args):
         self._hide_tooltip()

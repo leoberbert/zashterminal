@@ -9779,3 +9779,55 @@ msgstr "Passphrase rimossa ({count} password ricifrate)."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "Impossibile decifrare {count}."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Nessun terminale attivo in cui eseguire uno script."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Uno script è già in esecuzione in questo terminale."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Esegui script"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Impossibile leggere lo script: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Errore dello script: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Lo script non contiene comandi."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Script interrotto."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Script non riuscito: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Script terminato."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Esecuzione dello script {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Nessuno script in esecuzione in questo terminale."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Esegui script…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Interrompi script"

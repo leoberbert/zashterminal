@@ -42,6 +42,8 @@ class MainApplicationMenu:
 
         tools = Gio.Menu()
         tools.append_item(MainApplicationMenu._tftp_menu_item(parent_window))
+        tools.append(_("Run Script…"), "win.run-script")
+        tools.append(_("Stop Script"), "win.stop-script")
         tools.append(_("Configuration Passphrase…"), "win.change-passphrase")
         menu.append_section(_("Tools"), tools)
 

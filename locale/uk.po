@@ -9760,3 +9760,55 @@ msgstr "Парольну фразу видалено (паролів переш�
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "Не вдалося розшифрувати: {count}."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Немає активного термінала для запуску скрипту."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "У цьому терміналі вже виконується скрипт."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Запустити скрипт"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Не вдалося прочитати скрипт: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Помилка скрипту: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "У скрипті немає команд."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Скрипт зупинено."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Збій скрипту: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Скрипт завершено."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Виконується скрипт {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "У цьому терміналі не виконується скрипт."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Запустити скрипт…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Зупинити скрипт"

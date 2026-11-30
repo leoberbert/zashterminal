@@ -9715,3 +9715,55 @@ msgstr "密码短语已移除(已重新加密 {count} 个密码)。"
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} 个无法解密。"
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "没有可运行脚本的活动终端。"
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "此终端中已有脚本正在运行。"
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "运行脚本"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "无法读取脚本：{error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "脚本错误：{error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "脚本中没有命令。"
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "脚本已停止。"
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "脚本失败：{error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "脚本已完成。"
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "正在运行脚本 {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "此终端中没有正在运行的脚本。"
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "运行脚本…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "停止脚本"

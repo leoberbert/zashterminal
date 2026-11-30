@@ -9769,3 +9769,55 @@ msgstr "Паролата е премахната ({count} парола/и са �
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} не можаха да бъдат декриптирани."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Няма активен терминал, в който да се изпълни скрипт."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "В този терминал вече се изпълнява скрипт."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Изпълнение на скрипт"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Скриптът не може да бъде прочетен: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Грешка в скрипта: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Скриптът няма команди."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Скриптът е спрян."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Скриптът е неуспешен: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Скриптът приключи."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Изпълнение на скрипт {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "В този терминал не се изпълнява скрипт."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Изпълнение на скрипт…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Спиране на скрипта"

@@ -9773,3 +9773,55 @@ msgstr "Hasło usunięte (ponownie zaszyfrowano haseł: {count})."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "Nie udało się odszyfrować: {count}."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Brak aktywnego terminala do uruchomienia skryptu."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "W tym terminalu skrypt jest już uruchomiony."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Uruchom skrypt"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Nie można odczytać skryptu: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Błąd skryptu: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Skrypt nie zawiera żadnych poleceń."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Skrypt zatrzymany."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Skrypt nie powiódł się: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Skrypt zakończony."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Uruchamianie skryptu {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "W tym terminalu nie jest uruchomiony żaden skrypt."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Uruchom skrypt…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Zatrzymaj skrypt"

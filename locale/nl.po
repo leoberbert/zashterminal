@@ -9771,3 +9771,55 @@ msgstr "Wachtzin verwijderd ({count} wachtwoord(en) opnieuw versleuteld)."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} kon(den) niet worden ontsleuteld."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Geen actieve terminal om een script in uit te voeren."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "In deze terminal wordt al een script uitgevoerd."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Script uitvoeren"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Script kan niet worden gelezen: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Scriptfout: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Het script bevat geen opdrachten."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Script gestopt."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Script mislukt: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Script voltooid."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Script {name} wordt uitgevoerd…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "In deze terminal wordt geen script uitgevoerd."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Script uitvoeren…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Script stoppen"

@@ -10319,3 +10319,55 @@ msgstr "Frase secreta removida ({count} senha(s) recriptografada(s))."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "Não foi possível descriptografar {count}."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Nenhum terminal ativo para executar um script."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Um script já está em execução neste terminal."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Executar script"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Não foi possível ler o script: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Erro no script: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "O script não tem comandos."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Script interrompido."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Falha no script: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Script concluído."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Executando o script {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Nenhum script está em execução neste terminal."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Executar script…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Parar script"

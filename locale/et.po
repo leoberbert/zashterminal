@@ -9799,3 +9799,55 @@ msgstr "Paroolifraas eemaldatud ({count} parooli krüptitud uuesti)."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} dekrüptimine ebaõnnestus."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Skripti käivitamiseks pole aktiivset terminali."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Selles terminalis juba töötab skript."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Käivita skript"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Skripti ei saa lugeda: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Skripti viga: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Skriptis pole käske."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Skript peatati."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Skript ebaõnnestus: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Skript lõpetas töö."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Skripti {name} käivitamine…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Selles terminalis ei tööta ühtegi skripti."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Käivita skript…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Peata skript"

@@ -9757,3 +9757,55 @@ msgstr "Přístupová fráze odstraněna (znovu zašifrováno hesel: {count})."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} se nepodařilo dešifrovat."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Žádný aktivní terminál pro spuštění skriptu."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "V tomto terminálu už skript běží."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Spustit skript"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Skript nelze přečíst: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Chyba skriptu: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Skript neobsahuje žádné příkazy."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Skript byl zastaven."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Skript selhal: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Skript dokončen."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Spouští se skript {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "V tomto terminálu neběží žádný skript."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Spustit skript…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Zastavit skript"

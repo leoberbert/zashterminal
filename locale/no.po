@@ -9769,3 +9769,55 @@ msgstr "Passfrase fjernet ({count} passord kryptert på nytt)."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} kunne ikke dekrypteres."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Ingen aktiv terminal å kjøre et skript i."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Et skript kjører allerede i denne terminalen."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Kjør skript"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Kan ikke lese skript: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Skriptfeil: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Skriptet har ingen kommandoer."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Skriptet ble stoppet."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Skriptet feilet: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Skriptet er ferdig."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Kjører skriptet {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Ingen skript kjører i denne terminalen."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Kjør skript…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Stopp skript"

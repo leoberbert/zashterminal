@@ -9789,3 +9789,55 @@ msgstr "Η φράση πρόσβασης καταργήθηκε (επανακρ�
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "Δεν ήταν δυνατή η αποκρυπτογράφηση: {count}."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Δεν υπάρχει ενεργό τερματικό για την εκτέλεση σεναρίου."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Ένα σενάριο εκτελείται ήδη σε αυτό το τερματικό."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Εκτέλεση σεναρίου"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Αδυναμία ανάγνωσης σεναρίου: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Σφάλμα σεναρίου: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Το σενάριο δεν έχει εντολές."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Το σενάριο διακόπηκε."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Το σενάριο απέτυχε: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Το σενάριο ολοκληρώθηκε."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Εκτέλεση σεναρίου {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Κανένα σενάριο δεν εκτελείται σε αυτό το τερματικό."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Εκτέλεση σεναρίου…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Διακοπή σεναρίου"

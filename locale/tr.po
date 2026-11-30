@@ -9760,3 +9760,55 @@ msgstr "Parola ifadesi kaldırıldı ({count} parola yeniden şifrelendi)."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} öğenin şifresi çözülemedi."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Betik çalıştırılacak etkin terminal yok."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Bu terminalde zaten bir betik çalışıyor."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Betik Çalıştır"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Betik okunamadı: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Betik hatası: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Betikte hiç komut yok."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Betik durduruldu."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Betik başarısız oldu: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Betik tamamlandı."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "{name} betiği çalıştırılıyor…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Bu terminalde çalışan bir betik yok."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Betik Çalıştır…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Betiği Durdur"

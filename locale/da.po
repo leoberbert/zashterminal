@@ -9767,3 +9767,55 @@ msgstr "Adgangssætning fjernet ({count} adgangskode(r) genkrypteret)."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} kunne ikke dekrypteres."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Ingen aktiv terminal at køre et script i."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Et script kører allerede i denne terminal."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Kør script"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Kan ikke læse script: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Scriptfejl: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Scriptet har ingen kommandoer."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Script stoppet."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Scriptet mislykkedes: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Script færdigt."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Kører script {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Der kører intet script i denne terminal."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Kør script…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Stop script"

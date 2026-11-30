@@ -9720,3 +9720,55 @@ msgstr "パスフレーズを削除しました（{count} 件のパスワード�
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} 件を復号できませんでした。"
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "スクリプトを実行できるアクティブなターミナルがありません。"
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "このターミナルではすでにスクリプトが実行中です。"
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "スクリプトを実行"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "スクリプトを読み込めません: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "スクリプトエラー: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "スクリプトにコマンドがありません。"
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "スクリプトを停止しました。"
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "スクリプトが失敗しました: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "スクリプトが完了しました。"
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "スクリプト {name} を実行中…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "このターミナルではスクリプトは実行されていません。"
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "スクリプトを実行…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "スクリプトを停止"

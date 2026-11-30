@@ -9767,3 +9767,55 @@ msgstr "Salalause poistettu ({count} salasanaa salattu uudelleen)."
 #: src/zashterminal
 msgid "{count} could not be decrypted."
 msgstr "{count} salauksen purku epäonnistui."
+
+#: src/zashterminal
+msgid "No active terminal to run a script in."
+msgstr "Ei aktiivista päätettä, jossa komentosarjan voisi ajaa."
+
+#: src/zashterminal
+msgid "A script is already running in this terminal."
+msgstr "Komentosarja on jo käynnissä tässä päätteessä."
+
+#: src/zashterminal
+msgid "Run Script"
+msgstr "Suorita komentosarja"
+
+#: src/zashterminal
+msgid "Cannot read script: {error}"
+msgstr "Komentosarjaa ei voi lukea: {error}"
+
+#: src/zashterminal
+msgid "Script error: {error}"
+msgstr "Komentosarjavirhe: {error}"
+
+#: src/zashterminal
+msgid "The script has no commands."
+msgstr "Komentosarjassa ei ole komentoja."
+
+#: src/zashterminal
+msgid "Script stopped."
+msgstr "Komentosarja pysäytettiin."
+
+#: src/zashterminal
+msgid "Script failed: {error}"
+msgstr "Komentosarja epäonnistui: {error}"
+
+#: src/zashterminal
+msgid "Script finished."
+msgstr "Komentosarja valmis."
+
+#: src/zashterminal
+msgid "Running script {name}…"
+msgstr "Suoritetaan komentosarjaa {name}…"
+
+#: src/zashterminal
+msgid "No script is running in this terminal."
+msgstr "Tässä päätteessä ei ole komentosarjaa käynnissä."
+
+#: src/zashterminal
+msgid "Run Script…"
+msgstr "Suorita komentosarja…"
+
+#: src/zashterminal
+msgid "Stop Script"
+msgstr "Pysäytä komentosarja"
