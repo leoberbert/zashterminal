@@ -270,6 +270,8 @@ class MenuModelTests(unittest.TestCase):
             "win.import-multiputty-sessions",
             "win.import-mremoteng-sessions",
             "win.toggle-tftp-server",
+            "win.change-passphrase",
+            "win.reconnect-all",
             "app.about",
             "app.quit",
         ):
@@ -277,7 +279,7 @@ class MenuModelTests(unittest.TestCase):
         # Moved to Preferences: no duplicate entries in the main menu
         for name in ("win.highlight-settings", "win.configure-ai", "win.shortcuts"):
             self.assertNotIn(name, actions)
-        self.assertEqual(tools.get_n_items(), 1)
+        self.assertEqual(tools.get_n_items(), 2)  # TFTP + passphrase
 
     def test_tftp_label_follows_server_state_in_place(self):
         window = SimpleNamespace(tftp_server=SimpleNamespace(is_running=False))
@@ -288,7 +290,7 @@ class MenuModelTests(unittest.TestCase):
         popover = SimpleNamespace(tftp_section=tools)
         menus.MainApplicationMenu.update_tftp_server_label(window, popover)
         self.assertNotEqual(label(), stopped)
-        self.assertEqual(tools.get_n_items(), 1)
+        self.assertEqual(tools.get_n_items(), 2)  # TFTP + passphrase
         menus.MainApplicationMenu.update_tftp_server_label(window, SimpleNamespace())
 
     def test_session_menu_offers_sftp_only_for_ssh(self):
