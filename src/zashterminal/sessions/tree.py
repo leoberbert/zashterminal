@@ -550,7 +550,7 @@ class SessionTreeView:
         if isinstance(item, SessionItem):
             if item.favorite:
                 name = f"★ {name}"
-            if item.is_ssh() and item.host:
+            if (item.is_ssh() and item.host) or item.is_device():
                 subtitle = item.get_connection_string()
             elif item.is_local():
                 subtitle = _("Local terminal")

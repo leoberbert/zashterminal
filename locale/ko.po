@@ -9489,3 +9489,139 @@ msgstr "이스케이프 시퀀스 해석"
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
 msgstr "\\r \\n \\t \\e \\b \\\\ 은(는) 제어 문자로 전송되며 \\p 은(는) 1초간 대기합니다"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev."
+msgstr "시리얼 장치는 /dev 아래의 경로여야 합니다."
+
+#: src/zashterminal
+msgid "Invalid baud rate."
+msgstr "보레이트가 올바르지 않습니다."
+
+#: src/zashterminal
+msgid "Invalid data bits or stop bits."
+msgstr "데이터 비트 또는 정지 비트가 올바르지 않습니다."
+
+#: src/zashterminal
+msgid "Invalid parity or flow control."
+msgstr "패리티 또는 흐름 제어가 올바르지 않습니다."
+
+#: src/zashterminal
+msgid "Host is required."
+msgstr "호스트는 필수입니다."
+
+#: src/zashterminal
+msgid "Confirm New Host Keys"
+msgstr "새 호스트 키 확인"
+
+#: src/zashterminal
+msgid "Show the fingerprint and ask before trusting an unknown server"
+msgstr "알 수 없는 서버를 신뢰하기 전에 지문을 표시하고 확인"
+
+#: src/zashterminal
+msgid "Baud Rate"
+msgstr "보레이트"
+
+#: src/zashterminal
+msgid "Data Bits"
+msgstr "데이터 비트"
+
+#: src/zashterminal
+msgid "Parity"
+msgstr "패리티"
+
+#: src/zashterminal
+msgid "Stop Bits"
+msgstr "정지 비트"
+
+#: src/zashterminal
+msgid "Flow Control"
+msgstr "흐름 제어"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev, e.g. /dev/ttyUSB0."
+msgstr "시리얼 장치는 /dev 아래의 경로여야 합니다(예: /dev/ttyUSB0)."
+
+#: src/zashterminal
+msgid "Please enter a valid host name or IP address."
+msgstr "올바른 호스트 이름 또는 IP 주소를 입력하세요."
+
+#: src/zashterminal
+msgid "Local terminal, SSH, Telnet, raw TCP or serial port"
+msgstr "로컬 터미널, SSH, Telnet, 원시 TCP 또는 시리얼 포트"
+
+#: src/zashterminal
+msgid "Serial Port"
+msgstr "시리얼 포트"
+
+#: src/zashterminal
+msgid "Device (e.g. /dev/ttyUSB0)"
+msgstr "장치(예: /dev/ttyUSB0)"
+
+#: src/zashterminal
+msgid "None"
+msgstr "없음"
+
+#: src/zashterminal
+msgid "Even"
+msgstr "짝수"
+
+#: src/zashterminal
+msgid "Odd"
+msgstr "홀수"
+
+#: src/zashterminal
+msgid "XON/XOFF (software)"
+msgstr "XON/XOFF (소프트웨어)"
+
+#: src/zashterminal
+msgid "RTS/CTS (hardware)"
+msgstr "RTS/CTS (하드웨어)"
+
+#: src/zashterminal
+msgid "Telnet"
+msgstr "Telnet"
+
+#: src/zashterminal
+msgid "Raw TCP"
+msgstr "원시 TCP"
+
+#: src/zashterminal
+msgid "Connection"
+msgstr "연결"
+
+#: src/zashterminal
+msgid "Accept & Save"
+msgstr "수락 & 저장"
+
+#: src/zashterminal
+msgid "Unknown Host Key"
+msgstr "알 수 없는 호스트 키"
+
+#: src/zashterminal
+msgid "Cannot Open Session"
+msgstr "세션을 열 수 없음"
+
+#: src/zashterminal
+msgid "Serial device {device} was not found."
+msgstr "시리얼 장치 {device}을(를) 찾을 수 없습니다."
+
+#: src/zashterminal
+msgid "No permission to use {device}. Add your user to the group that owns it (usually 'dialout' or 'uucp') and log in again."
+msgstr "{device}을(를) 사용할 권한이 없습니다. 해당 장치를 소유한 그룹(보통 'dialout' 또는 'uucp')에 사용자를 추가한 후 다시 로그인하세요."
+
+#: src/zashterminal
+msgid "The authenticity of host '{host}' can't be established.\n\nCompare these fingerprints with the ones given by the server administrator. Only continue if you trust this host."
+msgstr "호스트 '{host}'의 진위를 확인할 수 없습니다.\n\n이 지문을 서버 관리자가 제공한 지문과 비교하세요. 이 호스트를 신뢰하는 경우에만 계속하세요."
+
+#: src/zashterminal
+msgid "Host Key Error"
+msgstr "호스트 키 오류"
+
+#: src/zashterminal
+msgid "Checking host key…"
+msgstr "호스트 키 확인 중…"
+
+#: src/zashterminal
+msgid "Could not save the host key: {error}"
+msgstr "호스트 키를 저장할 수 없습니다: {error}"

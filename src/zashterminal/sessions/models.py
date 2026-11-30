@@ -116,6 +116,12 @@ class SessionItem(BaseModel):
         source: str = "user",
         local_working_directory: str = "",
         local_startup_command: str = "",
+        serial_device: str = "",
+        serial_baud: int = 38400,
+        serial_data_bits: int = 8,
+        serial_parity: str = "none",
+        serial_stop_bits: int = 1,
+        serial_flow: str = "none",
 
         # Per-session highlighting overrides (tri-state)
         # None = Automatic (inherit global preferences)
@@ -176,6 +182,14 @@ class SessionItem(BaseModel):
             local_startup_command.strip() if local_startup_command else ""
         )
 
+        # Serial session settings (the device path lives in serial_device)
+        self.serial_device = (serial_device or "").strip()
+        self.serial_baud = int(serial_baud)
+        self.serial_data_bits = int(serial_data_bits)
+        self.serial_parity = serial_parity
+        self.serial_stop_bits = int(serial_stop_bits)
+        self.serial_flow = serial_flow
+
         # Highlighting preferences (per-session overrides)
         self._output_highlighting: Optional[bool] = output_highlighting
         self._command_specific_highlighting: Optional[bool] = command_specific_highlighting
@@ -210,7 +224,7 @@ class SessionItem(BaseModel):
 
     @session_type.setter
     def session_type(self, value: str):
-        if value not in ["local", "ssh"]:
+        if value not in ["local", "ssh", "telnet", "raw", "serial"]:
             raise SessionValidationError(self.name, [f"Invalid session type: {value}"])
         self._session_type = value
         self._mark_modified()
@@ -657,6 +671,38 @@ class SessionItem(BaseModel):
                             name=tunnel.get("name", "")
                         )
                     )
+        elif self.is_device():
+            errors.extend(self._device_validation_errors())
+        return errors
+
+    def _device_validation_errors(self) -> List[str]:
+        from ..terminal.device_command import (
+            SERIAL_FLOWS,
+            SERIAL_PARITIES,
+            DeviceCommandError,
+            build_device_argv,
+        )
+
+        if self._session_type != "serial":
+            if not self.host:
+                return [_("Host is required.")]
+            if not (1 <= self.port <= 65535):
+                return [_("Port must be between 1 and 65535.")]
+            return []
+        errors = []
+        if not self.serial_device.startswith("/dev/"):
+            errors.append(_("Serial device must be a path under /dev."))
+        if not (50 <= self.serial_baud <= 4_000_000):
+            errors.append(_("Invalid baud rate."))
+        if self.serial_data_bits not in (5, 6, 7, 8) or self.serial_stop_bits not in (1, 2):
+            errors.append(_("Invalid data bits or stop bits."))
+        if self.serial_parity not in SERIAL_PARITIES or self.serial_flow not in SERIAL_FLOWS:
+            errors.append(_("Invalid parity or flow control."))
+        if not errors:
+            try:
+                build_device_argv(self, which=lambda _name: "x")
+            except DeviceCommandError as exc:
+                errors.append(str(exc))
         return errors
 
     def to_dict(self) -> Dict[str, Any]:
@@ -686,6 +732,12 @@ class SessionItem(BaseModel):
             "transcript_logging": self.transcript_logging,
             "local_working_directory": self.local_working_directory,
             "local_startup_command": self.local_startup_command,
+            "serial_device": self.serial_device,
+            "serial_baud": self.serial_baud,
+            "serial_data_bits": self.serial_data_bits,
+            "serial_parity": self.serial_parity,
+            "serial_stop_bits": self.serial_stop_bits,
+            "serial_flow": self.serial_flow,
 
             # Highlighting overrides (tri-state)
             "output_highlighting": self.output_highlighting,
@@ -724,6 +776,12 @@ class SessionItem(BaseModel):
             source=data.get("source", "user"),
             local_working_directory=data.get("local_working_directory", ""),
             local_startup_command=data.get("local_startup_command", ""),
+            serial_device=data.get("serial_device", ""),
+            serial_baud=data.get("serial_baud", 38400),
+            serial_data_bits=data.get("serial_data_bits", 8),
+            serial_parity=data.get("serial_parity", "none"),
+            serial_stop_bits=data.get("serial_stop_bits", 1),
+            serial_flow=data.get("serial_flow", "none"),
 
             # Highlighting overrides (tri-state)
             output_highlighting=data.get("output_highlighting", None),
@@ -746,6 +804,10 @@ class SessionItem(BaseModel):
     def is_ssh(self) -> bool:
         return self._session_type == "ssh"
 
+    def is_device(self) -> bool:
+        """Telnet, raw TCP or serial: a local tab running an external client."""
+        return self._session_type in ("telnet", "raw", "serial")
+
     def uses_key_auth(self) -> bool:
         return self.is_ssh() and self._auth_type == "key"
 
@@ -755,6 +817,10 @@ class SessionItem(BaseModel):
     def get_connection_string(self) -> str:
         if self.is_local():
             return _("Local Terminal")
+        if self._session_type == "serial":
+            return f"{self.serial_device} @ {self.serial_baud}"
+        if self.is_device():
+            return f"{self.host}:{self.port}"
         return f"{self.user}@{self.host}" if self.user else self.host
 
     def __str__(self) -> str:

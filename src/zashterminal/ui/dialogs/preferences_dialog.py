@@ -1195,6 +1195,15 @@ class PreferencesDialog(Adw.Window):
         persist_row.add_suffix(persist_spin)
         persist_row.set_activatable_widget(persist_spin)
         self._register_row(ssh_group, persist_row)
+        self._register_row(
+            ssh_group,
+            self._create_switch_row(
+                _("Confirm New Host Keys"),
+                _("Show the fingerprint and ask before trusting an unknown server"),
+                "confirm_new_host_keys",
+                default_value=True,
+            ),
+        )
 
     # --- Security ------------------------------------------------------
 

@@ -339,7 +339,11 @@ class WindowStateManager:
             if isinstance(session_info, SessionItem):
                 return {
                     "type": "terminal",
-                    "session_type": "ssh" if session_info.is_ssh() else "local",
+                    "session_type": (
+                        "ssh"
+                        if session_info.is_ssh()
+                        else "device" if session_info.is_device() else "local"
+                    ),
                     "session_name": session_info.name,
                     "working_dir": working_dir,
                 }

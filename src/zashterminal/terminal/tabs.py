@@ -20,6 +20,7 @@ from ..settings.manager import SettingsManager as SettingsManagerType
 from ..utils.icons import icon_button, icon_image
 from ..utils.logger import get_logger
 from ..utils.translation_utils import _
+from .device_command import startup_command_for
 from .manager import TerminalManager
 from .registry import LIVE_TERMINAL_STATUSES
 
@@ -518,8 +519,8 @@ class TabManager:
 
         # Use session's local_startup_command if not overridden
         effective_command = execute_command
-        if effective_command is None and hasattr(session, "local_startup_command"):
-            effective_command = session.local_startup_command or None
+        if effective_command is None:
+            effective_command = startup_command_for(session)
 
         terminal = self.terminal_manager.create_local_terminal(
             session=session,
@@ -812,7 +813,7 @@ class TabManager:
         icon_name = None
         if session.name.startswith("SFTP-"):
             icon_name = "folder-remote-symbolic"
-        elif session.is_ssh():
+        elif session.is_ssh() or session.is_device():
             icon_name = "network-server-symbolic"
 
         if icon_name:
@@ -2538,9 +2539,7 @@ class TabManager:
                     effective_working_dir = (
                         getattr(identifier, "local_working_directory", None) or None
                     )
-                    effective_command = (
-                        getattr(identifier, "local_startup_command", None) or None
-                    )
+                    effective_command = startup_command_for(identifier)
                     new_terminal = self.terminal_manager.create_local_terminal(
                         session=identifier,
                         working_directory=effective_working_dir,
@@ -2813,17 +2812,27 @@ class TabManager:
                     terminal = self.terminal_manager.create_local_terminal(
                         title=f"Missing: {title}"
                     )
-            else:  # session_type is local
+            else:  # local or device (telnet/raw/serial) session
                 session = next(
                     (
                         s
                         for s in self.terminal_manager.parent_window.session_store
-                        if s.name == node["session_name"] and s.is_local()
+                        if s.name == node["session_name"]
+                        and (
+                            s.is_device()
+                            if session_type == "device"
+                            else s.is_local()
+                        )
                     ),
                     None,
                 )
                 terminal = self.terminal_manager.create_local_terminal(
-                    session=session, title=title, working_directory=working_dir
+                    session=session,
+                    title=title,
+                    working_directory=None if session_type == "device" else working_dir,
+                    execute_command=(
+                        startup_command_for(session) if session_type == "device" else None
+                    ),
                 )
 
             if not terminal:

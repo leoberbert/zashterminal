@@ -10299,3 +10299,139 @@ msgstr ""
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
 msgstr ""
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev."
+msgstr ""
+
+#: src/zashterminal
+msgid "Invalid baud rate."
+msgstr ""
+
+#: src/zashterminal
+msgid "Invalid data bits or stop bits."
+msgstr ""
+
+#: src/zashterminal
+msgid "Invalid parity or flow control."
+msgstr ""
+
+#: src/zashterminal
+msgid "Host is required."
+msgstr ""
+
+#: src/zashterminal
+msgid "Confirm New Host Keys"
+msgstr ""
+
+#: src/zashterminal
+msgid "Show the fingerprint and ask before trusting an unknown server"
+msgstr ""
+
+#: src/zashterminal
+msgid "Baud Rate"
+msgstr ""
+
+#: src/zashterminal
+msgid "Data Bits"
+msgstr ""
+
+#: src/zashterminal
+msgid "Parity"
+msgstr ""
+
+#: src/zashterminal
+msgid "Stop Bits"
+msgstr ""
+
+#: src/zashterminal
+msgid "Flow Control"
+msgstr ""
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev, e.g. /dev/ttyUSB0."
+msgstr ""
+
+#: src/zashterminal
+msgid "Please enter a valid host name or IP address."
+msgstr ""
+
+#: src/zashterminal
+msgid "Local terminal, SSH, Telnet, raw TCP or serial port"
+msgstr ""
+
+#: src/zashterminal
+msgid "Serial Port"
+msgstr ""
+
+#: src/zashterminal
+msgid "Device (e.g. /dev/ttyUSB0)"
+msgstr ""
+
+#: src/zashterminal
+msgid "None"
+msgstr ""
+
+#: src/zashterminal
+msgid "Even"
+msgstr ""
+
+#: src/zashterminal
+msgid "Odd"
+msgstr ""
+
+#: src/zashterminal
+msgid "XON/XOFF (software)"
+msgstr ""
+
+#: src/zashterminal
+msgid "RTS/CTS (hardware)"
+msgstr ""
+
+#: src/zashterminal
+msgid "Telnet"
+msgstr ""
+
+#: src/zashterminal
+msgid "Raw TCP"
+msgstr ""
+
+#: src/zashterminal
+msgid "Connection"
+msgstr ""
+
+#: src/zashterminal
+msgid "Accept & Save"
+msgstr ""
+
+#: src/zashterminal
+msgid "Unknown Host Key"
+msgstr ""
+
+#: src/zashterminal
+msgid "Cannot Open Session"
+msgstr ""
+
+#: src/zashterminal
+msgid "Serial device {device} was not found."
+msgstr ""
+
+#: src/zashterminal
+msgid "No permission to use {device}. Add your user to the group that owns it (usually 'dialout' or 'uucp') and log in again."
+msgstr ""
+
+#: src/zashterminal
+msgid "The authenticity of host '{host}' can't be established.\n\nCompare these fingerprints with the ones given by the server administrator. Only continue if you trust this host."
+msgstr ""
+
+#: src/zashterminal
+msgid "Host Key Error"
+msgstr ""
+
+#: src/zashterminal
+msgid "Checking host key…"
+msgstr ""
+
+#: src/zashterminal
+msgid "Could not save the host key: {error}"
+msgstr ""

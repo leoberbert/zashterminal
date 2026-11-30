@@ -218,6 +218,8 @@ class DefaultSettings:
             "copy_on_select": True,
             # Ask before pasting text with more than one line
             "paste_confirm_multiline": True,
+            # Ask before trusting an unknown SSH host key on first connect
+            "confirm_new_host_keys": True,
             "mouse_autohide": True,
             "cursor_blink": 0,
             "new_instance_behavior": "new_tab",

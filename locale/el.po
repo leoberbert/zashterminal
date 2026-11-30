@@ -9561,3 +9561,139 @@ msgstr "Ερμηνεία ακολουθιών διαφυγής"
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
 msgstr "\\r \\n \\t \\e \\b \\\\ στέλνονται ως χαρακτήρες ελέγχου και το \\p περιμένει ένα δευτερόλεπτο"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev."
+msgstr "Η σειριακή συσκευή πρέπει να είναι διαδρομή στο /dev."
+
+#: src/zashterminal
+msgid "Invalid baud rate."
+msgstr "Μη έγκυρος ρυθμός baud."
+
+#: src/zashterminal
+msgid "Invalid data bits or stop bits."
+msgstr "Μη έγκυρα bit δεδομένων ή bit διακοπής."
+
+#: src/zashterminal
+msgid "Invalid parity or flow control."
+msgstr "Μη έγκυρη ισοτιμία ή έλεγχος ροής."
+
+#: src/zashterminal
+msgid "Host is required."
+msgstr "Απαιτείται κεντρικός υπολογιστής."
+
+#: src/zashterminal
+msgid "Confirm New Host Keys"
+msgstr "Επιβεβαίωση νέων κλειδιών κεντρικού υπολογιστή"
+
+#: src/zashterminal
+msgid "Show the fingerprint and ask before trusting an unknown server"
+msgstr "Εμφάνιση του αποτυπώματος και ερώτηση πριν την εμπιστοσύνη σε άγνωστο διακομιστή"
+
+#: src/zashterminal
+msgid "Baud Rate"
+msgstr "Ρυθμός baud"
+
+#: src/zashterminal
+msgid "Data Bits"
+msgstr "Bit δεδομένων"
+
+#: src/zashterminal
+msgid "Parity"
+msgstr "Ισοτιμία"
+
+#: src/zashterminal
+msgid "Stop Bits"
+msgstr "Bit διακοπής"
+
+#: src/zashterminal
+msgid "Flow Control"
+msgstr "Έλεγχος ροής"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev, e.g. /dev/ttyUSB0."
+msgstr "Η σειριακή συσκευή πρέπει να είναι διαδρομή στο /dev, π.χ. /dev/ttyUSB0."
+
+#: src/zashterminal
+msgid "Please enter a valid host name or IP address."
+msgstr "Εισαγάγετε ένα έγκυρο όνομα κεντρικού υπολογιστή ή διεύθυνση IP."
+
+#: src/zashterminal
+msgid "Local terminal, SSH, Telnet, raw TCP or serial port"
+msgstr "Τοπικό τερματικό, SSH, Telnet, ακατέργαστο TCP ή σειριακή θύρα"
+
+#: src/zashterminal
+msgid "Serial Port"
+msgstr "Σειριακή θύρα"
+
+#: src/zashterminal
+msgid "Device (e.g. /dev/ttyUSB0)"
+msgstr "Συσκευή (π.χ. /dev/ttyUSB0)"
+
+#: src/zashterminal
+msgid "None"
+msgstr "Καμία"
+
+#: src/zashterminal
+msgid "Even"
+msgstr "Άρτια"
+
+#: src/zashterminal
+msgid "Odd"
+msgstr "Περιττή"
+
+#: src/zashterminal
+msgid "XON/XOFF (software)"
+msgstr "XON/XOFF (λογισμικού)"
+
+#: src/zashterminal
+msgid "RTS/CTS (hardware)"
+msgstr "RTS/CTS (υλικού)"
+
+#: src/zashterminal
+msgid "Telnet"
+msgstr "Telnet"
+
+#: src/zashterminal
+msgid "Raw TCP"
+msgstr "Ακατέργαστο TCP"
+
+#: src/zashterminal
+msgid "Connection"
+msgstr "Σύνδεση"
+
+#: src/zashterminal
+msgid "Accept & Save"
+msgstr "Αποδοχή & αποθήκευση"
+
+#: src/zashterminal
+msgid "Unknown Host Key"
+msgstr "Άγνωστο κλειδί κεντρικού υπολογιστή"
+
+#: src/zashterminal
+msgid "Cannot Open Session"
+msgstr "Αδυναμία ανοίγματος συνεδρίας"
+
+#: src/zashterminal
+msgid "Serial device {device} was not found."
+msgstr "Η σειριακή συσκευή {device} δεν βρέθηκε."
+
+#: src/zashterminal
+msgid "No permission to use {device}. Add your user to the group that owns it (usually 'dialout' or 'uucp') and log in again."
+msgstr "Δεν έχετε άδεια χρήσης του {device}. Προσθέστε τον χρήστη σας στην ομάδα που το κατέχει (συνήθως 'dialout' ή 'uucp') και συνδεθείτε ξανά."
+
+#: src/zashterminal
+msgid "The authenticity of host '{host}' can't be established.\n\nCompare these fingerprints with the ones given by the server administrator. Only continue if you trust this host."
+msgstr "Η αυθεντικότητα του κεντρικού υπολογιστή '{host}' δεν μπορεί να επαληθευτεί.\n\nΣυγκρίνετε αυτά τα αποτυπώματα με αυτά που δίνει ο διαχειριστής του διακομιστή. Συνεχίστε μόνο αν εμπιστεύεστε αυτόν τον κεντρικό υπολογιστή."
+
+#: src/zashterminal
+msgid "Host Key Error"
+msgstr "Σφάλμα κλειδιού κεντρικού υπολογιστή"
+
+#: src/zashterminal
+msgid "Checking host key…"
+msgstr "Έλεγχος κλειδιού κεντρικού υπολογιστή…"
+
+#: src/zashterminal
+msgid "Could not save the host key: {error}"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του κλειδιού κεντρικού υπολογιστή: {error}"

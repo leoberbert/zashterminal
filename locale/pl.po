@@ -9545,3 +9545,139 @@ msgstr "Interpretuj sekwencje ucieczki"
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
 msgstr "\\r \\n \\t \\e \\b \\\\ są wysyłane jako znaki sterujące, a \\p czeka jedną sekundę"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev."
+msgstr "Urządzenie szeregowe musi być ścieżką w /dev."
+
+#: src/zashterminal
+msgid "Invalid baud rate."
+msgstr "Nieprawidłowa szybkość transmisji."
+
+#: src/zashterminal
+msgid "Invalid data bits or stop bits."
+msgstr "Nieprawidłowe bity danych lub bity stopu."
+
+#: src/zashterminal
+msgid "Invalid parity or flow control."
+msgstr "Nieprawidłowa parzystość lub sterowanie przepływem."
+
+#: src/zashterminal
+msgid "Host is required."
+msgstr "Host jest wymagany."
+
+#: src/zashterminal
+msgid "Confirm New Host Keys"
+msgstr "Potwierdź nowe klucze hosta"
+
+#: src/zashterminal
+msgid "Show the fingerprint and ask before trusting an unknown server"
+msgstr "Pokaż odcisk palca i zapytaj przed zaufaniem nieznanemu serwerowi"
+
+#: src/zashterminal
+msgid "Baud Rate"
+msgstr "Szybkość transmisji"
+
+#: src/zashterminal
+msgid "Data Bits"
+msgstr "Bity danych"
+
+#: src/zashterminal
+msgid "Parity"
+msgstr "Parzystość"
+
+#: src/zashterminal
+msgid "Stop Bits"
+msgstr "Bity stopu"
+
+#: src/zashterminal
+msgid "Flow Control"
+msgstr "Sterowanie przepływem"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev, e.g. /dev/ttyUSB0."
+msgstr "Urządzenie szeregowe musi być ścieżką w /dev, np. /dev/ttyUSB0."
+
+#: src/zashterminal
+msgid "Please enter a valid host name or IP address."
+msgstr "Wprowadź prawidłową nazwę hosta lub adres IP."
+
+#: src/zashterminal
+msgid "Local terminal, SSH, Telnet, raw TCP or serial port"
+msgstr "Terminal lokalny, SSH, Telnet, surowe TCP lub port szeregowy"
+
+#: src/zashterminal
+msgid "Serial Port"
+msgstr "Port szeregowy"
+
+#: src/zashterminal
+msgid "Device (e.g. /dev/ttyUSB0)"
+msgstr "Urządzenie (np. /dev/ttyUSB0)"
+
+#: src/zashterminal
+msgid "None"
+msgstr "Brak"
+
+#: src/zashterminal
+msgid "Even"
+msgstr "Parzysta"
+
+#: src/zashterminal
+msgid "Odd"
+msgstr "Nieparzysta"
+
+#: src/zashterminal
+msgid "XON/XOFF (software)"
+msgstr "XON/XOFF (programowe)"
+
+#: src/zashterminal
+msgid "RTS/CTS (hardware)"
+msgstr "RTS/CTS (sprzętowe)"
+
+#: src/zashterminal
+msgid "Telnet"
+msgstr "Telnet"
+
+#: src/zashterminal
+msgid "Raw TCP"
+msgstr "Surowe TCP"
+
+#: src/zashterminal
+msgid "Connection"
+msgstr "Połączenie"
+
+#: src/zashterminal
+msgid "Accept & Save"
+msgstr "Akceptuj & zapisz"
+
+#: src/zashterminal
+msgid "Unknown Host Key"
+msgstr "Nieznany klucz hosta"
+
+#: src/zashterminal
+msgid "Cannot Open Session"
+msgstr "Nie można otworzyć sesji"
+
+#: src/zashterminal
+msgid "Serial device {device} was not found."
+msgstr "Nie znaleziono urządzenia szeregowego {device}."
+
+#: src/zashterminal
+msgid "No permission to use {device}. Add your user to the group that owns it (usually 'dialout' or 'uucp') and log in again."
+msgstr "Brak uprawnień do używania {device}. Dodaj swojego użytkownika do grupy, która jest jego właścicielem (zwykle 'dialout' lub 'uucp') i zaloguj się ponownie."
+
+#: src/zashterminal
+msgid "The authenticity of host '{host}' can't be established.\n\nCompare these fingerprints with the ones given by the server administrator. Only continue if you trust this host."
+msgstr "Nie można zweryfikować autentyczności hosta '{host}'.\n\nPorównaj te odciski palców z podanymi przez administratora serwera. Kontynuuj tylko wtedy, gdy ufasz temu hostowi."
+
+#: src/zashterminal
+msgid "Host Key Error"
+msgstr "Błąd klucza hosta"
+
+#: src/zashterminal
+msgid "Checking host key…"
+msgstr "Sprawdzanie klucza hosta…"
+
+#: src/zashterminal
+msgid "Could not save the host key: {error}"
+msgstr "Nie udało się zapisać klucza hosta: {error}"

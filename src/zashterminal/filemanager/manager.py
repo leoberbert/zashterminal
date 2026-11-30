@@ -188,7 +188,9 @@ class FileManager(GObject.Object):
                 host=host,
                 user=user or "",
             )
-        elif isinstance(info.get("identifier"), SessionItem):
+        elif isinstance(info.get("identifier"), SessionItem) and not info[
+            "identifier"
+        ].is_device():
             self.session_item = info.get("identifier")
         else:
             self.session_item = SessionItem("Local Terminal", session_type="local")

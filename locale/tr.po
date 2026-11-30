@@ -9532,3 +9532,139 @@ msgstr "Kaçış dizilerini yorumla"
 #: src/zashterminal/ui/dialogs/command_manager_dialog.py
 msgid "\\r \\n \\t \\e \\b \\\\ are sent as control characters and \\p waits one second"
 msgstr "\\r \\n \\t \\e \\b \\\\ denetim karakteri olarak gönderilir ve \\p bir saniye bekler"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev."
+msgstr "Seri aygıt /dev altında bir yol olmalıdır."
+
+#: src/zashterminal
+msgid "Invalid baud rate."
+msgstr "Geçersiz baud hızı."
+
+#: src/zashterminal
+msgid "Invalid data bits or stop bits."
+msgstr "Geçersiz veri bitleri veya dur bitleri."
+
+#: src/zashterminal
+msgid "Invalid parity or flow control."
+msgstr "Geçersiz eşlik veya akış denetimi."
+
+#: src/zashterminal
+msgid "Host is required."
+msgstr "Ana makine gerekli."
+
+#: src/zashterminal
+msgid "Confirm New Host Keys"
+msgstr "Yeni Ana Makine Anahtarlarını Onayla"
+
+#: src/zashterminal
+msgid "Show the fingerprint and ask before trusting an unknown server"
+msgstr "Bilinmeyen bir sunucuya güvenmeden önce parmak izini göster ve sor"
+
+#: src/zashterminal
+msgid "Baud Rate"
+msgstr "Baud Hızı"
+
+#: src/zashterminal
+msgid "Data Bits"
+msgstr "Veri Bitleri"
+
+#: src/zashterminal
+msgid "Parity"
+msgstr "Eşlik"
+
+#: src/zashterminal
+msgid "Stop Bits"
+msgstr "Dur Bitleri"
+
+#: src/zashterminal
+msgid "Flow Control"
+msgstr "Akış Denetimi"
+
+#: src/zashterminal
+msgid "Serial device must be a path under /dev, e.g. /dev/ttyUSB0."
+msgstr "Seri aygıt /dev altında bir yol olmalıdır, örn. /dev/ttyUSB0."
+
+#: src/zashterminal
+msgid "Please enter a valid host name or IP address."
+msgstr "Lütfen geçerli bir ana makine adı veya IP adresi girin."
+
+#: src/zashterminal
+msgid "Local terminal, SSH, Telnet, raw TCP or serial port"
+msgstr "Yerel terminal, SSH, Telnet, ham TCP veya seri port"
+
+#: src/zashterminal
+msgid "Serial Port"
+msgstr "Seri Port"
+
+#: src/zashterminal
+msgid "Device (e.g. /dev/ttyUSB0)"
+msgstr "Aygıt (örn. /dev/ttyUSB0)"
+
+#: src/zashterminal
+msgid "None"
+msgstr "Yok"
+
+#: src/zashterminal
+msgid "Even"
+msgstr "Çift"
+
+#: src/zashterminal
+msgid "Odd"
+msgstr "Tek"
+
+#: src/zashterminal
+msgid "XON/XOFF (software)"
+msgstr "XON/XOFF (yazılım)"
+
+#: src/zashterminal
+msgid "RTS/CTS (hardware)"
+msgstr "RTS/CTS (donanım)"
+
+#: src/zashterminal
+msgid "Telnet"
+msgstr "Telnet"
+
+#: src/zashterminal
+msgid "Raw TCP"
+msgstr "Ham TCP"
+
+#: src/zashterminal
+msgid "Connection"
+msgstr "Bağlantı"
+
+#: src/zashterminal
+msgid "Accept & Save"
+msgstr "Kabul Et ve Kaydet"
+
+#: src/zashterminal
+msgid "Unknown Host Key"
+msgstr "Bilinmeyen Ana Makine Anahtarı"
+
+#: src/zashterminal
+msgid "Cannot Open Session"
+msgstr "Oturum Açılamıyor"
+
+#: src/zashterminal
+msgid "Serial device {device} was not found."
+msgstr "{device} seri aygıtı bulunamadı."
+
+#: src/zashterminal
+msgid "No permission to use {device}. Add your user to the group that owns it (usually 'dialout' or 'uucp') and log in again."
+msgstr "{device} aygıtını kullanma izni yok. Kullanıcınızı aygıtın sahibi olan gruba ekleyin (genellikle 'dialout' veya 'uucp') ve yeniden oturum açın."
+
+#: src/zashterminal
+msgid "The authenticity of host '{host}' can't be established.\n\nCompare these fingerprints with the ones given by the server administrator. Only continue if you trust this host."
+msgstr "'{host}' ana makinesinin kimliği doğrulanamıyor.\n\nBu parmak izlerini sunucu yöneticisinin verdikleriyle karşılaştırın. Yalnızca bu ana makineye güveniyorsanız devam edin."
+
+#: src/zashterminal
+msgid "Host Key Error"
+msgstr "Ana Makine Anahtarı Hatası"
+
+#: src/zashterminal
+msgid "Checking host key…"
+msgstr "Ana makine anahtarı denetleniyor…"
+
+#: src/zashterminal
+msgid "Could not save the host key: {error}"
+msgstr "Ana makine anahtarı kaydedilemedi: {error}"
