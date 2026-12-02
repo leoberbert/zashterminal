@@ -1,5 +1,6 @@
 # zashterminal/ui/dialogs/base_dialog.py
 
+import weakref
 from typing import Callable, List, Optional
 
 import gi
@@ -21,20 +22,34 @@ def close_on_escape(window: Gtk.Window) -> None:
     Escape clears the text and the next one closes the window. Search
     entries are hooked when the window is first shown (content built).
     """
-    controller = Gtk.ShortcutController()
-    controller.add_shortcut(
-        Gtk.Shortcut.new(
-            Gtk.ShortcutTrigger.parse_string("Escape"),
-            Gtk.CallbackAction.new(lambda *_a: window.close() or True),
-        )
-    )
+    # Weak reference + plain key controller: a Gtk.CallbackAction closing over
+    # ``window`` created a window -> controller -> action -> closure -> window
+    # cycle whose destroy notify crashed PyGObject (NULL closure) while the
+    # window was being destroyed (issue #122).
+    window_ref = weakref.ref(window)
+
+    def on_key_pressed(_controller, keyval, _keycode, state) -> bool:
+        target = window_ref()
+        if (
+            target is None
+            or keyval != Gdk.KEY_Escape
+            or state & Gtk.accelerator_get_default_mod_mask()
+        ):
+            return Gdk.EVENT_PROPAGATE
+        target.close()
+        return Gdk.EVENT_STOP
+
+    controller = Gtk.EventControllerKey()
+    controller.connect("key-pressed", on_key_pressed)
     window.add_controller(controller)
 
     def on_stop_search(entry: Gtk.SearchEntry) -> None:
         if entry.get_text():
             entry.set_text("")
-        else:
-            window.close()
+            return
+        target = window_ref()
+        if target is not None:
+            target.close()
 
     def hook(widget: Gtk.Widget) -> None:
         if isinstance(widget, Gtk.SearchEntry) and not getattr(
