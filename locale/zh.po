@@ -10110,3 +10110,23 @@ msgstr "{tool} 超时。"
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "已复制:{what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "连接成功。"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "连接在 {seconds} 秒后超时。"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "请输入密码以测试连接。"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH 以代码 {code} 退出，且没有任何错误信息。"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "未安装 sshpass，无法测试密码认证。"

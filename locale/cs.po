@@ -10152,3 +10152,23 @@ msgstr "{tool} vypršel časový limit."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Zkopírováno: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "Připojení bylo úspěšné."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "Časový limit připojení vypršel po {seconds} s."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Zadejte heslo pro otestování připojení."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH skončil s kódem {code} bez chybové zprávy."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass není nainstalován, ověřování heslem nelze otestovat."

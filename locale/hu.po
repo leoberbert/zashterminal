@@ -10173,3 +10173,23 @@ msgstr "A(z) {tool} időtúllépés miatt megszakadt."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Másolva: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "A kapcsolódás sikerült."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "A kapcsolat időtúllépés miatt megszakadt {seconds} másodperc után."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Adja meg a jelszót a kapcsolat teszteléséhez."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "Az SSH {code} kóddal, hibaüzenet nélkül fejeződött be."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "Az sshpass nincs telepítve; a jelszavas hitelesítés nem tesztelhető."

@@ -10164,3 +10164,23 @@ msgstr "{tool} не отговори навреме."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Копирано: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "Връзката е успешна."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "Връзката изтече след {seconds} секунди."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Въведете паролата, за да тествате връзката."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH завърши с код {code} без съобщение за грешка."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass не е инсталиран; удостоверяването с парола не може да се тества."

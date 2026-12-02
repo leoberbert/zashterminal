@@ -911,83 +911,157 @@ class ProcessSpawner:
             )
             return False, str(e)
 
+    # Seconds ssh may take to connect; the subprocess limit leaves room for auth.
+    _TEST_CONNECT_TIMEOUT = 10
+    _TEST_PROCESS_TIMEOUT = 15
+
+    def _build_connection_test_command(
+        self, session: "SessionItem"
+    ) -> Tuple[List[str], Optional[Dict[str, str]]]:
+        """Builds the ssh command used by the "Test Connection" button.
+
+        Mirrors the options of the real connection (ProxyJump, X11, connection
+        mode) so the test fails/succeeds for the same reasons the session would.
+        Returns (command, extra_env). Raises SSHConnectionError when password
+        auth is requested but sshpass is unavailable.
+        """
+        uses_key = session.uses_key_auth()
+        is_network_device = (
+            getattr(session, "ssh_connection_mode", "shell") == "network_device"
+        )
+        ssh_options = {
+            "ConnectTimeout": str(self._TEST_CONNECT_TIMEOUT),
+            "StrictHostKeyChecking": "no",
+            # A test must not modify the user's known_hosts nor print the
+            # "Permanently added ..." warning that buried the real error.
+            "UserKnownHostsFile": "/dev/null",
+            "LogLevel": "ERROR",
+        }
+        if uses_key:
+            # Never prompt: a passphrase/permission problem must fail fast.
+            ssh_options["BatchMode"] = "yes"
+            ssh_options["PasswordAuthentication"] = "no"
+        else:
+            # BatchMode=yes disables password prompts, which would make
+            # sshpass useless and every password test fail. Auth methods are
+            # left at their defaults, exactly like the real connection.
+            ssh_options["NumberOfPasswordPrompts"] = "1"
+        if getattr(session, "x11_forwarding", False) and not is_network_device:
+            ssh_options["ForwardX11"] = "yes"
+            ssh_options["ForwardX11Trusted"] = "yes"
+        proxy_jump = (getattr(session, "proxy_jump", "") or "").strip()
+        if proxy_jump:
+            ssh_options["ProxyJump"] = proxy_jump
+
+        cmd = self.command_builder.build_remote_command(
+            "ssh",
+            hostname=session.host,
+            port=session.port if session.port != 22 else None,
+            username=session.user if session.user else None,
+            key_file=session.auth_value if uses_key and session.auth_value else None,
+            options=ssh_options,
+        )
+        if is_network_device:
+            # Network OSes often have no POSIX shell, so `exit` may fail. Just
+            # authenticate (-v reports it) and let EOF on stdin end the session.
+            cmd.insert(1, "-v")
+        else:
+            if ssh_options.get("ForwardX11") and "-Y" not in cmd:
+                cmd.insert(1, "-Y")
+            cmd.append("exit")
+
+        if not uses_key:
+            if not has_command("sshpass"):
+                raise SSHConnectionError(
+                    session.host,
+                    _("sshpass is not installed, cannot test password authentication."),
+                )
+            # -e reads the password from the environment, keeping it out of `ps`.
+            run_env = os.environ.copy()
+            run_env["SSHPASS"] = session.auth_value
+            return ["sshpass", "-e"] + cmd, run_env
+        return cmd, None
+
+    @staticmethod
+    def _to_text(value: Any) -> str:
+        if isinstance(value, bytes):
+            return value.decode(errors="replace")
+        return value or ""
+
     def test_ssh_connection(self, session: "SessionItem") -> Tuple[bool, str]:
         """
         Tests an SSH connection without spawning a full terminal.
         Returns a tuple of (success, message).
         """
         if not session.is_ssh():
-            return False, "Not an SSH session."
+            return False, _("Not an SSH session.")
 
         try:
             self._validate_ssh_session(session)
-
-            ssh_options = {
-                "BatchMode": "yes",
-                "ConnectTimeout": "10",
-                "StrictHostKeyChecking": "no",
-                "PasswordAuthentication": "no" if session.uses_key_auth() else "yes",
-            }
-            if getattr(session, "x11_forwarding", False):
-                ssh_options["ForwardX11"] = "yes"
-                ssh_options["ForwardX11Trusted"] = "yes"
-            proxy_jump = (getattr(session, "proxy_jump", "") or "").strip()
-            if proxy_jump:
-                ssh_options["ProxyJump"] = proxy_jump
-
-            cmd = self.command_builder.build_remote_command(
-                "ssh",
-                hostname=session.host,
-                port=session.port if session.port != 22 else None,
-                username=session.user if session.user else None,
-                key_file=session.auth_value if session.uses_key_auth() else None,
-                options=ssh_options,
-            )
-            if getattr(session, "x11_forwarding", False) and "-Y" not in cmd:
-                cmd.insert(1, "-Y")
-            cmd.append("exit")
-
-            # Store password for environment variable (won't appear in process list)
-            sshpass_env = None
-            if session.uses_password_auth() and session.auth_value:
-                if has_command("sshpass"):
-                    # Use -e flag to read password from SSHPASS environment variable
-                    # This prevents the password from appearing in the process list
-                    cmd = ["sshpass", "-e"] + cmd
-                    sshpass_env = {"SSHPASS": session.auth_value}
-                else:
-                    return (
-                        False,
-                        "sshpass is not installed, cannot test password authentication.",
-                    )
-
-            self.logger.info(f"Testing SSH connection with command: {' '.join(cmd)}")
-
-            # Merge sshpass_env with current environment if needed
-            run_env = None
-            if sshpass_env:
-                run_env = os.environ.copy()
-                run_env.update(sshpass_env)
-
-            result = subprocess.run(
-                cmd, capture_output=True, text=True, timeout=15, env=run_env
-            )
-
-            if result.returncode == 0:
-                self.logger.info(f"SSH connection test successful for {session.name}")
-                return True, "Connection successful."
-            else:
-                error_message = result.stderr.strip()
-                self.logger.warning(
-                    f"SSH connection test failed for {session.name}: {error_message}"
-                )
-                return False, error_message
-
+            if session.uses_password_auth() and not session.auth_value:
+                return False, _("Please enter the password to test the connection.")
+            cmd, run_env = self._build_connection_test_command(session)
+        except SSHConnectionError as e:
+            return False, getattr(e, "details", {}).get("reason") or str(e)
         except Exception as e:
-            self.logger.error(
-                f"Exception during SSH connection test for {session.name}: {e}"
-            )
+            self.logger.error(f"Could not prepare SSH connection test: {e}")
             return False, str(e)
+
+        is_network_device = (
+            getattr(session, "ssh_connection_mode", "shell") == "network_device"
+        )
+        self.logger.info(
+            f"Testing SSH connection to {session.host}:{session.port} "
+            f"(auth={session.auth_type}, mode={session.ssh_connection_mode})"
+        )
+        try:
+            result = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=self._TEST_PROCESS_TIMEOUT,
+                env=run_env,
+                stdin=subprocess.DEVNULL,
+            )
+            returncode, stderr = result.returncode, self._to_text(result.stderr)
+        except subprocess.TimeoutExpired as e:
+            returncode, stderr = None, self._to_text(e.stderr)
+            if is_network_device and "Authenticated to" in stderr:
+                # Authenticated; the device just keeps its CLI open.
+                return True, _("Connection successful.")
+            self.logger.warning(f"SSH connection test timed out for {session.host}")
+            return False, _("Connection timed out after {seconds} seconds.").format(
+                seconds=self._TEST_PROCESS_TIMEOUT
+            )
+        except Exception as e:
+            self.logger.error(f"Exception during SSH connection test: {e}")
+            return False, str(e)
+
+        if is_network_device and "Authenticated to" in stderr:
+            return True, _("Connection successful.")
+        if returncode == 0:
+            return True, _("Connection successful.")
+
+        if is_network_device:
+            # Drop -v and no-tty noise, keep the meaningful errors.
+            lines = [
+                ln
+                for ln in stderr.splitlines()
+                if not ln.startswith(
+                    ("debug", "Pseudo-terminal will not be allocated", "Warning: Permanently added")
+                )
+            ]
+            stderr = "\n".join(lines)
+        message = stderr.strip()
+        if not message and cmd[0] == "sshpass" and returncode == 5:
+            # sshpass exit 5 = the server rejected the password; ssh prints nothing.
+            message = _("Username or password is incorrect. Please verify your credentials.")
+        elif not message:
+            message = _("SSH exited with code {code} without any error message.").format(
+                code=returncode
+            )
+        self.logger.warning(f"SSH connection test failed for {session.host}: {message}")
+        return False, message
 
     def _validate_ssh_session(self, session: "SessionItem") -> None:
         try:

@@ -10154,3 +10154,23 @@ msgstr "{tool} rann út á tíma."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Afritað: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "Tenging tókst."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "Tenging rann út á tíma eftir {seconds} sekúndur."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Sláðu inn lykilorðið til að prófa tenginguna."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH lauk með kóða {code} án villuboða."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass er ekki uppsett; ekki er hægt að prófa auðkenningu með lykilorði."

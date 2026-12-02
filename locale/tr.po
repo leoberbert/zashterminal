@@ -10155,3 +10155,23 @@ msgstr "{tool} zaman aşımına uğradı."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Kopyalandı: {what}."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "Bağlantı başarılı."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "Bağlantı {seconds} saniye sonra zaman aşımına uğradı."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Bağlantıyı test etmek için parolayı girin."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH, hata mesajı olmadan {code} koduyla sonlandı."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass yüklü değil; parola kimlik doğrulaması test edilemiyor."

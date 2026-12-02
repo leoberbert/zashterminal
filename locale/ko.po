@@ -10112,3 +10112,23 @@ msgstr "{tool} 시간이 초과되었습니다."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "복사됨: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "연결에 성공했습니다."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "{seconds}초 후 연결 시간이 초과되었습니다."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "연결을 테스트하려면 비밀번호를 입력하세요."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH가 오류 메시지 없이 코드 {code}(으)로 종료되었습니다."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass가 설치되어 있지 않아 비밀번호 인증을 테스트할 수 없습니다."
