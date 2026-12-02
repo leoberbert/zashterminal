@@ -10154,3 +10154,23 @@ msgstr "{tool}: isteklo je vrijeme."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Kopirano: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "Veza je uspješna."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "Isteklo je vrijeme veze nakon {seconds} s."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Unesite lozinku za testiranje veze."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH je završio s kodom {code} bez poruke o pogrešci."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass nije instaliran; provjera autentikacije lozinkom nije moguća."

@@ -55,6 +55,9 @@ class SessionEditDialog(BaseDialog):
         super().__init__(parent_window, title, default_width=700, default_height=720)
 
         self.session_store = session_store
+        self._test_in_progress = False
+        self._test_token = 0
+        self.testing_dialog = None
         self.folder_store = folder_store
         self.position = position
         self._settings_manager = settings_manager
@@ -1653,14 +1656,23 @@ class SessionEditDialog(BaseDialog):
             self.logger.error(f"File dialog response handling failed: {e}")
 
     def _on_test_connection_clicked(self, button) -> None:
+        if self._test_in_progress:
+            return
         try:
-            test_session = self._create_session_from_fields()
-            if not test_session:
+            self._clear_validation_errors()
+            if not self._validate_ssh_connection_fields():
                 self._show_error_dialog(
-                    _("Validation Error"),
-                    _("Please fill in all required SSH fields first."),
+                    _("SSH Validation Error"),
+                    _("SSH configuration errors:\n{}").format(
+                        "\n".join(self._validation_errors)
+                    ),
                 )
                 return
+            test_session = self._create_session_from_fields()
+            self._test_in_progress = True
+            self._test_token += 1
+            token = self._test_token
+            self.test_button.set_sensitive(False)
             self.testing_dialog = Adw.MessageDialog(
                 transient_for=self,
                 title=_("Testing Connection..."),
@@ -1668,50 +1680,79 @@ class SessionEditDialog(BaseDialog):
                     host=test_session.host
                 ),
             )
+            self.testing_dialog.add_response("cancel", _("Cancel"))
+            self.testing_dialog.connect("response", self._on_testing_dialog_response)
             spinner = Gtk.Spinner(spinning=True, halign=Gtk.Align.CENTER, margin_top=12)
             self.testing_dialog.set_extra_child(spinner)
             self.testing_dialog.present()
-            thread = threading.Thread(
-                target=self._run_test_in_thread, args=(test_session,)
-            )
-            thread.start()
+            threading.Thread(
+                target=self._run_test_in_thread,
+                args=(test_session, token),
+                daemon=True,
+            ).start()
         except Exception as e:
             self.logger.error(f"Test connection setup failed: {e}")
-            if hasattr(self, "testing_dialog"):
-                self.testing_dialog.close()
+            self._finish_test_ui()
             self._show_error_dialog(
                 _("Test Connection Error"),
                 _("Failed to start connection test: {}").format(e),
             )
 
-    def _create_session_from_fields(self) -> Optional[SessionItem]:
-        if (
-            not self.host_entry.get_text().strip()
-            or not self.user_entry.get_text().strip()
-        ):
-            return None
-        if self.auth_combo.get_selected() == 0 and not self.key_path_entry.get_text().strip():
-            return None
+    def _finish_test_ui(self) -> None:
+        """Re-enables the button and dismisses the progress dialog."""
+        self._test_in_progress = False
+        self.test_button.set_sensitive(True)
+        dialog = getattr(self, "testing_dialog", None)
+        self.testing_dialog = None
+        if dialog is not None:
+            dialog.close()
+
+    def _on_testing_dialog_response(self, dialog, response) -> None:
+        """User cancelled: ignore the (still running) test's result."""
+        if self._test_in_progress and dialog is getattr(self, "testing_dialog", None):
+            self._test_token += 1
+            self._test_in_progress = False
+            self.testing_dialog = None
+            self.test_button.set_sensitive(True)
+
+    def _create_session_from_fields(self) -> SessionItem:
+        """Builds a throwaway SSH session mirroring the dialog's connection fields."""
+        is_key = self.auth_combo.get_selected() == 0
+        is_network_device = bool(
+            self.ssh_mode_combo and self.ssh_mode_combo.get_selected() == 1
+        )
         return SessionItem(
             name="Test Connection",
             session_type="ssh",
             host=self.host_entry.get_text().strip(),
             user=self.user_entry.get_text().strip(),
             port=int(self.port_entry.get_value()),
-            auth_type="key" if self.auth_combo.get_selected() == 0 else "password",
+            auth_type="key" if is_key else "password",
             auth_value=self._get_auth_value(),
+            proxy_jump=self.proxy_jump_entry.get_text().strip()
+            if getattr(self, "proxy_jump_entry", None)
+            else "",
+            x11_forwarding=bool(
+                self.x11_switch and self.x11_switch.get_active() and not is_network_device
+            ),
+            ssh_connection_mode="network_device" if is_network_device else "shell",
         )
 
-    def _run_test_in_thread(self, test_session: SessionItem):
+    def _run_test_in_thread(self, test_session: SessionItem, token: int):
         # Lazy import to defer loading until actually testing connection
         from ...terminal.spawner import get_spawner
-        spawner = get_spawner()
-        success, message = spawner.test_ssh_connection(test_session)
-        GLib.idle_add(self._on_test_finished, success, message)
+        try:
+            success, message = get_spawner().test_ssh_connection(test_session)
+        except Exception as e:
+            self.logger.error(f"Connection test crashed: {e}")
+            success, message = False, str(e)
+        GLib.idle_add(self._on_test_finished, success, message, token)
 
-    def _on_test_finished(self, success: bool, message: str):
-        if hasattr(self, "testing_dialog"):
-            self.testing_dialog.close()
+    def _on_test_finished(self, success: bool, message: str, token: int):
+        # Cancelled by the user or dialog closed meanwhile: drop the result.
+        if token != self._test_token or not self.get_visible():
+            return False
+        self._finish_test_ui()
         if success:
             result_dialog = Adw.MessageDialog(
                 transient_for=self,
@@ -2062,7 +2103,8 @@ class SessionEditDialog(BaseDialog):
         else:
             widget.remove_css_class("error")
 
-    def _validate_ssh_fields(self) -> bool:
+    def _validate_ssh_connection_fields(self) -> bool:
+        """Host and credential checks (shared with the Test Connection button)."""
         valid = True
         if not self._validate_required_field(self.host_entry, _("Host")):
             valid = False
@@ -2075,6 +2117,12 @@ class SessionEditDialog(BaseDialog):
                 self.host_entry.add_css_class("error")
                 self._validation_errors.append(e.user_message)
                 valid = False
+        if not self.user_entry.get_text().strip():
+            self.user_entry.add_css_class("error")
+            self._validation_errors.append(_("Username is required for SSH sessions"))
+            valid = False
+        else:
+            self.user_entry.remove_css_class("error")
         if self.auth_combo.get_selected() == 0:
             key_path = self.key_path_entry.get_text().strip()
             if not key_path:
@@ -2091,6 +2139,10 @@ class SessionEditDialog(BaseDialog):
                     self.key_path_entry.add_css_class("error")
                     self._validation_errors.append(e.user_message)
                     valid = False
+        return valid
+
+    def _validate_ssh_fields(self) -> bool:
+        valid = self._validate_ssh_connection_fields()
         if self.post_login_switch and self.post_login_entry:
             if (
                 self.post_login_switch.get_active()

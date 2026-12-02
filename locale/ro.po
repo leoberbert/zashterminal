@@ -10174,3 +10174,23 @@ msgstr "{tool} a expirat."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Copiat: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "Conectare reușită."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "Conexiunea a expirat după {seconds} secunde."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Introdu parola pentru a testa conexiunea."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH s-a încheiat cu codul {code} fără niciun mesaj de eroare."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass nu este instalat; autentificarea cu parolă nu poate fi testată."

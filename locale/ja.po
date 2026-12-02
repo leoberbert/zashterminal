@@ -10115,3 +10115,23 @@ msgstr "{tool} がタイムアウトしました。"
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "コピーしました: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "接続に成功しました。"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "{seconds} 秒後に接続がタイムアウトしました。"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "接続をテストするにはパスワードを入力してください。"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH はエラーメッセージなしにコード {code} で終了しました。"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass がインストールされていないため、パスワード認証をテストできません。"

@@ -10131,3 +10131,23 @@ msgstr "הזמן הקצוב של {tool} פג."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "הועתק: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "החיבור הצליח."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "החיבור חרג ממגבלת הזמן לאחר {seconds} שניות."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "הזינו את הסיסמה כדי לבדוק את החיבור."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH הסתיים עם קוד {code} ללא הודעת שגיאה."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass אינו מותקן; לא ניתן לבדוק אימות באמצעות סיסמה."

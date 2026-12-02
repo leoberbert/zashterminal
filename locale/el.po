@@ -10184,3 +10184,23 @@ msgstr "Το {tool} έληξε χρονικά."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Αντιγράφηκε: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "Η σύνδεση ήταν επιτυχής."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "Η σύνδεση έληξε μετά από {seconds} δευτερόλεπτα."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Εισαγάγετε τον κωδικό πρόσβασης για να δοκιμάσετε τη σύνδεση."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "Το SSH τερματίστηκε με κωδικό {code} χωρίς μήνυμα σφάλματος."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "Το sshpass δεν είναι εγκατεστημένο· δεν είναι δυνατή η δοκιμή ταυτοποίησης με κωδικό."

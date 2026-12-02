@@ -10195,3 +10195,23 @@ msgstr "Zeitüberschreitung bei {tool}."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Kopiert: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "Verbindung erfolgreich."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "Zeitüberschreitung der Verbindung nach {seconds} Sekunden."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Geben Sie das Passwort ein, um die Verbindung zu testen."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH wurde mit Code {code} ohne Fehlermeldung beendet."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass ist nicht installiert; die Passwortauthentifizierung kann nicht getestet werden."

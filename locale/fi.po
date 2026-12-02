@@ -10162,3 +10162,23 @@ msgstr "{tool} aikakatkaistiin."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Kopioitu: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "Yhteys onnistui."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "Yhteys aikakatkaistiin {seconds} sekunnin jälkeen."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Anna salasana yhteyden testaamiseksi."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH päättyi koodilla {code} ilman virheilmoitusta."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass ei ole asennettu; salasanatodennusta ei voi testata."

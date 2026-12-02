@@ -10166,3 +10166,23 @@ msgstr "{tool} is verlopen (time-out)."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Gekopieerd: {what}"
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "Verbinding geslaagd."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "Time-out van de verbinding na {seconds} seconden."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Voer het wachtwoord in om de verbinding te testen."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH is beëindigd met code {code} zonder foutmelding."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass is niet geïnstalleerd; wachtwoordauthenticatie kan niet worden getest."

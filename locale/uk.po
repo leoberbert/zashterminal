@@ -10155,3 +10155,23 @@ msgstr "Час очікування {tool} вичерпано."
 #: src/zashterminal
 msgid "{what} copied."
 msgstr "Скопійовано: {what}."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection successful."
+msgstr "Підключення успішне."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Connection timed out after {seconds} seconds."
+msgstr "Час очікування підключення минув через {seconds} с."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "Please enter the password to test the connection."
+msgstr "Введіть пароль для перевірки підключення."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "SSH exited with code {code} without any error message."
+msgstr "SSH завершився з кодом {code} без повідомлення про помилку."
+
+#: src/zashterminal/terminal/spawner.py
+msgid "sshpass is not installed, cannot test password authentication."
+msgstr "sshpass не встановлено; перевірити автентифікацію за паролем неможливо."
