@@ -233,22 +233,13 @@ class PreferencesDialog(Adw.Window):
         body.append(self._build_sidebar())
         body.append(self._build_content())
 
-        shortcuts = Gtk.ShortcutController()
-        shortcuts.add_shortcut(
-            Gtk.Shortcut.new(
-                Gtk.ShortcutTrigger.parse_string("<Control>k"),
-                Gtk.CallbackAction.new(self._focus_search),
-            )
-        )
-        shortcuts.add_shortcut(
-            Gtk.Shortcut.new(
-                Gtk.ShortcutTrigger.parse_string("Escape"),
-                Gtk.CallbackAction.new(self._on_escape),
-            )
-        )
-        # Bubble phase so an open dropdown popover closes first; the focused
-        # search entry consumes Escape itself (see _on_stop_search).
-        self.add_controller(shortcuts)
+        # Plain key controller instead of Gtk.CallbackAction (whose closure
+        # notify crashed PyGObject on window destroy, issue #122). Bubble phase
+        # so an open dropdown popover closes first; the focused search entry
+        # consumes Escape itself (see _on_stop_search).
+        key_controller = Gtk.EventControllerKey()
+        key_controller.connect("key-pressed", self._on_key_pressed)
+        self.add_controller(key_controller)
 
     def _build_sidebar(self) -> Gtk.Box:
         sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -454,6 +445,16 @@ class PreferencesDialog(Adw.Window):
         )
         self.preview_column.append(self._preview)
         self.preview_column.append(self._swatches)
+
+    def _on_key_pressed(self, _controller, keyval, _keycode, state) -> bool:
+        mods = state & Gtk.accelerator_get_default_mod_mask()
+        if keyval == Gdk.KEY_Escape and not mods:
+            self._on_escape()
+            return Gdk.EVENT_STOP
+        if keyval in (Gdk.KEY_k, Gdk.KEY_K) and mods == Gdk.ModifierType.CONTROL_MASK:
+            self._focus_search()
+            return Gdk.EVENT_STOP
+        return Gdk.EVENT_PROPAGATE
 
     def _focus_search(self, *_args) -> bool:
         self.search_entry.grab_focus()
