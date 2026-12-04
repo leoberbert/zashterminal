@@ -10132,3 +10132,7 @@ msgstr "SSH가 오류 메시지 없이 코드 {code}(으)로 종료되었습니�
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "sshpass가 설치되어 있지 않아 비밀번호 인증을 테스트할 수 없습니다."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old}을(를) 더 이상 사용할 수 없습니다. {new}(으)로 전환했습니다."

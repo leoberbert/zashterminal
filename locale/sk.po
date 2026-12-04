@@ -10178,3 +10178,7 @@ msgstr "SSH skončil s kódom {code} bez chybovej správy."
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "sshpass nie je nainštalovaný, overenie heslom nie je možné otestovať."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old} už nie je dostupný. Prepnuté na {new}."

@@ -10175,3 +10175,7 @@ msgstr "SSH, hata mesajı olmadan {code} koduyla sonlandı."
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "sshpass yüklü değil; parola kimlik doğrulaması test edilemiyor."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old} artık kullanılamıyor. {new} modeline geçildi."

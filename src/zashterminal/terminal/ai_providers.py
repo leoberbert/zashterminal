@@ -56,7 +56,7 @@ PROVIDERS: Tuple[AIProvider, ...] = (
     AIProvider("xai", "xAI (Grok)", API_OPENAI, "https://api.x.ai/v1", "grok-4.7"),
     AIProvider("mistral", "Mistral AI", API_OPENAI, "https://api.mistral.ai/v1", "mistral-small-latest"),
     AIProvider("deepseek", "DeepSeek", API_OPENAI, "https://api.deepseek.com", "deepseek-flash"),
-    AIProvider("groq", "Groq", API_OPENAI, "https://api.groq.com/openai/v1", "llama-3.1-8b-instant"),
+    AIProvider("groq", "Groq", API_OPENAI, "https://api.groq.com/openai/v1", "openai/gpt-oss-20b"),
     AIProvider("perplexity", "Perplexity", API_OPENAI, "https://api.perplexity.ai", "sonar"),
     AIProvider(
         "together", "Together AI", API_OPENAI, "https://api.together.xyz/v1",
@@ -76,6 +76,13 @@ PROVIDERS: Tuple[AIProvider, ...] = (
 
 _BY_ID = {p.id: p for p in PROVIDERS}
 
+# Models a provider has shut down, mapped to the provider's recommended
+# replacement: provider id -> {retired model id: replacement}.
+RETIRED_MODELS: Dict[str, Dict[str, str]] = {
+    # Groq shut down llama-3.1-8b-instant on 2026-08-16.
+    "groq": {"llama-3.1-8b-instant": "openai/gpt-oss-20b"},
+}
+
 
 def get_provider(provider_id: str) -> Optional[AIProvider]:
     return _BY_ID.get((provider_id or "").strip())
@@ -83,6 +90,17 @@ def get_provider(provider_id: str) -> Optional[AIProvider]:
 
 def provider_label(provider: AIProvider) -> str:
     return _("Other (custom)") if provider.id == CUSTOM_ID else provider.label
+
+
+def replace_retired_model(provider_id: str, model: str) -> str:
+    """Return the replacement for a retired *model*, or *model* unchanged."""
+    return RETIRED_MODELS.get(provider_id, {}).get(model, model)
+
+
+def resolve_model(provider: AIProvider, saved: str) -> str:
+    """Model to use for *provider*: the saved one (retired ids replaced) or its default."""
+    saved = (saved or "").strip()
+    return replace_retired_model(provider.id, saved) if saved else provider.default_model
 
 
 @dataclass
@@ -132,7 +150,7 @@ def build_config(get: Getter) -> ProviderConfig:
         api=api,
         base_url=base_url.rstrip("/"),
         api_key=_text(get, "ai_assistant_api_key"),
-        model=_text(get, "ai_assistant_model") or provider.default_model,
+        model=resolve_model(provider, _text(get, "ai_assistant_model")),
         extra_headers=headers,
     )
 

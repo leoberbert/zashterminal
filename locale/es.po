@@ -10201,3 +10201,7 @@ msgstr "SSH terminó con el código {code} sin ningún mensaje de error."
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "sshpass no está instalado; no se puede probar la autenticación por contraseña."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old} ya no está disponible. Se cambió a {new}."

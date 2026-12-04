@@ -10130,3 +10130,7 @@ msgstr "SSH 以代码 {code} 退出，且没有任何错误信息。"
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "未安装 sshpass，无法测试密码认证。"
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old} 已不再可用。已切换到 {new}。"

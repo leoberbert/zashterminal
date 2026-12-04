@@ -10174,3 +10174,7 @@ msgstr "SSH lauk með kóða {code} án villuboða."
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "sshpass er ekki uppsett; ekki er hægt að prófa auðkenningu með lykilorði."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old} er ekki lengur í boði. Skipt yfir í {new}."

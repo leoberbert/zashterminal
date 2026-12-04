@@ -268,7 +268,8 @@ class DefaultSettings:
             # AI Assistant
             "ai_assistant_enabled": False,
             "ai_assistant_provider": "groq",
-            "ai_assistant_model": "llama-3.1-8b-instant",
+            # Empty: each provider falls back to its own default model.
+            "ai_assistant_model": "",
             "ai_assistant_api_key": "",
             "ai_openrouter_site_url": "",
             "ai_openrouter_site_name": "",

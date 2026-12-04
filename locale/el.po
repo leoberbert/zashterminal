@@ -10204,3 +10204,7 @@ msgstr "Το SSH τερματίστηκε με κωδικό {code} χωρίς μ
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "Το sshpass δεν είναι εγκατεστημένο· δεν είναι δυνατή η δοκιμή ταυτοποίησης με κωδικό."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "Το {old} δεν είναι πλέον διαθέσιμο. Έγινε αλλαγή σε {new}."

@@ -10193,3 +10193,7 @@ msgstr "Az SSH {code} kóddal, hibaüzenet nélkül fejeződött be."
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "Az sshpass nincs telepítve; a jelszavas hitelesítés nem tesztelhető."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "A(z) {old} már nem érhető el. Átváltva erre: {new}."

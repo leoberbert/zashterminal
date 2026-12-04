@@ -10151,3 +10151,7 @@ msgstr "SSH הסתיים עם קוד {code} ללא הודעת שגיאה."
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "sshpass אינו מותקן; לא ניתן לבדוק אימות באמצעות סיסמה."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old} אינו זמין עוד. עברנו אל {new}."

@@ -10172,3 +10172,7 @@ msgstr "SSH skončil s kódem {code} bez chybové zprávy."
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "sshpass není nainstalován, ověřování heslem nelze otestovat."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old} již není dostupný. Přepnuto na {new}."
