@@ -306,6 +306,7 @@ class ZashTerminalApp(Adw.Application):
         "select-all",
         "clear-session",
         "toggle-sidebar",
+        "toggle-rail",
         "toggle-file-manager",
         "toggle-search",
         "show-command-manager",

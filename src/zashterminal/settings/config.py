@@ -353,6 +353,7 @@ class DefaultSettings:
                 "quit": "<Control><Shift>q",
                 "new-window": "<Control><Shift>n",
                 "toggle-sidebar": "<Control><Shift>h",
+                "toggle-rail": "<Control><Shift>s",
                 "show-command-manager": "<Control><Shift>m",
                 "zoom-in": "<Control>plus",
                 "zoom-out": "<Control>minus",

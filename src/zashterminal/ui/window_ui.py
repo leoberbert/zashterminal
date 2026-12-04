@@ -774,9 +774,10 @@ class WindowUIBuilder:
     def _set_rail_visible(self, visible: bool, save: bool = True) -> None:
         self.activity_rail.set_visible(visible)
         self.rail_toggle_button.set_active(visible)
-        self.tooltip_helper.add_tooltip(
+        self.tooltip_helper.add_tooltip_with_shortcut(
             self.rail_toggle_button,
             _("Hide Side Bar") if visible else _("Show Side Bar"),
+            "toggle-rail",
         )
         if save:
             self.settings_manager.set("activity_rail_visible", visible)
