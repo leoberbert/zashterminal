@@ -699,16 +699,16 @@ class ZashTerminalApp(Adw.Application):
             self._background_requested = True
             self._update_resident_hold()
             GLib.idle_add(self._prewarm_for_first_window, priority=GLib.PRIORITY_LOW)
-            return 0
+        else:
 
-        def run() -> None:
-            self._process_and_execute_args(arguments, cwd_uri)
-            # Mark that we've already presented window to avoid duplicate present() in _on_activate
-            self._window_already_presented = True
-            self.activate()
+            def run() -> None:
+                self._process_and_execute_args(arguments, cwd_uri)
+                # Mark that we've already presented window to avoid duplicate present() in _on_activate
+                self._window_already_presented = True
+                self.activate()
 
-        self._after_unlock(run)
-        return 0
+            self._after_unlock(run)
+        return 0  # NOSONAR: the exit status Gio expects; the work is deferred
 
     def _convert_file_uri_to_path(self, path: Optional[str]) -> Optional[str]:
         """Convert local file:// URIs from desktop launchers into filesystem paths."""

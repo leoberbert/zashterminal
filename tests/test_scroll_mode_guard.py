@@ -62,9 +62,49 @@ class ScrollModeGuardTests(unittest.TestCase):
 
         a, b = Widget(), Widget()
         ScrollModeGuard.for_terminal(a).feed(b"\x1b[?1000h")
-        self.assertIs(ScrollModeGuard.for_terminal(a), ScrollModeGuard.for_terminal(a))
-        self.assertTrue(ScrollModeGuard.for_terminal(a).mouse_tracking)
+        first = ScrollModeGuard.for_terminal(a)
+        again = ScrollModeGuard.for_terminal(a)
+        self.assertIs(first, again)
+        self.assertTrue(again.mouse_tracking)
         self.assertFalse(ScrollModeGuard.for_terminal(b).mouse_tracking)
+
+
+class WheelProbeTests(unittest.TestCase):
+    """wheel_reaches_application() with a stand-in terminal (no widgets)."""
+
+    class Term:
+        def __init__(self, cursor=None, error=None):
+            self._cursor, self._error = cursor, error
+
+        def get_cursor(self):
+            if self._error:
+                raise self._error
+            return self._cursor
+
+    @staticmethod
+    def cursor(name):
+        cursor = MagicMock()
+        cursor.get_name.return_value = name
+        return cursor
+
+    def test_default_arrow_means_the_app_tracks_the_mouse(self):
+        term = self.Term(self.cursor("default"))
+        self.assertTrue(ScrollModeGuard.wheel_reaches_application(term))
+
+    def test_text_cursor_or_none_do_not(self):
+        for cursor in (self.cursor("text"), self.cursor("none"), None):
+            self.assertFalse(
+                ScrollModeGuard.wheel_reaches_application(self.Term(cursor))
+            )
+
+    def test_a_failing_probe_counts_as_not_tracking(self):
+        term = self.Term(error=RuntimeError("widget gone"))
+        self.assertFalse(ScrollModeGuard.wheel_reaches_application(term))
+
+    def test_the_guard_wins_over_the_cursor(self):
+        term = self.Term(self.cursor("text"))
+        ScrollModeGuard.for_terminal(term).feed(b"\x1b[?1002h")
+        self.assertTrue(ScrollModeGuard.wheel_reaches_application(term))
 
 
 class TerminalScrollRoutingTests(unittest.TestCase):

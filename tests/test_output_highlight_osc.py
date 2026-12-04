@@ -2,25 +2,31 @@
 
 import unittest
 
-try:
-    import regex  # noqa: F401  (optional "performance" extra; the highlighter needs it)
-except ImportError:
-    raise unittest.SkipTest("the optional `regex` module is not installed")
-
-from zashterminal.terminal.highlighter.output import get_output_highlighter
+from zashterminal.terminal.highlighter.constants import drop_matches_in_osc
 
 ESC = "\x1b"
 ST = ESC + "\\"
 
 
-class HighlightSkipsOscTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.h = get_output_highlighter()
+def _highlight(line, words=("error", "failed", "failure", "success")):
+    """Wrap every word in color codes the way the highlighter would, minus OSC spans."""
+    matches = []
+    for word in words:
+        start = line.find(word)
+        while start != -1:
+            matches.append((start, start + len(word), f"{ESC}[31m"))
+            start = line.find(word, start + 1)
+    kept = sorted(drop_matches_in_osc(line, matches))
+    out, last = [], 0
+    for start, end, color in kept:
+        out += [line[last:start], color, line[start:end], f"{ESC}[0m"]
+        last = end
+    return "".join(out) + line[last:]
 
+
+class HighlightSkipsOscTests(unittest.TestCase):
     def hl(self, line):
-        # Not highlight_line(): it re-takes a non-reentrant lock it already holds.
-        return self.h._apply_highlighting_to_line(line, self.h._global_rules)
+        return _highlight(line)
 
     def test_osc_payload_with_keyword_is_untouched(self):
         osc = f"{ESC}]3008;end=1;exit=failure;status=1{ST}"
@@ -46,6 +52,25 @@ class HighlightSkipsOscTests(unittest.TestCase):
 
     def test_plain_line_still_highlighted(self):
         self.assertIn(f"{ESC}[", self.hl("plain error here"))
+
+
+try:
+    import regex  # noqa: F401  (optional "performance" extra)
+except ImportError:
+    regex = None
+
+
+@unittest.skipIf(regex is None, "the optional `regex` module is not installed")
+class RealHighlighterSkipsOscTests(unittest.TestCase):
+    def test_osc_payload_is_untouched_but_text_is_highlighted(self):
+        from zashterminal.terminal.highlighter.output import get_output_highlighter
+
+        h = get_output_highlighter()
+        osc = f"{ESC}]3008;end=1;exit=failure;status=1{ST}"
+        # Not highlight_line(): it re-takes a non-reentrant lock it already holds.
+        out = h._apply_highlighting_to_line(osc + "prompt error $ ", h._global_rules)
+        self.assertTrue(out.startswith(osc))
+        self.assertIn(f"{ESC}[", out[len(osc):])
 
 
 if __name__ == "__main__":

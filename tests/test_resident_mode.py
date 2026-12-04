@@ -125,3 +125,104 @@ class ForwardingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InstanceClientUnitTests(unittest.TestCase):
+    """Cover the client without a session bus."""
+
+    def test_is_instance_running_reads_the_name_owner_reply(self):
+        from unittest.mock import patch
+
+        for owned in (True, False):
+            bus = MagicMock()
+            bus.call_sync.return_value.unpack.return_value = (owned,)
+            with patch(
+                "zashterminal.utils.instance_client.Gio.bus_get_sync", return_value=bus
+            ):
+                self.assertEqual(is_instance_running("org.example.App"), owned)
+
+    def test_is_instance_running_is_false_without_a_bus(self):
+        from unittest.mock import patch
+
+        from gi.repository import GLib
+
+        with patch(
+            "zashterminal.utils.instance_client.Gio.bus_get_sync",
+            side_effect=GLib.Error("no bus"),
+        ):
+            self.assertFalse(is_instance_running("org.example.App"))
+
+    def test_nothing_is_forwarded_when_no_instance_is_running(self):
+        from unittest.mock import patch
+
+        with patch(
+            "zashterminal.utils.instance_client.is_instance_running", return_value=False
+        ):
+            self.assertIsNone(forward_to_running_instance("org.example.App", ["z"]))
+
+    def _forward(self, *, register=True, remote=True, register_error=None):
+        from unittest.mock import patch
+
+        from zashterminal.utils import instance_client as ic
+
+        with patch.object(ic, "is_instance_running", return_value=True), patch.object(
+            ic._ForwardingApplication, "register", side_effect=register_error,
+            return_value=register,
+        ), patch.object(
+            ic._ForwardingApplication, "get_is_remote", return_value=remote
+        ), patch.object(ic._ForwardingApplication, "run", return_value=7) as run:
+            return forward_to_running_instance("org.example.App", ["z", "-w", "/x"]), run
+
+    def test_remote_instance_gets_the_arguments_and_its_status_is_returned(self):
+        status, run = self._forward()
+        self.assertEqual(status, 7)
+        run.assert_called_once_with(["z", "-w", "/x"])
+
+    def test_becoming_primary_by_race_falls_back_to_a_normal_start(self):
+        status, run = self._forward(remote=False)
+        self.assertIsNone(status)
+        run.assert_not_called()
+
+    def test_failed_registration_falls_back_to_a_normal_start(self):
+        from gi.repository import GLib
+
+        status, _run = self._forward(register_error=GLib.Error("boom"))
+        self.assertIsNone(status)
+
+    def _platform_data(self, env, app_id, clear=False):
+        from unittest.mock import patch
+
+        from gi.repository import GLib
+
+        from zashterminal.utils.instance_client import _ForwardingApplication
+
+        builder = GLib.VariantBuilder.new(GLib.VariantType.new("a{sv}"))
+        with patch.dict(os.environ, env, clear=clear):
+            _ForwardingApplication.do_add_platform_data(
+                _ForwardingApplication(application_id=app_id), builder
+            )
+        return builder.end().unpack()
+
+    def test_activation_token_is_passed_to_the_running_instance(self):
+        data = self._platform_data(
+            {"XDG_ACTIVATION_TOKEN": "tok", "DESKTOP_STARTUP_ID": "sid"},
+            "org.example.Tok",
+        )
+        self.assertEqual(data["activation-token"], "tok")
+        self.assertEqual(data["desktop-startup-id"], "sid")
+
+    def test_without_token_nothing_extra_is_sent(self):
+        env = {
+            k: v
+            for k, v in os.environ.items()
+            if k not in ("XDG_ACTIVATION_TOKEN", "DESKTOP_STARTUP_ID")
+        }
+        data = self._platform_data(env, "org.example.NoTok", clear=True)
+        self.assertNotIn("activation-token", data)
+        self.assertNotIn("desktop-startup-id", data)
+
+    def test_a_late_primary_application_rejects_the_command_line(self):
+        from zashterminal.utils.instance_client import _ForwardingApplication
+
+        app = _ForwardingApplication(application_id="org.example.Late")
+        self.assertEqual(app.do_command_line(MagicMock()), 1)

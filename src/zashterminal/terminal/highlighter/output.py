@@ -15,7 +15,7 @@ import regex as re_engine
 from ...settings.highlights import HighlightRule, get_highlight_manager
 from ...utils.logger import get_logger
 
-from .constants import ANSI_RESET, ANSI_COLOR_PATTERN, OSC_SPAN_PATTERN
+from .constants import ANSI_RESET, ANSI_COLOR_PATTERN, drop_matches_in_osc
 from .rules import (
     CompiledRule,
     LiteralKeywordRule,
@@ -613,15 +613,9 @@ class OutputHighlighter:
             return line
 
         # Never wrap part of an OSC sequence in color codes (see OSC_SPAN_PATTERN).
-        if "\x1b]" in line:
-            osc_spans = [m.span() for m in OSC_SPAN_PATTERN.finditer(line)]
-            matches[:] = [
-                m
-                for m in matches
-                if not any(m[0] < o_end and m[1] > o_start for o_start, o_end in osc_spans)
-            ]
-            if not matches:
-                return line
+        matches[:] = drop_matches_in_osc(line, matches)
+        if not matches:
+            return line
 
         # Sort by start position, then by length (longer first)
         matches.sort(key=lambda m: (m[0], -(m[1] - m[0])))
