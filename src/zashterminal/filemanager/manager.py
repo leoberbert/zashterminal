@@ -22,6 +22,7 @@ from ..helpers import create_themed_popover_menu
 from ..sessions.models import SessionItem
 from ..terminal.manager import TerminalManager as TerminalManagerType
 from ..utils.icons import icon_button, icon_image
+from ..utils.launcher import launch_app, launch_path
 from ..utils.logger import get_logger
 from ..utils.security import InputSanitizer, ensure_secure_directory_permissions
 from ..utils.tooltip_helper import get_tooltip_helper
@@ -3223,13 +3224,13 @@ class FileManager(GObject.Object):
                     f"Could not find default app info for {local_path}: {e}"
                 )
                 app_info = None
-        try:
-            if app_info:
-                app_info.launch([local_gio_file], None)
-            else:
-                subprocess.Popen(["xdg-open", str(local_path)])
-        except Exception as e:
-            self.logger.error(f"Failed to open local file {local_path}: {e}")
+        opened = (
+            launch_app(app_info, [local_gio_file])
+            if app_info
+            else launch_path(local_path)
+        )
+        if not opened:
+            self.logger.error(f"Failed to open local file {local_path}")
             self.parent_window.toast_overlay.add_toast(
                 Adw.Toast(title=_("Failed to open file."))
             )
@@ -3248,9 +3249,9 @@ class FileManager(GObject.Object):
             app_info = Gio.AppInfo.get_default_for_type(content_type, False)
 
         if app_info:
-            app_info.launch([local_gio_file], None)
+            launch_app(app_info, [local_gio_file])
         else:
-            subprocess.Popen(["xdg-open", str(local_path)])
+            launch_path(local_path)
 
         edit_key = (self.session_item.name, remote_path)
 

@@ -14,6 +14,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, GObject, Graphene, Gtk, Pango
 from ...settings.config import APP_TITLE, APP_VERSION, ISSUE_URL, WEBSITE
 from ...settings.manager import SettingsManager
 from ...utils.icons import icon_image, set_image_from_icon
+from ...utils.launcher import launch_uri
 from ...utils.logger import get_logger
 from ...utils.translation_utils import _
 from .preferences_preview import SchemeSwatchesCard, TerminalPreviewCard
@@ -1465,10 +1466,7 @@ class PreferencesDialog(Adw.Window):
         )
 
     def _open_uri(self, uri: str) -> None:
-        try:
-            Gio.AppInfo.launch_default_for_uri(uri, None)
-        except GLib.Error as exc:
-            self.logger.error(f"Failed to open {uri}: {exc}")
+        launch_uri(uri)
 
     def _activate_app_action(self, name: str) -> None:
         parent = self.get_transient_for()
