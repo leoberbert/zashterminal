@@ -2,6 +2,11 @@
 
 import unittest
 
+try:
+    import regex  # noqa: F401  (optional "performance" extra; the highlighter needs it)
+except ImportError:
+    raise unittest.SkipTest("the optional `regex` module is not installed")
+
 from zashterminal.terminal.highlighter.output import get_output_highlighter
 
 ESC = "\x1b"
