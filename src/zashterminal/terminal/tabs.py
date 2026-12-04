@@ -23,6 +23,7 @@ from ..utils.translation_utils import _
 from .device_command import startup_command_for
 from .manager import TerminalManager
 from .registry import LIVE_TERMINAL_STATUSES
+from .scroll_mode_guard import ScrollModeGuard
 
 if TYPE_CHECKING:
     from ..filemanager.manager import FileManager
@@ -614,6 +615,14 @@ class TabManager:
 
             vadjustment = scrolled_window.get_vadjustment()
             if not vadjustment:
+                return Gdk.EVENT_PROPAGATE
+
+            # Hand the wheel to the application when it asked for mouse events
+            # (tmux "mouse on", less --mouse, fzf ...) or when there is no
+            # history to scroll (alternate screen): VTE then forwards it.
+            if ScrollModeGuard.wheel_reaches_application(terminal) or (
+                vadjustment.get_upper() - vadjustment.get_page_size() <= 0
+            ):
                 return Gdk.EVENT_PROPAGATE
 
             event = controller.get_current_event()

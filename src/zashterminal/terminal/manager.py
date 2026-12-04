@@ -47,6 +47,7 @@ from .registry import (
     TerminalRegistry,
     TerminalState,
 )
+from .scroll_mode_guard import ScrollModeGuard
 
 from ._lazy import (
     create_terminal_menu as _create_terminal_menu,
@@ -1655,6 +1656,8 @@ class TerminalManager(
     def clear_terminal(self, terminal: Vte.Terminal):
         try:
             terminal.reset(True, True)
+            # VTE turns mouse tracking off on reset; mirror that.
+            ScrollModeGuard.for_terminal(terminal).reset()
 
             def _send_newline():
                 try:
