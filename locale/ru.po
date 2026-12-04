@@ -10175,3 +10175,15 @@ msgstr "sshpass не установлен; проверить аутентифи
 #: src/zashterminal/ui/dialogs/ai_config_dialog.py
 msgid "{old} is no longer available. Switched to {new}."
 msgstr "{old} больше недоступна. Выполнено переключение на {new}."
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Keep Running in the Background"
+msgstr "Работать в фоновом режиме"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Stay alive after the last window closes, so the next launch opens almost instantly. Quit with Ctrl+Shift+Q."
+msgstr "Остаётся запущенным после закрытия последнего окна, поэтому следующий запуск почти мгновенный. Выход: Ctrl+Shift+Q."
+
+#: src/zashterminal/utils/cli_args.py
+msgid "Start without a window and keep running, so the next launch opens instantly (e.g. from your session autostart)"
+msgstr "Запуск без окна с продолжением работы, чтобы следующий запуск был мгновенным (например, из автозапуска сеанса)"

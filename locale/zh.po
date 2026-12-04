@@ -10134,3 +10134,15 @@ msgstr "未安装 sshpass，无法测试密码认证。"
 #: src/zashterminal/ui/dialogs/ai_config_dialog.py
 msgid "{old} is no longer available. Switched to {new}."
 msgstr "{old} 已不再可用。已切换到 {new}。"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Keep Running in the Background"
+msgstr "在后台保持运行"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Stay alive after the last window closes, so the next launch opens almost instantly. Quit with Ctrl+Shift+Q."
+msgstr "关闭最后一个窗口后仍保持运行，使下次启动几乎瞬间完成。使用 Ctrl+Shift+Q 退出。"
+
+#: src/zashterminal/utils/cli_args.py
+msgid "Start without a window and keep running, so the next launch opens instantly (e.g. from your session autostart)"
+msgstr "无窗口启动并保持运行，使下次启动瞬间完成（例如通过会话自动启动）"

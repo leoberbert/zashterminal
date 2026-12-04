@@ -10155,3 +10155,15 @@ msgstr "sshpass אינו מותקן; לא ניתן לבדוק אימות באמ�
 #: src/zashterminal/ui/dialogs/ai_config_dialog.py
 msgid "{old} is no longer available. Switched to {new}."
 msgstr "{old} אינו זמין עוד. עברנו אל {new}."
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Keep Running in the Background"
+msgstr "המשך לרוץ ברקע"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Stay alive after the last window closes, so the next launch opens almost instantly. Quit with Ctrl+Shift+Q."
+msgstr "נשאר פעיל לאחר סגירת החלון האחרון, כך שההפעלה הבאה כמעט מיידית. יציאה עם Ctrl+Shift+Q."
+
+#: src/zashterminal/utils/cli_args.py
+msgid "Start without a window and keep running, so the next launch opens instantly (e.g. from your session autostart)"
+msgstr "הפעלה ללא חלון והמשך ריצה, כך שההפעלה הבאה מיידית (למשל מההפעלה האוטומטית של ההפעלה)"

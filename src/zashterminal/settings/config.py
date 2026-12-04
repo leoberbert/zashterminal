@@ -225,6 +225,9 @@ class DefaultSettings:
             "mouse_autohide": True,
             "cursor_blink": 0,
             "new_instance_behavior": "new_tab",
+            # Keep the process alive after the last window closes, so the next
+            # launch skips interpreter, GTK and icon-theme start-up.
+            "resident_mode": False,
             "use_login_shell": False,
             "session_restore_policy": "never",
             # Check GitHub for newer versions on startup (env ZASHTERMINAL_DISABLE_AUTO_UPDATE=1 overrides).

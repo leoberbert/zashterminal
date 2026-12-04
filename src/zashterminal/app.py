@@ -79,6 +79,8 @@ class ZashTerminalApp(Adw.Application):
         self._update_finish_handled_terminals: set[int] = set()
         self._initialized = False
         self._shutting_down = False
+        self._background_requested = False
+        self._resident_held = False
 
         self.connect("startup", self._on_startup)
         self.connect("activate", self._on_activate)
@@ -143,6 +145,8 @@ class ZashTerminalApp(Adw.Application):
             GLib.timeout_add(1000, self._log_crypto_status)
 
             self._initialized = True
+            self.settings_manager.add_change_listener(self._on_resident_setting_changed)
+            self._update_resident_hold()
             self._update_manager = UpdateManager()
             self.logger.info("All essential subsystems initialized successfully")
             return True
@@ -152,6 +156,47 @@ class ZashTerminalApp(Adw.Application):
                 e, "application initialization", "zashterminal.app", reraise=True
             )
             return False
+
+    def _on_resident_setting_changed(self, key: str, _old, _new) -> None:
+        if key == "resident_mode":
+            self._update_resident_hold()
+
+    def _update_resident_hold(self) -> None:
+        """Keep the process alive without windows while resident mode is wanted.
+
+        Wanted by the "resident_mode" setting or by a ``--background`` launch.
+        The next launch is then forwarded to this process instead of starting
+        another one (see utils.instance_client).
+        """
+        wanted = self._background_requested or bool(
+            self.settings_manager and self.settings_manager.get("resident_mode", False)
+        )
+        if wanted and not self._resident_held:
+            self.hold()
+            self._resident_held = True
+            self.logger.info("Resident mode on: staying alive after the last window.")
+        elif not wanted and self._resident_held:
+            self.release()
+            self._resident_held = False
+            self.logger.info("Resident mode off.")
+
+    def _prewarm_for_first_window(self) -> bool:
+        """Do the one-time work of the first window while nobody is waiting.
+
+        Importing the window modules and the first icon-theme lookup are most of
+        what the first window costs; later windows reuse both.
+        """
+        try:
+            from gi.repository import Gdk
+
+            from .window import ZashTerminalWindow  # noqa: F401
+
+            display = Gdk.Display.get_default()
+            if display is not None:
+                Gtk.IconTheme.get_for_display(display).has_icon("window-close-symbolic")
+        except Exception as e:
+            self.logger.debug(f"Prewarm failed: {e}")
+        return GLib.SOURCE_REMOVE
 
     def _log_crypto_status(self) -> bool:
         """Log crypto status after startup (deferred to avoid blocking startup)."""
@@ -647,6 +692,13 @@ class ZashTerminalApp(Adw.Application):
         except Exception as e:
             self.logger.debug(f"Could not read command line cwd: {e}")
         self.logger.info(f"Processing command line: {arguments}, cwd={cwd_uri}")
+
+        if parse_launch_cli_args(arguments)["background"]:
+            # Service start: no window (and no passphrase prompt until one is needed).
+            self._background_requested = True
+            self._update_resident_hold()
+            GLib.idle_add(self._prewarm_for_first_window, priority=GLib.PRIORITY_LOW)
+            return 0
 
         def run() -> None:
             self._process_and_execute_args(arguments, cwd_uri)

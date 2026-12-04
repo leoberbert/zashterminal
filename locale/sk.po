@@ -10182,3 +10182,15 @@ msgstr "sshpass nie je nainštalovaný, overenie heslom nie je možné otestova�
 #: src/zashterminal/ui/dialogs/ai_config_dialog.py
 msgid "{old} is no longer available. Switched to {new}."
 msgstr "{old} už nie je dostupný. Prepnuté na {new}."
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Keep Running in the Background"
+msgstr "Bežať na pozadí"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Stay alive after the last window closes, so the next launch opens almost instantly. Quit with Ctrl+Shift+Q."
+msgstr "Zostane spustený po zatvorení posledného okna, takže ďalšie spustenie je takmer okamžité. Ukončenie: Ctrl+Shift+Q."
+
+#: src/zashterminal/utils/cli_args.py
+msgid "Start without a window and keep running, so the next launch opens instantly (e.g. from your session autostart)"
+msgstr "Spustí sa bez okna a zostane bežať, takže ďalšie spustenie je okamžité (napr. z automatického spustenia relácie)"

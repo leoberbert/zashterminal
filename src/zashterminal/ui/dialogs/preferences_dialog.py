@@ -759,6 +759,19 @@ class PreferencesDialog(Adw.Window):
         )
         self._register_row(startup_group, instance_behavior_row)
 
+        resident_row = Adw.SwitchRow(
+            title=_("Keep Running in the Background"),
+            subtitle=_(
+                "Stay alive after the last window closes, so the next launch opens almost instantly. Quit with Ctrl+Shift+Q."
+            ),
+        )
+        resident_row.set_active(self.settings_manager.get("resident_mode", False))
+        resident_row.connect(
+            "notify::active",
+            lambda r, _p: self._on_setting_changed("resident_mode", r.get_active()),
+        )
+        self._register_row(startup_group, resident_row)
+
         interface_group = self._make_group(page, _("Interface"))
 
         self.auto_hide_sidebar_row = Adw.SwitchRow(

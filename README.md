@@ -401,6 +401,7 @@ zashterminal [options] [directory]
 | `--no-close-after-execute` | Keep the shell open after `--execute` |
 | `--ssh [USER@]HOST` | Open an SSH session |
 | `--new-window` | Force a new window |
+| `--background` | Start without a window and keep running (see below) |
 
 ```bash
 zashterminal ~/projects
@@ -408,6 +409,13 @@ zashterminal -e htop
 zashterminal --ssh user@server.example.com
 zashterminal --no-close-after-execute -e "ls -la"
 ```
+
+### Instant launches (resident mode)
+
+A cold start loads Python, GTK, libadwaita and the icon theme, which takes more than a second. With a resident instance, every later launch is forwarded to it before any of that loads and opens in about 0.3 s.
+
+- Turn on **Preferences → General → Keep Running in the Background**: the process stays alive after the last window closes (quit with `Ctrl+Shift+Q`), or
+- start it at login without a window, and the first window is warmed up too. For niri: `spawn-at-startup "zashterminal" "--background"`. For other sessions, autostart `zashterminal --background`.
 
 ---
 

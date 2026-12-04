@@ -97,6 +97,18 @@ def main() -> int:
                 file=sys.stderr,
             )
 
+    # A running instance (e.g. resident) takes the launch over D-Bus; this skips
+    # the GTK/libadwaita imports and the whole app start-up.
+    try:
+        from .settings.config import APP_ID
+        from .utils.instance_client import forward_to_running_instance
+
+        forwarded = forward_to_running_instance(APP_ID, sys.argv)
+        if forwarded is not None:
+            return forwarded
+    except Exception as e:
+        print(f"Warning: could not forward to the running instance: {e}", file=sys.stderr)
+
     logger = logger_mod.get_logger("zashterminal.main")
 
     try:
