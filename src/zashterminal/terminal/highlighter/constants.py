@@ -58,6 +58,11 @@ SGR_RESET_LINE_PATTERN = re.compile(r'^\x1b\(B\x1b\[m\s*$')
 # Pre-compiled pattern for stripping OSC (Operating System Command) sequences
 OSC_SEQ_PATTERN = re.compile(r"\x1b\][0-9]+;[^\x07\x1b]*[\x07]")
 
+# An OSC from ESC ] to BEL or ST (ESC \), or one cut off at the end of the line.
+# Highlight matches must never overlap one: an ESC inside an OSC aborts it in VTE
+# and the rest of its payload is drawn as text.
+OSC_SPAN_PATTERN = re.compile(r"\x1b\].*?(?:\x07|\x1b\\|$)")
+
 # Pre-compiled pattern for stripping all ANSI/OSC sequences (for input processing)
 ALL_ESCAPE_SEQ_PATTERN = re.compile(r"\x1b\[[^a-zA-Z]*[a-zA-Z]|\x1b\].*?\x07")
 
