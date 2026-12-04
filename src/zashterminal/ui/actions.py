@@ -71,6 +71,7 @@ class WindowActions:
             "add-session-root": self.add_session_root,
             "add-folder-root": self.add_folder_root,
             "toggle-sidebar": self.toggle_sidebar_action,
+            "toggle-rail": self.toggle_rail_action,
             "toggle-file-manager": self.toggle_file_manager,
             "toggle-search": self.toggle_search,
             "toggle-broadcast": self.toggle_broadcast,
@@ -413,6 +414,11 @@ class WindowActions:
         self.window.toggle_sidebar_button.set_active(
             not self.window.toggle_sidebar_button.get_active()
         )
+
+    def toggle_rail_action(self, *_args):
+        """Show or hide the activity rail (the header "Side Bar" button)."""
+        button = self.window.ui_builder.rail_toggle_button
+        button.set_active(not button.get_active())
 
     def toggle_file_manager(self, *_args):
         self.window.file_manager_button.set_active(

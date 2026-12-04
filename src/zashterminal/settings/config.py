@@ -35,7 +35,7 @@ class AppConstants:
 
     APP_ID = "org.leoberbert.zashterminal"
     APP_TITLE = "Terminal Zash"
-    APP_VERSION = "0.8.56"
+    APP_VERSION = "0.8.57"
     DEVELOPER_NAME = "Leonardo Berbert"
     DEVELOPER_TEAM = ["Leonardo Berbert"]
     COPYRIGHT = "© 2025 Leonardo Berbert"
@@ -225,6 +225,9 @@ class DefaultSettings:
             "mouse_autohide": True,
             "cursor_blink": 0,
             "new_instance_behavior": "new_tab",
+            # Keep the process alive after the last window closes, so the next
+            # launch skips interpreter, GTK and icon-theme start-up.
+            "resident_mode": False,
             "use_login_shell": False,
             "session_restore_policy": "never",
             # Check GitHub for newer versions on startup (env ZASHTERMINAL_DISABLE_AUTO_UPDATE=1 overrides).
@@ -268,7 +271,8 @@ class DefaultSettings:
             # AI Assistant
             "ai_assistant_enabled": False,
             "ai_assistant_provider": "groq",
-            "ai_assistant_model": "llama-3.1-8b-instant",
+            # Empty: each provider falls back to its own default model.
+            "ai_assistant_model": "",
             "ai_assistant_api_key": "",
             "ai_openrouter_site_url": "",
             "ai_openrouter_site_name": "",
@@ -349,6 +353,7 @@ class DefaultSettings:
                 "quit": "<Control><Shift>q",
                 "new-window": "<Control><Shift>n",
                 "toggle-sidebar": "<Control><Shift>h",
+                "toggle-rail": "<Control><Shift>s",
                 "show-command-manager": "<Control><Shift>m",
                 "zoom-in": "<Control>plus",
                 "zoom-out": "<Control>minus",

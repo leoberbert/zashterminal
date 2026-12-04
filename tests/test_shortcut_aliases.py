@@ -51,3 +51,14 @@ class ShortcutAliasTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SideBarShortcutTests(unittest.TestCase):
+    def test_side_bar_toggle_has_a_unique_default_shortcut_that_is_applied(self):
+        from zashterminal.app import ZashTerminalApp
+        from zashterminal.settings.config import DefaultSettings
+
+        shortcuts = DefaultSettings.get_defaults()["shortcuts"]
+        self.assertEqual(shortcuts["toggle-rail"], "<Control><Shift>s")
+        self.assertEqual(list(shortcuts.values()).count(shortcuts["toggle-rail"]), 1)
+        self.assertIn("toggle-rail", ZashTerminalApp.WINDOW_SHORTCUT_ACTIONS)

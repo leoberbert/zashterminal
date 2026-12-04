@@ -10132,3 +10132,19 @@ msgstr "SSH가 오류 메시지 없이 코드 {code}(으)로 종료되었습니�
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "sshpass가 설치되어 있지 않아 비밀번호 인증을 테스트할 수 없습니다."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old}을(를) 더 이상 사용할 수 없습니다. {new}(으)로 전환했습니다."
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Keep Running in the Background"
+msgstr "백그라운드에서 계속 실행"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Stay alive after the last window closes, so the next launch opens almost instantly. Quit with Ctrl+Shift+Q."
+msgstr "마지막 창을 닫아도 계속 실행되어 다음 실행이 거의 즉시 열립니다. 종료는 Ctrl+Shift+Q."
+
+#: src/zashterminal/utils/cli_args.py
+msgid "Start without a window and keep running, so the next launch opens instantly (e.g. from your session autostart)"
+msgstr "창 없이 시작하여 계속 실행하므로 다음 실행이 즉시 열립니다(예: 세션 자동 시작에서)"

@@ -1724,11 +1724,12 @@ class ZashTerminalWindow(WindowSearchBroadcastMixin, Adw.ApplicationWindow):
         self._pending_drop_attempts = 0
 
     def _on_quit_application_requested(self) -> None:
-        """Handle quit request from tab manager."""
-        if app := self.get_application():
-            app.quit()
-        else:
-            self.destroy()
+        """Close this window after its last shell exited.
+
+        Only this window goes away; GTK ends the application when the final
+        window closes, so other windows keep running.
+        """
+        self.destroy()
 
     def _update_file_manager_transparency(self):
         """Update transparency for all file managers and AI panel when settings change."""

@@ -10175,3 +10175,19 @@ msgstr "SSH, hata mesajı olmadan {code} koduyla sonlandı."
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "sshpass yüklü değil; parola kimlik doğrulaması test edilemiyor."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old} artık kullanılamıyor. {new} modeline geçildi."
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Keep Running in the Background"
+msgstr "Arka planda çalışmaya devam et"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Stay alive after the last window closes, so the next launch opens almost instantly. Quit with Ctrl+Shift+Q."
+msgstr "Son pencere kapandıktan sonra da çalışır, böylece sonraki açılış neredeyse anında olur. Çıkış: Ctrl+Shift+Q."
+
+#: src/zashterminal/utils/cli_args.py
+msgid "Start without a window and keep running, so the next launch opens instantly (e.g. from your session autostart)"
+msgstr "Pencere olmadan başlar ve çalışmaya devam eder, böylece sonraki açılış anında olur (ör. oturum otomatik başlatmasından)"

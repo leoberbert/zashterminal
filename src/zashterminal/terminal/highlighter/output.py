@@ -15,7 +15,7 @@ import regex as re_engine
 from ...settings.highlights import HighlightRule, get_highlight_manager
 from ...utils.logger import get_logger
 
-from .constants import ANSI_RESET, ANSI_COLOR_PATTERN
+from .constants import ANSI_RESET, ANSI_COLOR_PATTERN, drop_matches_in_osc
 from .rules import (
     CompiledRule,
     LiteralKeywordRule,
@@ -609,6 +609,11 @@ class OutputHighlighter:
                     self.logger.debug(f"Rule pattern matching failed: {e}")
                 continue
 
+        if not matches:
+            return line
+
+        # Never wrap part of an OSC sequence in color codes (see OSC_SPAN_PATTERN).
+        matches[:] = drop_matches_in_osc(line, matches)
         if not matches:
             return line
 

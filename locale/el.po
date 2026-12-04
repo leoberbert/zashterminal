@@ -10204,3 +10204,19 @@ msgstr "Το SSH τερματίστηκε με κωδικό {code} χωρίς μ
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "Το sshpass δεν είναι εγκατεστημένο· δεν είναι δυνατή η δοκιμή ταυτοποίησης με κωδικό."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "Το {old} δεν είναι πλέον διαθέσιμο. Έγινε αλλαγή σε {new}."
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Keep Running in the Background"
+msgstr "Εκτέλεση στο παρασκήνιο"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Stay alive after the last window closes, so the next launch opens almost instantly. Quit with Ctrl+Shift+Q."
+msgstr "Παραμένει ενεργό μετά το κλείσιμο του τελευταίου παραθύρου, ώστε η επόμενη εκκίνηση να είναι σχεδόν άμεση. Έξοδος με Ctrl+Shift+Q."
+
+#: src/zashterminal/utils/cli_args.py
+msgid "Start without a window and keep running, so the next launch opens instantly (e.g. from your session autostart)"
+msgstr "Εκκίνηση χωρίς παράθυρο και συνέχιση εκτέλεσης, ώστε η επόμενη εκκίνηση να είναι άμεση (π.χ. από την αυτόματη εκκίνηση συνεδρίας)"

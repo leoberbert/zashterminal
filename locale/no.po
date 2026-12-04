@@ -10184,3 +10184,19 @@ msgstr "SSH avsluttet med kode {code} uten noen feilmelding."
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "sshpass er ikke installert; passordautentisering kan ikke testes."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old} er ikke lenger tilgjengelig. Byttet til {new}."
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Keep Running in the Background"
+msgstr "Kjør i bakgrunnen"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Stay alive after the last window closes, so the next launch opens almost instantly. Quit with Ctrl+Shift+Q."
+msgstr "Forblir aktiv etter at det siste vinduet lukkes, slik at neste oppstart er nesten umiddelbar. Avslutt med Ctrl+Shift+Q."
+
+#: src/zashterminal/utils/cli_args.py
+msgid "Start without a window and keep running, so the next launch opens instantly (e.g. from your session autostart)"
+msgstr "Start uten vindu og fortsett å kjøre, slik at neste oppstart er umiddelbar (f.eks. fra øktens autostart)"

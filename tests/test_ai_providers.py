@@ -120,6 +120,32 @@ class AIProvidersTests(unittest.TestCase):
         self.assertEqual(cfg.model, ap.get_provider("anthropic").default_model)
         self.assertEqual(cfg.api, ap.API_ANTHROPIC)
 
+    def test_groq_default_is_not_retired(self):
+        groq = ap.get_provider("groq")
+        self.assertEqual(groq.default_model, "openai/gpt-oss-20b")
+        for provider in ap.PROVIDERS:
+            self.assertNotIn(provider.default_model, ap.RETIRED_MODELS.get(provider.id, {}))
+
+    def test_retired_model_is_replaced_only_for_its_provider(self):
+        def cfg(provider, model):
+            settings = {"ai_assistant_provider": provider, "ai_assistant_model": model}
+            return ap.build_config(lambda k, d=None: settings.get(k, d))
+
+        self.assertEqual(cfg("groq", "llama-3.1-8b-instant").model, "openai/gpt-oss-20b")
+        self.assertEqual(cfg("groq", "llama-3.3-70b-versatile").model, "llama-3.3-70b-versatile")
+        self.assertEqual(cfg("local", "llama-3.1-8b-instant").model, "llama-3.1-8b-instant")
+
+    def test_empty_saved_model_uses_each_providers_own_default(self):
+        for provider in ("groq", "gemini", "anthropic"):
+            settings = {"ai_assistant_provider": provider, "ai_assistant_model": ""}
+            cfg = ap.build_config(lambda k, d=None: settings.get(k, d))
+            self.assertEqual(cfg.model, ap.get_provider(provider).default_model)
+
+    def test_global_model_setting_has_no_provider_specific_default(self):
+        from zashterminal.settings.config import DefaultSettings
+
+        self.assertEqual(DefaultSettings.get_defaults()["ai_assistant_model"], "")
+
     # -- wire formats ----------------------------------------------------------
 
     def test_openai_compatible_request_and_stream(self):

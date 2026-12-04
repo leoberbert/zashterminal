@@ -2,7 +2,6 @@
 """URL/hyperlink detection, click handling, and command-line analysis."""
 
 import re
-import subprocess
 from typing import Optional
 from urllib.parse import urlparse
 
@@ -14,6 +13,7 @@ from gi.repository import Gdk, Gtk, Vte
 from ..helpers import is_valid_url
 from ..settings.config import PROMPT_TERMINATOR_PATTERN
 from ..utils.dead_keys import resolve_dead_key
+from ..utils.launcher import launch_uri
 from ._lazy import (
     ANSI_ESCAPE_PATTERN as _ANSI_ESCAPE_PATTERN,
     get_highlight_manager as _get_highlight_manager,
@@ -539,12 +539,8 @@ class TerminalUrlMixin:
 
             self.logger.info(f"Opening hyperlink: {uri}")
 
-            subprocess.run(["xdg-open", uri], check=True, timeout=10)
-            return True
+            return launch_uri(uri)
 
-        except subprocess.TimeoutExpired:
-            self.logger.error(f"Timeout opening hyperlink: {uri}")
-            return False
         except Exception as e:
             self.logger.error(f"Failed to open hyperlink '{uri}': {e}")
             return False

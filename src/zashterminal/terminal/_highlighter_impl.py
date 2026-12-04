@@ -65,6 +65,7 @@ if TYPE_CHECKING:
 
 # Import OutputHighlighter from its own module
 from .highlighter.output import OutputHighlighter, get_output_highlighter
+from .scroll_mode_guard import ScrollModeGuard
 
 # Import ShellInputHighlighter from its own module
 from .highlighter.shell_input import ShellInputHighlighter, get_shell_input_highlighter
@@ -678,6 +679,8 @@ class HighlightedTerminalProxy:
             if self._has_incomplete_escape(data):
                 self._partial_line_buffer = data
                 return True  # Wait for next chunk
+
+            ScrollModeGuard.for_terminal(term).feed(data)
 
             # Processing logic - skip alt screen check on small packets
             if data_len > 10:

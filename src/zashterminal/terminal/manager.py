@@ -4,7 +4,6 @@ import json
 import os
 import pathlib
 import signal
-import subprocess
 import threading
 import time
 from typing import Any, Callable, Dict, List, Optional, Union
@@ -24,6 +23,7 @@ from ..settings.manager import SettingsManager
 from ..utils.exceptions import (
     TerminalCreationError,
 )
+from ..utils.launcher import launch_uri
 from ..utils.logger import get_logger, log_terminal_event
 from ..utils.osc7_tracker import OSC7Info, get_osc7_tracker
 from ..utils.platform import get_environment_manager, get_platform_info
@@ -47,6 +47,7 @@ from .registry import (
     TerminalRegistry,
     TerminalState,
 )
+from .scroll_mode_guard import ScrollModeGuard
 
 from ._lazy import (
     create_terminal_menu as _create_terminal_menu,
@@ -1041,7 +1042,8 @@ class TerminalManager(
         try:
             directory.mkdir(parents=True, exist_ok=True)
             uri = Gio.File.new_for_path(str(directory)).get_uri()
-            Gio.AppInfo.launch_default_for_uri(uri, None)
+            if not launch_uri(uri):
+                raise RuntimeError("no handler could be launched")
         except Exception as exc:
             self.logger.warning(f"Could not open log folder '{directory}': {exc}")
             self._toast(_("Could not open the log folder."))
@@ -1654,6 +1656,8 @@ class TerminalManager(
     def clear_terminal(self, terminal: Vte.Terminal):
         try:
             terminal.reset(True, True)
+            # VTE turns mouse tracking off on reset; mirror that.
+            ScrollModeGuard.for_terminal(terminal).reset()
 
             def _send_newline():
                 try:

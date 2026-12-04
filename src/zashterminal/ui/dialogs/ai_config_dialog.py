@@ -20,6 +20,7 @@ from ...terminal.ai_providers import (
     LOCAL_ID,
     PROVIDERS,
     provider_label,
+    resolve_model,
 )
 from ...utils.logger import get_logger
 from ...utils.translation_utils import _
@@ -197,10 +198,20 @@ class AIConfigDialog(Adw.PreferencesWindow):
             # A model id only makes sense for the provider it belongs to.
             self.model_row.set_text(provider.default_model)
         else:
-            self.model_row.set_text(
-                self.settings_manager.get("ai_assistant_model", "")
-                or provider.default_model
-            )
+            saved = self.settings_manager.get("ai_assistant_model", "") or ""
+            model = resolve_model(provider, saved)
+            self.model_row.set_text(model)
+            if saved and model != saved:
+                # The saved model was retired by the provider: persist the swap.
+                self.settings_manager.set("ai_assistant_model", model)
+                self.emit("setting-changed", "ai_assistant_model", model)
+                toast = Adw.Toast(
+                    title=_("{old} is no longer available. Switched to {new}.").format(
+                        old=saved, new=model
+                    )
+                )
+                toast.set_timeout(5)
+                self.add_toast(toast)
         self._loading = False
 
         self.base_url_row.set_visible(is_local or is_custom)

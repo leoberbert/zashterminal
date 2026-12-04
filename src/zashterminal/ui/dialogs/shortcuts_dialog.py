@@ -58,6 +58,7 @@ SHORTCUT_DATA = [
     {
         "group_title": _("Application &amp; Window"),
         "shortcuts": [
+            ("toggle-rail", _("Show Side Bar")),
             ("toggle-sidebar", _("Sessions Panel")),
             ("toggle-file-manager", _("File Manager")),
             ("show-command-manager", _("Command Manager")),

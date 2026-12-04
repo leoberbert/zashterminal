@@ -29,6 +29,7 @@ class LaunchArgs(TypedDict):
     ssh_target: Optional[str]
     close_after_execute: bool
     force_new_window: bool
+    background: bool
 
 
 def _identity(message: str) -> str:
@@ -184,6 +185,14 @@ def build_argument_parser(gettext: Optional[Gettext] = None) -> argparse.Argumen
     parser.add_argument(
         "--new-window", action="store_true", help=_("Force opening a new window")
     )
+    parser.add_argument(
+        "--background",
+        action="store_true",
+        help=_(
+            "Start without a window and keep running, so the next launch opens "
+            "instantly (e.g. from your session autostart)"
+        ),
+    )
     return parser
 
 
@@ -226,6 +235,7 @@ def parse_launch_cli_args(
     ssh_target: Optional[str] = None
     close_after_execute: Optional[bool] = None
     force_new_window = False
+    background = False
 
     i = 1
     execute_index = None
@@ -262,6 +272,8 @@ def parse_launch_cli_args(
                 ssh_target = converted
         elif arg == "--new-window":
             force_new_window = True
+        elif arg == "--background":
+            background = True
         elif arg in {"-d", "--debug", "-v", "--version", "-h", "--help"}:
             # Handled before GTK / by argparse help path — ignore for launch.
             pass
@@ -292,6 +304,7 @@ def parse_launch_cli_args(
         "ssh_target": ssh_target,
         "close_after_execute": bool(close_after_execute),
         "force_new_window": force_new_window,
+        "background": background,
     }
 
 

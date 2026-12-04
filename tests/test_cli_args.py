@@ -131,6 +131,7 @@ class ParserDriftTests(unittest.TestCase):
             "--ssh",
             "--convert-to-ssh",
             "--new-window",
+            "--background",
             "--no-close-after-execute",
             "--close-after-execute",
             "-w",

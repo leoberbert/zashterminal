@@ -10182,3 +10182,19 @@ msgstr "SSH päättyi koodilla {code} ilman virheilmoitusta."
 #: src/zashterminal/terminal/spawner.py
 msgid "sshpass is not installed, cannot test password authentication."
 msgstr "sshpass ei ole asennettu; salasanatodennusta ei voi testata."
+
+#: src/zashterminal/ui/dialogs/ai_config_dialog.py
+msgid "{old} is no longer available. Switched to {new}."
+msgstr "{old} ei ole enää saatavilla. Vaihdettu malliin {new}."
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Keep Running in the Background"
+msgstr "Pidä käynnissä taustalla"
+
+#: src/zashterminal/ui/dialogs/preferences_dialog.py
+msgid "Stay alive after the last window closes, so the next launch opens almost instantly. Quit with Ctrl+Shift+Q."
+msgstr "Pysyy käynnissä viimeisen ikkunan sulkemisen jälkeen, jolloin seuraava käynnistys on lähes välitön. Lopeta: Ctrl+Shift+Q."
+
+#: src/zashterminal/utils/cli_args.py
+msgid "Start without a window and keep running, so the next launch opens instantly (e.g. from your session autostart)"
+msgstr "Käynnistä ilman ikkunaa ja jatka suoritusta, jolloin seuraava käynnistys on välitön (esim. istunnon automaattikäynnistyksestä)"
