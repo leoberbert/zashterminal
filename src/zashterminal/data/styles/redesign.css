@@ -60,7 +60,10 @@
    around the card is painted like the terminal by ThemeEngine, floating it
    stays clear. WindowUI toggles .floating / .zash-sidebar-floating.
    Left margin 0: the rail's own margin already gives the gap. */
-overlay-split-view.zash-split > widget.sidebar-pane {
+/* .zash-side-pane is set by WindowUI on the split view's pane: libadwaita
+   names it .sidebar-pane docked, and .background (older) or .overlay-pane
+   (newer, window background) while floating. */
+overlay-split-view.zash-split > widget.zash-side-pane {
     background: none;
     box-shadow: none;
 }

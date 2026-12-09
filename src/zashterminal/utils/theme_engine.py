@@ -429,7 +429,7 @@ class ThemeEngine:
         .zash-statusbar-column,
         .file-manager-column,
         .terminal-content-paned > separator,
-        overlay-split-view.zash-split:not(.zash-sidebar-floating) > widget.sidebar-pane {{
+        overlay-split-view.zash-split:not(.zash-sidebar-floating) > widget.zash-side-pane {{
             background-color: {bg};
             background-image: none;
         }}
