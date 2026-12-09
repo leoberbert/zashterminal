@@ -1,7 +1,15 @@
 name: Sync Version
 
+# Release chain: push to main -> Tests -> Sync Version (this file) -> Publish AUR.
+# The bump (and so the AUR publication) only happens after the Tests workflow
+# passed on the exact commit that was pushed to main. A manual run
+# (workflow_dispatch) skips that gate on purpose.
 on:
-  push:
+  workflow_run:
+    workflows:
+      - Tests
+    types:
+      - completed
     branches:
       - main
   workflow_dispatch:
@@ -23,14 +31,25 @@ on:
 permissions:
   contents: write
 
+# One bump at a time; a newer tested commit waits instead of racing.
+concurrency:
+  group: sync-version
+  cancel-in-progress: false
+
 jobs:
   sync-version:
-    if: github.actor != 'github-actions[bot]'
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          # Bump exactly the commit the tests passed on (not whatever main is now).
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -61,4 +80,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add src/zashterminal/settings/config.py pyproject.toml default.nix PKGBUILD scripts/sync_version.py
           git commit -m "Bump version to ${{ steps.sync.outputs.version }}"
-          git push
+          # Detached at the tested commit: fast-forward main only if it has not moved.
+          git push origin HEAD:main
