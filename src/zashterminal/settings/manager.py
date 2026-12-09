@@ -1131,8 +1131,14 @@ class SettingsManager:
                 }}
                 """)
             else:
+                # The main header is a floating card: only its window handle
+                # takes the header color; the bar around it is painted like
+                # the terminal (ThemeEngine._get_surface_css).
                 css_parts.append(f"""
-                .main-header-bar, .main-header-bar:backdrop,
+                .main-header-bar, .main-header-bar:backdrop {{
+                    color: {fg_color};
+                }}
+                headerbar.main-header-bar > windowhandle,
                 .terminal-pane .header-bar, .terminal-pane .header-bar:backdrop,
                 .top-bar, .top-bar:backdrop {{
                     background-color: {header_bg_color};
@@ -1178,9 +1184,10 @@ class SettingsManager:
                 }}
                 """)
             else:
+                # No background: the tab strip is painted like the terminal
+                # (ThemeEngine._get_surface_css), with or without transparency.
                 css_parts.append(f"""
                 .scrolled-tab-bar viewport {{ 
-                    background-color: {header_bg_color}; 
                     color: {fg_color}; 
                 }}
                 .scrolled-tab-bar viewport box .horizontal.active {{ 
@@ -2385,9 +2392,22 @@ class SettingsManager:
             scheme = self.get_color_scheme_data()
             gtk_theme = self.get("gtk_theme")
             transparency = self.get("headerbar_transparency", 0)
+            # Same opacity apply_terminal_colors gives the terminal background,
+            # so the surfaces painted like the terminal match it exactly.
+            terminal_transparency = self.get("transparency", 0)
+            terminal_alpha = (
+                self._calculate_adaptive_alpha(
+                    scheme.get("background", "#000000"), terminal_transparency
+                )
+                if terminal_transparency > 0
+                else 1.0
+            )
 
             params = ThemeEngine.get_theme_params(
-                scheme, transparency, self._min_ui_luminance()
+                scheme,
+                transparency,
+                self._min_ui_luminance(),
+                terminal_alpha=terminal_alpha,
             )
             full_css = ThemeEngine.generate_app_css(params, gtk_theme)
             self._app_css_provider.load_from_data(

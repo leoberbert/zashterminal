@@ -7,11 +7,17 @@
 
 /* ---- Activity rail ------------------------------------------------------ */
 
+/* Floating rounded card; the margin leaves room for the shadow, which the
+   revealer around the rail would otherwise clip. */
 .zash-rail {
     min-width: 68px;
     padding: 10px 6px;
-    border-right: 1px solid alpha(currentColor, 0.08);
+    margin: 8px 6px 8px 8px;
+    border-radius: 14px;
+    border: 1px solid alpha(currentColor, 0.10);
     background: mix(@window_bg_color, @zash_brand, 0.06);
+    box-shadow: 0 3px 10px alpha(black, 0.28),
+                0 1px 2px alpha(black, 0.18);
 }
 
 .zash-rail-item {
@@ -119,6 +125,30 @@
 .sidebar-session-tree row:hover .session-card-kebab,
 .sidebar-session-tree row:selected .session-card-kebab {
     opacity: 0.8;
+}
+
+/* ---- Header bar: floating rounded card ---------------------------------- */
+
+/* The bar is painted like the terminal (ThemeEngine surface CSS); its window
+   handle is the card, matching the activity rail. Overrides the flat bar and
+   bottom line from window.css. */
+headerbar.main-header-bar,
+headerbar.main-header-bar:backdrop {
+    padding: 8px 8px 0 8px;
+    border-bottom: none;
+    box-shadow: none;
+}
+
+headerbar.main-header-bar > windowhandle {
+    background-color: @headerbar_bg_color;
+    border-radius: 14px;
+    border: 1px solid alpha(currentColor, 0.10);
+    box-shadow: 0 3px 10px alpha(black, 0.28),
+                0 1px 2px alpha(black, 0.18);
+}
+
+headerbar.main-header-bar:backdrop > windowhandle {
+    background-color: @headerbar_backdrop_color;
 }
 
 /* ---- Tab strip (below the header bar) ----------------------------------- */
