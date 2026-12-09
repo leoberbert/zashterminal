@@ -402,11 +402,11 @@ class ThemeEngine:
 
     @staticmethod
     def _get_surface_css(params: Dict[str, Any]) -> str:
-        """Paint the header bar, tab strip and rail column like the terminal.
+        """Paint the header bar, tab strip, rail and status columns like the terminal.
 
         They sit on the same layer as the terminal. Giving them the terminal's
-        background, with its transparency, makes the floating header and rail
-        cards rest on one surface with the tabs and the terminal, instead of a
+        background, with its transparency, makes the floating header, rail and
+        status cards rest on one surface with the tabs and the terminal, instead of a
         second band below the header and uncoloured gaps around the cards
         (where a transparent window showed the desktop raw).
         """
@@ -422,7 +422,8 @@ class ThemeEngine:
         headerbar.main-header-bar,
         headerbar.main-header-bar:backdrop,
         .zash-tabstrip,
-        .zash-rail-column {{
+        .zash-rail-column,
+        .zash-statusbar-column {{
             background-color: {bg};
             background-image: none;
         }}

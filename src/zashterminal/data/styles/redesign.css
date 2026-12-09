@@ -172,11 +172,20 @@ headerbar.main-header-bar:backdrop > windowhandle {
 
 /* ---- Status bar --------------------------------------------------------- */
 
+/* Floating rounded card, matching the header and the activity rail. Its
+   column (.zash-statusbar-column) is painted like the terminal by
+   ThemeEngine, so the margins blend into the terminal surface. The left
+   margin is 0 to line up with the terminal, which starts right after the
+   rail's own margin. */
 .zash-statusbar {
     padding: 5px 14px;
+    margin: 6px 8px 8px 0;
     font-size: 0.85em;
-    border-top: 1px solid alpha(currentColor, 0.08);
-    background: alpha(@zash_brand, 0.04);
+    border-radius: 12px;
+    border: 1px solid alpha(currentColor, 0.10);
+    background: mix(@window_bg_color, @zash_brand, 0.06);
+    box-shadow: 0 3px 10px alpha(black, 0.28),
+                0 1px 2px alpha(black, 0.18);
 }
 
 .zash-status-item {

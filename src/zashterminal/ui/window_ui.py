@@ -1042,10 +1042,19 @@ class WindowUIBuilder:
             bool(self.settings_manager.get("status_bar_visible", True))
         )
 
+        # Painted like the terminal (ThemeEngine) so the floating status card's
+        # margins blend into the terminal surface; it collapses to nothing
+        # when the status bar is hidden.
+        status_column = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            css_classes=["zash-statusbar-column"],
+        )
+        status_column.append(self.status_bar)
+
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         content.append(tab_strip)
         content.append(self.ai_paned)
-        content.append(self.status_bar)
+        content.append(status_column)
         return content
 
     def _setup_lazy_menu_popover(self) -> None:
