@@ -46,12 +46,14 @@ jobs:
           name: sonar-input
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
+          # Outside the workspace: the checkout below cleans the workspace.
+          path: ${{ runner.temp }}/sonar-input
 
       - name: Read and validate the metadata
         id: meta
         run: |
           set -eu
-          get() { grep -m1 "^$1=" sonar-meta/meta.env | cut -d= -f2-; }
+          get() { grep -m1 "^$1=" "$RUNNER_TEMP/sonar-input/sonar-meta/meta.env" | cut -d= -f2-; }
           event=$(get event); pr=$(get pr_number); head_ref=$(get pr_head_ref)
           base_ref=$(get pr_base_ref); sha=$(get head_sha); branch=$(get branch)
 
@@ -78,15 +80,16 @@ jobs:
           ref: ${{ steps.meta.outputs.checkout_ref }}
           fetch-depth: 0
           persist-credentials: false
-          path: src-under-scan
           # actions/checkout refuses fork PR code in workflow_run unless told
           # otherwise. Opting in is safe here ONLY because nothing from the
           # checkout is executed: no install, no tests, no hooks, no
           # submodules/LFS; the scanner just reads the files. Keep it that way.
           allow-unsafe-pr-checkout: true
 
+      # Same workspace path as the test job, so the <source> directory inside
+      # coverage.xml resolves and Sonar can map coverage onto the files.
       - name: Place the coverage report
-        run: cp coverage.xml src-under-scan/coverage.xml
+        run: cp "$RUNNER_TEMP/sonar-input/coverage.xml" coverage.xml
 
       # Pin full commit SHA (Sonar rule); v6 is the supported scanner action line.
       - name: SonarQube Scan
@@ -94,7 +97,6 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
-          projectBaseDir: src-under-scan
           args: >
             -Dsonar.host.url=https://sonarcloud.io
             -Dsonar.organization=${{ vars.SONAR_ORGANIZATION || 'leoberbert' }}
