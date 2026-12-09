@@ -333,6 +333,10 @@ class WindowUIBuilder:
         self.sidebar_box.set_vexpand(True)
         self.sidebar_frame.append(self.sidebar_box)
         self.split_view.set_sidebar(self.sidebar_frame)
+        # The split view's own pane around the card changes classes across
+        # libadwaita versions (.sidebar-pane / .background / .overlay-pane),
+        # so tag it with a stable one for redesign.css and ThemeEngine
+        self.sidebar_frame.get_parent().add_css_class("zash-side-pane")
         # Track pin state here, where the split view is built, so the card
         # styling never depends on another component having run
         self.split_view.connect("notify::collapsed", self._on_split_collapsed_changed)
