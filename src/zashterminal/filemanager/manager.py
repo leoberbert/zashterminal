@@ -559,10 +559,15 @@ class FileManager(GObject.Object):
             transition_type=Gtk.RevealerTransitionType.NONE,
         )
         self.revealer.set_size_request(-1, 200)
+        # Painted like the terminal (ThemeEngine) so the margins around the
+        # floating file manager card blend into the terminal surface
+        self.revealer.add_css_class("file-manager-column")
 
         self.main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.main_box.set_size_request(-1, 200)
         self.main_box.add_css_class("file-manager-main-box")
+        # Rounded card (redesign.css): clip the list and action bar to it
+        self.main_box.set_overflow(Gtk.Overflow.HIDDEN)
         # Add background class to ensure solid background while loading
         self.main_box.add_css_class("background")
 
@@ -716,14 +721,15 @@ class FileManager(GObject.Object):
                     alpha = max(0.0, min(1.0, 1.0 - (transparency / 100.0) ** 1.6))
                     self.logger.info(f"Calculated alpha for file manager: {alpha}")
 
-                    # Apply opacity directly to the revealer widget
-                    self.revealer.set_opacity(alpha)
+                    # Apply opacity to the card only, so the margins around it
+                    # keep matching the terminal surface
+                    self.main_box.set_opacity(alpha)
                     self.logger.info(
                         f"File manager opacity set to {alpha} using widget property"
                     )
                 else:
                     # Reset to full opacity when transparency is 0
-                    self.revealer.set_opacity(1.0)
+                    self.main_box.set_opacity(1.0)
                     self.logger.info(
                         "File manager transparency is 0, setting full opacity"
                     )

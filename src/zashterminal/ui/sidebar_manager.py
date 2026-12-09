@@ -35,6 +35,7 @@ class SidebarManager:
         # Get widgets from the UI builder
         self.split = ui.split_view
         self.sidebar_box = ui.sidebar_box
+        self.sidebar_frame = ui.sidebar_frame
         self.toggle_sidebar_button = ui.toggle_sidebar_button
         self.pin_sidebar_button = ui.pin_sidebar_button
         self._updating_pin = False
@@ -57,6 +58,7 @@ class SidebarManager:
         self.toggle_sidebar_button.connect("toggled", self._on_toggle_sidebar)
         self.pin_sidebar_button.connect("toggled", self._on_pin_toggled)
         self.split.connect("notify::show-sidebar", self._on_show_sidebar_changed)
+        self.split.connect("notify::collapsed", self._on_collapsed_changed)
         self.split.connect(
             "notify::sidebar-width-fraction", self._on_sidebar_width_changed
         )
@@ -150,6 +152,7 @@ class SidebarManager:
                     self.settings_manager.set_sidebar_visible(True)
         finally:
             self._switching_mode = False
+        self._apply_floating_style()
         if (
             not is_initial_setup
             and self.split.get_collapsed()
@@ -207,6 +210,23 @@ class SidebarManager:
             self.search_entry.set_text("")
             self.session_tree.clear_search()
         self._transfer_focus_to_terminal()
+
+    def _on_collapsed_changed(self, *_args) -> None:
+        self._apply_floating_style()
+
+    def _apply_floating_style(self) -> None:
+        """Mark the panel card as floating while it overlays the terminal.
+
+        Docked, the pane around the card is painted like the terminal
+        (ThemeEngine); floating, it stays clear so the terminal shows around
+        the card, which gets a stronger shadow (redesign.css).
+        """
+        if self.split.get_collapsed():
+            self.split.add_css_class("zash-sidebar-floating")
+            self.sidebar_frame.add_css_class("floating")
+        else:
+            self.split.remove_css_class("zash-sidebar-floating")
+            self.sidebar_frame.remove_css_class("floating")
 
     def _transfer_focus_to_terminal(self):
         """Transfer focus to the active terminal after popup closes."""

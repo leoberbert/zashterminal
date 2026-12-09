@@ -402,11 +402,14 @@ class ThemeEngine:
 
     @staticmethod
     def _get_surface_css(params: Dict[str, Any]) -> str:
-        """Paint the header bar, tab strip, rail and status columns like the terminal.
+        """Paint the areas around the floating cards like the terminal.
+
+        Covers the header bar, tab strip, the rail, status bar and file manager
+        columns, the terminal/file manager divider and the docked side pane.
 
         They sit on the same layer as the terminal. Giving them the terminal's
-        background, with its transparency, makes the floating header, rail and
-        status cards rest on one surface with the tabs and the terminal, instead of a
+        background, with its transparency, makes the floating cards rest on
+        one surface with the tabs and the terminal, instead of a
         second band below the header and uncoloured gaps around the cards
         (where a transparent window showed the desktop raw).
         """
@@ -423,8 +426,18 @@ class ThemeEngine:
         headerbar.main-header-bar:backdrop,
         .zash-tabstrip,
         .zash-rail-column,
-        .zash-statusbar-column {{
+        .zash-statusbar-column,
+        .file-manager-column,
+        .terminal-content-paned > separator,
+        overlay-split-view.zash-split:not(.zash-sidebar-floating) > widget.sidebar-pane {{
             background-color: {bg};
             background-image: none;
+        }}
+        /* Libadwaita draws the divider's line as an inset shadow and gives it
+           an 8 px invisible grab area over the file manager column; paint only
+           the 1 px line, or that strip would get the tint twice. */
+        .terminal-content-paned > separator {{
+            box-shadow: none;
+            background-clip: content-box;
         }}
         """

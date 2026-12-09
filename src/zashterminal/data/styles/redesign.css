@@ -54,6 +54,59 @@
     border-right: 1px solid alpha(currentColor, 0.08);
 }
 
+/* Sessions/History/Monitor panel as a rounded card, docked (pinned) or
+   floating over the terminal (unpinned). The split view's own pane
+   background, edge border and gradient shadow are cleared; docked, the pane
+   around the card is painted like the terminal by ThemeEngine, floating it
+   stays clear. SidebarManager toggles .floating / .zash-sidebar-floating.
+   Left margin 0: the rail's own margin already gives the gap. */
+overlay-split-view.zash-split > widget.sidebar-pane {
+    background: none;
+    box-shadow: none;
+}
+
+overlay-split-view.zash-split > shadow {
+    background: none;
+}
+
+.sidebar-frame {
+    margin: 8px 8px 8px 0;
+    border-radius: 14px;
+    border: 1px solid alpha(currentColor, 0.10);
+    background-color: @sidebar_bg_color;
+    box-shadow: 0 3px 10px alpha(black, 0.28),
+                0 1px 2px alpha(black, 0.18);
+}
+
+.sidebar-frame > .sidebar-container {
+    border-right: none;
+    border-radius: 13px;
+}
+
+.sidebar-frame.floating {
+    border-color: alpha(currentColor, 0.12);
+    box-shadow: 0 10px 32px alpha(black, 0.38),
+                0 2px 6px alpha(black, 0.22);
+}
+
+/* File manager (Files) below the terminal as a rounded card; its column is
+   painted like the terminal by ThemeEngine. */
+.file-manager-main-box {
+    margin: 8px 8px 0 0;
+    border-radius: 14px;
+    border: 1px solid alpha(currentColor, 0.10);
+    box-shadow: 0 3px 10px alpha(black, 0.28),
+                0 1px 2px alpha(black, 0.18);
+}
+
+/* With the rail hidden, cards that used its margin as their left gap
+   get their own. */
+overlay-split-view.zash-split.rail-hidden .sidebar-frame,
+overlay-split-view.zash-split.rail-hidden .file-manager-main-box,
+overlay-split-view.zash-split.rail-hidden .zash-statusbar {
+    margin-left: 8px;
+}
+
 .sidebar-search entry {
     border-radius: 12px;
     min-height: 34px;
@@ -176,10 +229,15 @@ headerbar.main-header-bar:backdrop > windowhandle {
    column (.zash-statusbar-column) is painted like the terminal by
    ThemeEngine, so the margins blend into the terminal surface. The left
    margin is 0 to line up with the terminal, which starts right after the
-   rail's own margin. */
+   rail's own margin. The top gap lives on the column, so it also separates
+   the file manager card from the window edge when the status bar is off. */
+.zash-statusbar-column {
+    padding-top: 8px;
+}
+
 .zash-statusbar {
     padding: 5px 14px;
-    margin: 6px 8px 8px 0;
+    margin: 0 8px 8px 0;
     font-size: 0.85em;
     border-radius: 12px;
     border: 1px solid alpha(currentColor, 0.10);

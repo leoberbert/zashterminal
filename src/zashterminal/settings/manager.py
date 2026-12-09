@@ -1946,8 +1946,10 @@ class SettingsManager:
             # === PANED SEPARATORS ===
             # Use a subtle color based on the theme colors
             separator_color = f"color-mix(in srgb, {fg_color} 20%, {bg_color})"
+            # The terminal/file manager divider is left to ThemeEngine's surface
+            # CSS, so the gap above the floating file manager card stays seamless.
             css_parts.append(f"""
-            paned > separator {{
+            paned:not(.terminal-content-paned) > separator {{
                 background-color: {separator_color};
                 min-width: 1px;
                 min-height: 1px;

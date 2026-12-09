@@ -86,6 +86,7 @@ class WindowUIBuilder:
         self.split_view = None
         self.flap = None
         self.sidebar_box = None
+        self.sidebar_frame = None  # Rounded card around the side panel
         self.sidebar_popover = None
         self.pin_sidebar_button = None
         self.sidebar_content_stack = None
@@ -321,8 +322,17 @@ class WindowUIBuilder:
         self.split_view.set_enable_show_gesture(False)
         self.split_view.set_enable_hide_gesture(False)
         self.split_view.set_vexpand(True)
+        self.split_view.add_css_class("zash-split")
         self.sidebar_box = self._create_sidebar()
-        self.split_view.set_sidebar(self.sidebar_box)
+        # Sessions/History/Monitor panel as a rounded card, docked (pinned)
+        # or floating over the terminal (unpinned); see redesign.css
+        self.sidebar_frame = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, css_classes=["sidebar-frame"]
+        )
+        self.sidebar_frame.set_overflow(Gtk.Overflow.HIDDEN)
+        self.sidebar_box.set_vexpand(True)
+        self.sidebar_frame.append(self.sidebar_box)
+        self.split_view.set_sidebar(self.sidebar_frame)
         self.split_view.set_content(self._create_content_area())
 
         body = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, vexpand=True)
@@ -775,6 +785,12 @@ class WindowUIBuilder:
 
     def _set_rail_visible(self, visible: bool, save: bool = True) -> None:
         self.activity_rail_revealer.set_rail_visible(visible)
+        # Cards that rely on the rail's margin for their left gap get their
+        # own when the rail is hidden (redesign.css)
+        if visible:
+            self.split_view.remove_css_class("rail-hidden")
+        else:
+            self.split_view.add_css_class("rail-hidden")
         self.rail_toggle_button.set_active(visible)
         self.tooltip_helper.add_tooltip_with_shortcut(
             self.rail_toggle_button,
