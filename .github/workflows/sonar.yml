@@ -70,7 +70,7 @@ jobs:
             echo "checkout_ref=${sha}" >> "$GITHUB_OUTPUT"
           fi
           {
-            echo "event=$event"; echo "pr=$pr"; echo "head_ref=$head_ref"
+            echo "sha=$sha"; echo "event=$event"; echo "pr=$pr"; echo "head_ref=$head_ref"
             echo "base_ref=$base_ref"; echo "branch=$branch"
           } >> "$GITHUB_OUTPUT"
 
@@ -99,6 +99,7 @@ jobs:
         with:
           args: >
             -Dsonar.host.url=https://sonarcloud.io
+            -Dsonar.scm.revision=${{ steps.meta.outputs.sha }}
             -Dsonar.organization=${{ vars.SONAR_ORGANIZATION || 'leoberbert' }}
             -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY || 'leoberbert_zashterminal' }}
             ${{ steps.meta.outputs.event == 'pull_request' && format('-Dsonar.pullrequest.key={0} -Dsonar.pullrequest.branch={1} -Dsonar.pullrequest.base={2}', steps.meta.outputs.pr, steps.meta.outputs.head_ref, steps.meta.outputs.base_ref) || '' }}
