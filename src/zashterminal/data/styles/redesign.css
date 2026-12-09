@@ -58,7 +58,7 @@
    floating over the terminal (unpinned). The split view's own pane
    background, edge border and gradient shadow are cleared; docked, the pane
    around the card is painted like the terminal by ThemeEngine, floating it
-   stays clear. SidebarManager toggles .floating / .zash-sidebar-floating.
+   stays clear. WindowUI toggles .floating / .zash-sidebar-floating.
    Left margin 0: the rail's own margin already gives the gap. */
 overlay-split-view.zash-split > widget.sidebar-pane {
     background: none;
@@ -66,6 +66,13 @@ overlay-split-view.zash-split > widget.sidebar-pane {
 }
 
 overlay-split-view.zash-split > shadow {
+    background: none;
+}
+
+/* No dimming of the terminal behind the floating card: it stops at the
+   pane, so the card's margin showed as an undimmed band beside it. The
+   card's own shadow already sets it apart. */
+overlay-split-view.zash-split > dimming {
     background: none;
 }
 
@@ -202,6 +209,15 @@ headerbar.main-header-bar > windowhandle {
 
 headerbar.main-header-bar:backdrop > windowhandle {
     background-color: @headerbar_backdrop_color;
+}
+
+/* Inset the header buttons inside the card, so the active/hover highlight
+   (e.g. the side bar toggle) no longer fills it edge to edge. Overrides the
+   zero padding from window.css. */
+headerbar.main-header-bar box.start,
+headerbar.main-header-bar box.end {
+    padding-top: 4px;
+    padding-bottom: 4px;
 }
 
 /* ---- Tab strip (below the header bar) ----------------------------------- */

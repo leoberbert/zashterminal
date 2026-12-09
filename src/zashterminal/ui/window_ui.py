@@ -333,6 +333,10 @@ class WindowUIBuilder:
         self.sidebar_box.set_vexpand(True)
         self.sidebar_frame.append(self.sidebar_box)
         self.split_view.set_sidebar(self.sidebar_frame)
+        # Track pin state here, where the split view is built, so the card
+        # styling never depends on another component having run
+        self.split_view.connect("notify::collapsed", self._on_split_collapsed_changed)
+        self._on_split_collapsed_changed()
         self.split_view.set_content(self._create_content_area())
 
         body = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, vexpand=True)
@@ -782,6 +786,20 @@ class WindowUIBuilder:
             save=False,
         )
         return self.activity_rail_revealer
+
+    def _on_split_collapsed_changed(self, *_args) -> None:
+        """Mark the side panel card as floating while it overlays the terminal.
+
+        Docked (pinned), the pane around the card is painted like the terminal
+        (ThemeEngine); floating (unpinned), it stays clear so the terminal
+        shows around the card, which gets a stronger shadow (redesign.css).
+        """
+        if self.split_view.get_collapsed():
+            self.split_view.add_css_class("zash-sidebar-floating")
+            self.sidebar_frame.add_css_class("floating")
+        else:
+            self.split_view.remove_css_class("zash-sidebar-floating")
+            self.sidebar_frame.remove_css_class("floating")
 
     def _set_rail_visible(self, visible: bool, save: bool = True) -> None:
         self.activity_rail_revealer.set_rail_visible(visible)
