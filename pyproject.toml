@@ -11,7 +11,7 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Topic :: Terminals :: Terminal Emulators/X Terminals",
 ]
-version = "0.8.62"
+version = "0.8.63"
 authors = [
     { name = "Leonardo Berbert", email = "leo4berbert@gmail.com" },
 ]
