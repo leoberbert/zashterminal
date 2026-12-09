@@ -79,6 +79,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           path: src-under-scan
+          # actions/checkout refuses fork PR code in workflow_run unless told
+          # otherwise. Opting in is safe here ONLY because nothing from the
+          # checkout is executed: no install, no tests, no hooks, no
+          # submodules/LFS; the scanner just reads the files. Keep it that way.
+          allow-unsafe-pr-checkout: true
 
       - name: Place the coverage report
         run: cp coverage.xml src-under-scan/coverage.xml
