@@ -36,7 +36,8 @@ def launch_uri(uri: str) -> bool:
 
 def launch_path(path) -> bool:
     """Open a local file or folder with its default application."""
-    return launch_uri(Gio.File.new_for_path(str(path)).get_uri())
+    uri = Gio.File.new_for_path(str(path)).get_uri()
+    return launch_uri(uri)
 
 
 def launch_app(app_info: Gio.AppInfo, files: Iterable[Gio.File]) -> bool:
