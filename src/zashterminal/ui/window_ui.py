@@ -694,11 +694,13 @@ class WindowUIBuilder:
 
     def _create_activity_rail(self) -> Gtk.Widget:
         """Left rail: sessions, files, snippets, history, monitor and AI."""
-        from .widgets.activity_rail import ActivityRail
+        from .widgets.activity_rail import ActivityRail, ActivityRailRevealer
 
         self._rail_syncing = False
         rail = ActivityRail()
         self.activity_rail = rail
+        # Rounded floating card; the revealer fades/slides it on hide
+        self.activity_rail_revealer = ActivityRailRevealer(rail)
 
 
         rail.add_item(
@@ -769,10 +771,10 @@ class WindowUIBuilder:
             bool(self.settings_manager.get("activity_rail_visible", True)),
             save=False,
         )
-        return rail
+        return self.activity_rail_revealer
 
     def _set_rail_visible(self, visible: bool, save: bool = True) -> None:
-        self.activity_rail.set_visible(visible)
+        self.activity_rail_revealer.set_rail_visible(visible)
         self.rail_toggle_button.set_active(visible)
         self.tooltip_helper.add_tooltip_with_shortcut(
             self.rail_toggle_button,

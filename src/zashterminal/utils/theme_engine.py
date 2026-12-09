@@ -94,9 +94,16 @@ class ThemeEngine:
 
     @staticmethod
     def get_theme_params(
-        scheme: Dict[str, Any], transparency: int = 0, min_luminance: float = 0.05
+        scheme: Dict[str, Any],
+        transparency: int = 0,
+        min_luminance: float = 0.05,
+        terminal_alpha: float = 1.0,
     ) -> Dict[str, Any]:
-        """Extract and compute theme parameters from color scheme."""
+        """Extract and compute theme parameters from color scheme.
+
+        ``terminal_alpha`` is the opacity the terminal background is drawn
+        with (1.0 when terminal transparency is off).
+        """
         bg_color = scheme.get("background", "#000000")
         header_bg_color = scheme.get("headerbar_background", bg_color)
         # Interface text/accent are adjusted for legibility; the terminal itself
@@ -119,6 +126,7 @@ class ThemeEngine:
             "fg_color": fg_color,
             "header_bg_color": header_bg_color,
             "user_transparency": transparency,
+            "terminal_alpha": max(0.0, min(1.0, float(terminal_alpha))),
             "luminance": luminance,
             "min_luminance": min_luminance,
             "is_dark_theme": is_dark_theme,
@@ -136,6 +144,7 @@ class ThemeEngine:
             cls._get_headerbar_css(params, gtk_theme_name),
             cls._get_tabs_css(params, gtk_theme_name),
             cls._get_chrome_css(params, gtk_theme_name),
+            cls._get_surface_css(params),
         ]
         return "".join(css_parts)
 
@@ -210,7 +219,6 @@ class ThemeEngine:
             accent_css = f"--accent-bg-color: {params['accent']}; --accent-color: {params['accent']}; --accent-fg-color: {params['accent_foreground']};"
 
         if not ThemeEngine._supports_modern_css():
-            header_shade = ThemeEngine._mix_hex(header_bg, "#000000", 0.93)
             card_bg = ThemeEngine._mix_hex(bg, "#ffffff", 0.95)
             legacy_accent = ""
             if params.get("accent"):
@@ -250,11 +258,14 @@ class ThemeEngine:
                 color: {fg};
             }}
 
-            headerbar.main-header-bar,
-            .main-header-bar {{
-                background-color: {header_bg};
+            headerbar.main-header-bar {{
                 color: {fg};
-                box-shadow: inset 0 -1px {header_shade};
+            }}
+
+            /* The header's window handle is the floating card (redesign.css);
+               the bar around it is painted like the terminal. */
+            headerbar.main-header-bar > windowhandle {{
+                background-color: {header_bg};
             }}
             """
 
@@ -320,10 +331,10 @@ class ThemeEngine:
         else:
             bg_css_value = ThemeEngine._alpha(base_bg, opacity_percent / 100.0)
 
+        # The main header's card is its window handle; the bar around the card
+        # is painted like the terminal (_get_surface_css).
         selectors = """
-        window headerbar.main-header-bar,
-        headerbar.main-header-bar,
-        .main-header-bar,
+        headerbar.main-header-bar > windowhandle,
         .terminal-pane .header-bar,
         .top-bar,
         searchbar,
@@ -379,10 +390,40 @@ class ThemeEngine:
         return f"""
         .zash-rail,
         .sidebar-container,
-        .zash-tabstrip,
         .zash-statusbar {{
             background-color: {bg};
             background-image: none;
             color: {fg};
+        }}
+        .zash-tabstrip {{
+            color: {fg};
+        }}
+        """
+
+    @staticmethod
+    def _get_surface_css(params: Dict[str, Any]) -> str:
+        """Paint the header bar, tab strip and rail column like the terminal.
+
+        They sit on the same layer as the terminal. Giving them the terminal's
+        background, with its transparency, makes the floating header and rail
+        cards rest on one surface with the tabs and the terminal, instead of a
+        second band below the header and uncoloured gaps around the cards
+        (where a transparent window showed the desktop raw).
+        """
+        base = params["bg_color"]
+        alpha = params.get("terminal_alpha", 1.0)
+        if alpha >= 1.0:
+            bg = base
+        elif ThemeEngine._supports_modern_css():
+            bg = f"color-mix(in srgb, {base} {alpha * 100:.1f}%, transparent)"
+        else:
+            bg = ThemeEngine._alpha(base, alpha)
+        return f"""
+        headerbar.main-header-bar,
+        headerbar.main-header-bar:backdrop,
+        .zash-tabstrip,
+        .zash-rail-column {{
+            background-color: {bg};
+            background-image: none;
         }}
         """

@@ -6,7 +6,8 @@ from typing import Callable, Dict, Optional
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Pango
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gtk, Pango
 
 from ...utils.icons import icon_image
 from ...utils.tooltip_helper import get_tooltip_helper
@@ -94,3 +95,40 @@ class ActivityRail(Gtk.Box):
 
     def add_spacer(self) -> None:
         self.append(Gtk.Box(vexpand=True))
+
+
+class ActivityRailRevealer(Gtk.Revealer):
+    """Shows and hides the rail card from the header toggle.
+
+    Hiding fades the card out while its column slides closed, so the terminal
+    widens smoothly instead of jumping. Showing slides it back fully opaque.
+    Libadwaita and GTK skip both animations when the desktop turns them off
+    or the window is not mapped yet (startup state).
+    """
+
+    DURATION_MS = 200
+
+    def __init__(self, rail: ActivityRail) -> None:
+        super().__init__(
+            transition_type=Gtk.RevealerTransitionType.SLIDE_RIGHT,
+            transition_duration=self.DURATION_MS,
+            reveal_child=True,
+            # Painted like the terminal (ThemeEngine) so the card's margins
+            # blend into the terminal surface instead of showing a gap
+            css_classes=["zash-rail-column"],
+        )
+        self.set_child(rail)
+        self._rail = rail
+        target = Adw.PropertyAnimationTarget.new(rail, "opacity")
+        self._fade = Adw.TimedAnimation.new(
+            rail, 1.0, 0.0, self.DURATION_MS, target
+        )
+        self._fade.set_easing(Adw.Easing.EASE_OUT_CUBIC)
+
+    def set_rail_visible(self, visible: bool) -> None:
+        if visible:
+            self._fade.reset()
+            self._rail.set_opacity(1.0)
+        elif self.get_reveal_child():
+            self._fade.play()
+        self.set_reveal_child(visible)
