@@ -11,7 +11,6 @@ from gi.repository import Gio
 from ..core.signals import AppSignals
 from ..helpers import generate_unique_name
 from ..utils.logger import get_logger
-from ..utils.mremoteng_import import import_mremoteng_sessions_from_file
 from ..utils.putty_import import (
     import_multiputty_sessions_from_file,
     import_putty_sessions_from_file,
@@ -747,6 +746,12 @@ class SessionOperations:
                 return OperationResult(False, message)
 
             try:
+                # Imported here: pycryptodome costs ~80 ms and only mRemoteNG
+                # imports need it.
+                from ..utils.mremoteng_import import (
+                    import_mremoteng_sessions_from_file,
+                )
+
                 entries, parse_warnings, needs_password = (
                     import_mremoteng_sessions_from_file(
                         target, master_password=master_password

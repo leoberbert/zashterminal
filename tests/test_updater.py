@@ -160,7 +160,7 @@ class UpdateManagerCheckTests(unittest.TestCase):
         main_resp.text = 'APP_VERSION = "0.9.99"'
 
         with mock.patch(
-            "zashterminal.utils.updater.requests.get",
+            "requests.get",
             side_effect=[release_resp, tags_resp, main_resp],
         ) as get_mock:
             remote = self.manager._fetch_remote_version(allow_main_fallback=False)
@@ -177,7 +177,7 @@ class UpdateManagerCheckTests(unittest.TestCase):
         main_resp.text = 'APP_VERSION = "0.9.99"'
 
         with mock.patch(
-            "zashterminal.utils.updater.requests.get",
+            "requests.get",
             side_effect=[release_resp, tags_resp, main_resp],
         ) as get_mock:
             remote = self.manager._fetch_remote_version(allow_main_fallback=False)
@@ -186,7 +186,7 @@ class UpdateManagerCheckTests(unittest.TestCase):
         self.assertEqual(get_mock.call_count, 2)
 
         with mock.patch(
-            "zashterminal.utils.updater.requests.get",
+            "requests.get",
             side_effect=[release_resp, tags_resp, main_resp],
         ) as get_mock:
             remote = self.manager._fetch_remote_version(allow_main_fallback=True)
@@ -206,7 +206,7 @@ class UpdateManagerCheckTests(unittest.TestCase):
             "os.environ", {"ZASHTERMINAL_UPDATE_ALLOW_MAIN": "1"}, clear=False
         ):
             with mock.patch(
-                "zashterminal.utils.updater.requests.get",
+                "requests.get",
                 side_effect=[release_resp, tags_resp, main_resp],
             ) as get_mock:
                 # allow_main_fallback=None → allow_main_version_fallback()
@@ -217,7 +217,7 @@ class UpdateManagerCheckTests(unittest.TestCase):
         self.assertEqual(get_mock.call_count, 3)
 
         with mock.patch(
-            "zashterminal.utils.updater.requests.get",
+            "requests.get",
             side_effect=[release_resp, tags_resp],
         ) as get_mock:
             remote = self.manager._fetch_remote_version(allow_main_fallback=False)
