@@ -7,7 +7,7 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Gtk
+from gi.repository import Gdk, Gtk
 
 from zashterminal.ui.boot_surface import (
     BOOT_SURFACE_CLASS,
@@ -17,6 +17,7 @@ from zashterminal.ui.boot_surface import (
 from zashterminal.window import ZashTerminalWindow
 
 SCHEME = {"background": "#0a0a19"}
+_HAS_DISPLAY = Gdk.Display.get_default() is not None
 
 
 class BootSurfaceTests(unittest.TestCase):
@@ -36,11 +37,21 @@ class BootSurfaceTests(unittest.TestCase):
         # out-of-range transparency is clamped, never a negative opacity
         self.assertIn("0.0%", boot_surface_css(SCHEME, 500))
 
+    def test_surface_gets_the_css_and_marker_class_without_a_display(self):
+        from unittest import mock
+
+        with mock.patch("zashterminal.ui.boot_surface.Gtk") as gtk:
+            surface = make_boot_surface(SCHEME, 30)
+        self.assertIs(surface, gtk.Box.return_value)
+        surface.add_css_class.assert_called_once_with(BOOT_SURFACE_CLASS)
+        css = gtk.CssProvider.return_value.load_from_string.call_args.args[0]
+        self.assertIn("color-mix", css)
+        surface.get_style_context.return_value.add_provider.assert_called_once()
+
+    @unittest.skipUnless(_HAS_DISPLAY and Gtk.init_check(), "needs a display")
     def test_surface_is_a_widget_with_the_marker_class(self):
-        try:
-            surface = make_boot_surface(SCHEME, 10)
-        except Exception as exc:  # no display in this environment
-            self.skipTest(f"needs a display: {exc}")
+        # Creating widgets without a display crashes GTK (segfault), so skip.
+        surface = make_boot_surface(SCHEME, 10)
         self.assertIsInstance(surface, Gtk.Widget)
         self.assertTrue(surface.has_css_class(BOOT_SURFACE_CLASS))
 
