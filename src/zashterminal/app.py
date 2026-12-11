@@ -434,7 +434,7 @@ class ZashTerminalApp(Adw.Application):
 
         if not self.get_windows():
             self.logger.info("No windows found on activation, creating a new one.")
-            window = self.create_new_window()
+            window = self.create_new_window(defer_ui=True)
             self._present_window_and_request_focus(window)
         else:
             self._present_window_and_request_focus(self.get_active_window())
@@ -772,6 +772,8 @@ class ZashTerminalApp(Adw.Application):
                 initial_execute_command=execute_command,
                 close_after_execute=close_after_execute,
                 initial_ssh_target=ssh_target,
+                # The very first window is shown at once; its UI follows.
+                defer_ui=not windows,
             )
             self._present_window_and_request_focus(window)
         elif behavior == "focus_existing" and not has_explicit_command:
@@ -782,14 +784,22 @@ class ZashTerminalApp(Adw.Application):
             # Default: new_tab behavior or explicit command with focus_existing
             self.logger.info("Reusing existing window for a new tab.")
             self._present_window_and_request_focus(target_window)
-            if ssh_target:
-                target_window.create_ssh_tab(ssh_target)
-            elif execute_command:
-                target_window.create_execute_tab(
-                    execute_command, working_directory, close_after_execute
-                )
+            # The window may still be assembling its interface (start-up).
+            def open_tab() -> None:
+                if ssh_target:
+                    target_window.create_ssh_tab(ssh_target)
+                elif execute_command:
+                    target_window.create_execute_tab(
+                        execute_command, working_directory, close_after_execute
+                    )
+                else:
+                    target_window.create_local_tab(working_directory)
+
+            when_ready = getattr(target_window, "when_ready", None)
+            if when_ready is not None:
+                when_ready(open_tab)
             else:
-                target_window.create_local_tab(working_directory)
+                open_tab()
 
     def _present_window_and_request_focus(self, window: Gtk.Window):
         """Present the window and use a modal dialog hack to request focus if needed.
@@ -1272,6 +1282,7 @@ class ZashTerminalApp(Adw.Application):
                 ),
                 "detached_terminals_data": kwargs.get("detached_terminals_data"),
                 "detached_file_manager": kwargs.get("detached_file_manager"),
+                "defer_ui": kwargs.get("defer_ui", False),
             }
             window = ZashTerminalWindow(
                 application=self, settings_manager=self.settings_manager, **init_args

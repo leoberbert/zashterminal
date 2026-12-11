@@ -86,12 +86,84 @@ class ZashTerminalWindow(WindowSearchBroadcastMixin, Adw.ApplicationWindow):
         self.set_title(_("Terminal Zash"))
         self.set_icon_name(None)
 
+        # Start-up: with ``defer_ui`` the window is presented at once with a
+        # blank terminal-coloured surface and the interface is built right after
+        # (see _complete_init), so the first pixels do not wait for the whole UI.
+        self._ui_ready = False
+        self._init_cancelled = False
+        self._ready_callbacks: List = []
+        if kwargs.get("defer_ui") and not self._is_for_detached_tab:
+            self._show_boot_surface()
+            self.connect("destroy", self._cancel_init)
+            self._complete_init_after_first_paint()
+        else:
+            self._complete_init()
+
+    def _show_boot_surface(self) -> None:
+        from .ui.boot_surface import make_boot_surface
+
+        try:
+            self.set_content(
+                make_boot_surface(
+                    self.settings_manager.get_color_scheme_data(),
+                    self.settings_manager.get("transparency", 0),
+                )
+            )
+        except Exception as e:  # cosmetic only: the real UI replaces it
+            self.logger.debug(f"Boot surface unavailable: {e}")
+
+    # Longest wait for the first frame before building the interface anyway.
+    FIRST_PAINT_TIMEOUT_MS = 600
+
+    def _complete_init_after_first_paint(self) -> None:
+        """Build the interface once the boot surface has been painted.
+
+        Building right away would hold the main loop and delay that first frame
+        reaching the compositor; the timeout covers a window that never paints
+        (e.g. a hidden one).
+        """
+        state = {"done": False, "clock": None, "handler": None}
+
+        def go(*_args) -> bool:
+            if state["done"]:
+                return GLib.SOURCE_REMOVE
+            state["done"] = True
+            if state["clock"] is not None and state["handler"] is not None:
+                state["clock"].disconnect(state["handler"])
+            GLib.idle_add(self._complete_init)
+            return GLib.SOURCE_REMOVE
+
+        def on_map(*_args) -> None:
+            clock = self.get_frame_clock()
+            if clock is not None and state["handler"] is None:
+                state["clock"] = clock
+                state["handler"] = clock.connect("after-paint", go)
+
+        self.connect("map", on_map)
+        GLib.timeout_add(self.FIRST_PAINT_TIMEOUT_MS, go)
+
+    def _cancel_init(self, *_args) -> None:
+        """The window went away before its interface was built."""
+        self._init_cancelled = True
+
+    def when_ready(self, callback) -> None:
+        """Run ``callback`` once the interface exists (now, if it already does)."""
+        if self._ui_ready:
+            callback()
+        else:
+            self._ready_callbacks.append(callback)
+
+    def _complete_init(self) -> bool:
+        """Build the managers and the interface (the rest of window start-up)."""
+        if self._init_cancelled:
+            return GLib.SOURCE_REMOVE
         # Component Initialization
         self._create_managers_and_ui()
         self._connect_component_signals()
         # MODIFIED: Data loading is now asynchronous to speed up startup.
         # self._load_initial_data()
         self._setup_window_events()
+        self._catch_up_on_window_state()
 
         # Re-register terminals and reconnect signals for a detached tab
         if self._is_for_detached_tab and self.detached_terminals_data:
@@ -184,7 +256,32 @@ class ZashTerminalWindow(WindowSearchBroadcastMixin, Adw.ApplicationWindow):
 
         GLib.idle_add(_deferred_init)
 
+        self._ui_ready = True
+        # Queued launches run after the initial tab (also scheduled on idle).
+        GLib.idle_add(self._run_ready_callbacks)
+
         self.logger.info("Main window initialization completed")
+        return GLib.SOURCE_REMOVE
+
+    def _run_ready_callbacks(self) -> bool:
+        callbacks, self._ready_callbacks = self._ready_callbacks, []
+        for callback in callbacks:
+            try:
+                callback()
+            except Exception as e:
+                self.logger.error(f"Deferred window action failed: {e}")
+        return GLib.SOURCE_REMOVE
+
+    def _catch_up_on_window_state(self) -> None:
+        """Replay the realize/map handlers when the window was shown before they
+        were connected (start-up with a deferred interface)."""
+        if self._is_for_detached_tab:
+            return
+        if self.get_realized():
+            self.apply_background_blur()
+            self._claim_niri_server_decorations()
+        if self.get_mapped():
+            self._on_window_mapped(self)
 
     # NEW: Method to apply all visual settings on window creation.
     def _apply_initial_visual_settings(self) -> None:
@@ -1381,6 +1478,9 @@ class ZashTerminalWindow(WindowSearchBroadcastMixin, Adw.ApplicationWindow):
         if self._cleanup_performed:
             return
         self._cleanup_performed = True
+        if not self._ui_ready:  # closed before the interface was built
+            self._init_cancelled = True
+            return
         self.logger.info("Performing window cleanup")
         self.terminal_manager.cleanup_all_terminals()
         if getattr(self, "status_controller", None) is not None:
