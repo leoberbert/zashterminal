@@ -38,6 +38,14 @@ _icon_dir: Optional[str] = None
 # True = use bundled SVG icons, False = use system icons only
 _use_bundled_icons: bool = True  # Default to bundled for performance
 
+# The desktop icon theme (e.g. Papirus: a 3 MB cache, ~0.4 s on the first
+# lookup) is kept off the start-up path. While the UI uses bundled icons GTK is
+# given the light Adwaita theme and the desktop theme is only loaded, on its own
+# IconTheme instance, when the file manager first needs MIME icons.
+_system_icon_theme_name: Optional[str] = None
+_system_icon_theme = None
+LIGHT_ICON_THEME = "Adwaita"
+
 
 def _get_icon_dir() -> Optional[str]:
     """Get the bundled icons directory (cached)."""
@@ -276,3 +284,50 @@ def set_button_icon(
 # Convenience aliases for cleaner imports
 icon_image = create_icon_image
 icon_button = create_icon_button
+
+
+def defer_system_icon_theme(settings) -> bool:
+    """Give GTK the light icon theme and remember the desktop one.
+
+    ``settings`` is the ``Gtk.Settings`` of the display. Returns True when the
+    swap happened. Does nothing if the desktop already uses the light theme.
+    """
+    global _system_icon_theme_name, _system_icon_theme
+    if settings is None:
+        return False
+    name = settings.get_property("gtk-icon-theme-name")
+    if not name or name == LIGHT_ICON_THEME:
+        return False
+    _system_icon_theme_name = name
+    _system_icon_theme = None
+    settings.set_property("gtk-icon-theme-name", LIGHT_ICON_THEME)
+    return True
+
+
+def restore_system_icon_theme(settings) -> None:
+    """Undo defer_system_icon_theme (the user chose "System Icons")."""
+    global _system_icon_theme_name, _system_icon_theme
+    name, _system_icon_theme_name, _system_icon_theme = _system_icon_theme_name, None, None
+    if settings is not None and name:
+        settings.set_property("gtk-icon-theme-name", name)
+
+
+def set_image_from_system_icon(image, icon_name: str) -> None:
+    """Show *icon_name* from the desktop icon theme (file manager MIME icons).
+
+    Without a deferred theme this is plain ``set_from_icon_name``.
+    """
+    global _system_icon_theme
+    if not _system_icon_theme_name:
+        image.set_from_icon_name(icon_name)
+        return
+    if _system_icon_theme is None:
+        _system_icon_theme = Gtk.IconTheme()
+        _system_icon_theme.set_theme_name(_system_icon_theme_name)
+    size = image.get_pixel_size()
+    if size <= 0:
+        size = 16
+    paintable = _system_icon_theme.lookup_icon(
+        icon_name, None, size, image.get_scale_factor(), Gtk.TextDirection.NONE, 0
+    )
+    image.set_from_paintable(paintable)

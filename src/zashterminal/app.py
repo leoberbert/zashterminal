@@ -256,6 +256,14 @@ class ZashTerminalApp(Adw.Application):
 
             icons._use_bundled_icons = icon_strategy == "zashterminal"
 
+            # Keep the heavy desktop icon theme off the start-up path (see
+            # utils.icons); the file manager still shows MIME icons from it.
+            gtk_settings = Gtk.Settings.get_default()
+            if icon_strategy == "zashterminal":
+                icons.defer_system_icon_theme(gtk_settings)
+            else:
+                icons.restore_system_icon_theme(gtk_settings)
+
             self.logger.info(
                 f"Icon strategy: {'Zashterminal (bundled SVGs)' if icon_strategy == 'zashterminal' else 'System icons'}"
             )

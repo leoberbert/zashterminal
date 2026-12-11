@@ -228,7 +228,7 @@ class SessionImportOperationsTests(unittest.TestCase):
                 encoding="utf-8",
             )
             with patch(
-                "zashterminal.sessions.operations.import_mremoteng_sessions_from_file",
+                "zashterminal.utils.mremoteng_import.import_mremoteng_sessions_from_file",
                 return_value=([], ["hint"], True),
             ):
                 result = self.ops.import_sessions_from_mremoteng_file(path)

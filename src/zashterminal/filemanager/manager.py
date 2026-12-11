@@ -21,7 +21,7 @@ from ..core.tasks import AsyncTaskManager
 from ..helpers import create_themed_popover_menu
 from ..sessions.models import SessionItem
 from ..terminal.manager import TerminalManager as TerminalManagerType
-from ..utils.icons import icon_button, icon_image
+from ..utils.icons import icon_button, icon_image, set_image_from_system_icon
 from ..utils.launcher import launch_app, launch_path
 from ..utils.logger import get_logger
 from ..utils.security import InputSanitizer, ensure_secure_directory_permissions
@@ -1489,13 +1489,13 @@ class FileManager(GObject.Object):
         label = icon.get_next_sibling()
         link_icon = label.get_next_sibling()
         file_item: FileItem = list_item.get_item()
-        icon.set_from_icon_name(file_item.icon_name)
+        set_image_from_system_icon(icon, file_item.icon_name)
         display_name = file_item.name
         if file_item.is_directory and display_name.endswith("/"):
             display_name = display_name[:-1]
         label.set_text(display_name)
         if file_item.is_link:
-            link_icon.set_from_icon_name("emblem-symbolic-link-symbolic")
+            set_image_from_system_icon(link_icon, "emblem-symbolic-link-symbolic")
             link_icon.set_visible(True)
         else:
             link_icon.set_visible(False)

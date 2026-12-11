@@ -9,10 +9,16 @@ import time
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
-import requests
-
 from ..settings.config import get_config_paths
 from .logger import get_logger
+
+
+def _http():
+    """``requests``, imported on first use: it costs ~80 ms and is only needed
+    when an update check actually runs (a background thread, after start-up)."""
+    import requests
+
+    return requests
 
 GITHUB_OWNER = "leoberbert"
 GITHUB_REPO = "zashterminal"
@@ -231,7 +237,7 @@ class UpdateManager:
         }
 
         try:
-            r = requests.get(RELEASES_LATEST_URL, headers=headers, timeout=8)
+            r = _http().get(RELEASES_LATEST_URL, headers=headers, timeout=8)
             if r.ok:
                 parsed = self._parse_release_payload(r.json())
                 if parsed:
@@ -248,7 +254,7 @@ class UpdateManager:
             self.logger.warning(f"Release API check failed: {e}")
 
         try:
-            r = requests.get(TAGS_URL, headers=headers, timeout=8)
+            r = _http().get(TAGS_URL, headers=headers, timeout=8)
             if r.ok:
                 parsed = self._parse_tags_payload(r.json())
                 if parsed:
@@ -278,7 +284,7 @@ class UpdateManager:
             return None
 
         try:
-            r = requests.get(RAW_CONFIG_MAIN_URL, timeout=8)
+            r = _http().get(RAW_CONFIG_MAIN_URL, timeout=8)
             if r.ok:
                 return self._parse_raw_config_version(r.text)
         except Exception as e:
