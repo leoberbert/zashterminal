@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
+from urllib.parse import urlsplit
 
 from ..utils.translation_utils import _
 
@@ -145,6 +146,8 @@ def build_config(get: Getter) -> ProviderConfig:
             headers["HTTP-Referer"] = site_url
         if site_name:
             headers["X-Title"] = site_name
+    if (urlsplit(base_url).hostname or "").lower() == "api.perplexity.ai":
+        headers["X-Pplx-Integration"] = "zashterminal"
     return ProviderConfig(
         provider=provider,
         api=api,
